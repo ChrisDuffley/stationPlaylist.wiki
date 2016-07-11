@@ -159,10 +159,10 @@ Certain app module add-ons shipts with an app module with a constructor define, 
 
 1. Checks whether a supported version of Studio is running, and if not, raises RuntimeError exception, preventing you from using the app module while an unsupported version of Studio is in use (as of add-on 7.0, you need to use Studio 5.00 and later).
 2. NVDA announces, "Using SPL Studio version 5.01" if Studio 5.01 is in use (of course, NVDA will say 5.10 when Studio 5.10 is in use). This is done via ui.message function (part of NVDA Core) which lets you hear spoken messages or read the message on a braille display. In reality, ui.message function calls two functions serially (one after the other): speech.speakMessage (speaking something via a synthesizer) and braille.handler.message (brailling messages on a braille display if connected).
-3. Next, add-on settings are initialized by calling splconfig.initConfig(). This is done as follows:
-	1. Loads a predefined configuration file named userConfigPath/splstudio.ini. In add-on 6.0 and later, this is known as "normal profile). This is done by calling splconfig.unlockConfig() function that handles configuration validation via ConfigObj and Validator.
-	2. For add-on 6.0 and later, loads broadcast profiles from addonDir/profiles folder. These are .ini files and are processed just like the normal profile except that global settings are pulled in from the normal profile.
-	3. Each profile is then appended to splconfig.SPLConfigPool, a list of profiles in use. Then the active profile is set and splconfig.SPLConfig (user configuration map) is set to the first profile in the configuration pool (normal profile; for add-on 5.x and earlier, there is just one profile so append step is skipped).
+3. Next, add-on settings are initialized by calling splconfig.initConfig(). For add-on 6.x and 7.x, the first four steps are performed by the initConfig function itself, while in 8.0 it is handled by SPLConfig class constructor. This is done as follows:
+	1. For add-on 6.x and 7.x, loads a predefined configuration file named userConfigPath/splstudio.ini. In add-on 6.0 and later, this is known as "normal profile). In add-on 6.x and 7.x, this is done by calling splconfig.unlockConfig() function that handles configuration validation via ConfigObj and Validator, and in 8.0 and later, this is part of SPLConfig constructor.
+	2. For add-on 6.0 and later, loads broadcast profiles from addonDir/profiles folder. These are .ini files and are processed just like the normal profile except that global settings are pulled in from the normal profile. In add-on 8.0, just like normal profile, this is done when constructing SPLConfig object.
+	3. Each profile is then appended to a record keeper container (splconfig.SPLConfigPool for 6.x and 7.x, splconfig.SPLConfig.profiles in 8.0 and later). Then the active profile is set and splconfig.SPLConfig (user configuration map) is set to the first profile in the configuration pool (normal profile; for add-on 5.x and earlier, there is just one profile so append step is skipped).
 	4. Starting from add-on 7.0, Normal profile dictionary (not others) is cached. This is useful in keeping a record of settings loaded from disk versus run-time configuration and is employed when comparing values when saving profiles. See profile caching section in broadcast profiles for details and reasons.
 	5. If an instant profile is defined (a cached instant profile name is present), the instant profile variable is set accordingly.
 	6. If errors were found, NVDA either displays an error dialog (5.x and earlier) or a status dialog (6.0 and later) detailing the error in question and what NVDA has done to faulty profiles. This can range from applying default values to some settings to resetting everything to defaults (the latter will occur if validator reports that all settings in the normal profile are invalid or ConfigObj threw parse errors, commonly seen when file content doesn't make sense).
@@ -201,6 +201,7 @@ Here is a list of steps Studio app module performs when it is about to leave thi
 	3. If there is an instant switch profile defined, this is recorded in the normal profile, otherwise it is removed from the profile database.
 	4. Once all profiles are saved, various flags, active profile and config pool is cleared.
 	5. For add-on 5.x and earlier, there is only one broadcast profile to worry about, and this profile is saved at this point.
+	6. These steps are part of splconfig.SPLConfig.save method in add-on 8.0 and later.
 3. NVDA then attempts to remove SPL Studio Settings entry from NVDA's preferences menu, then various maps used by Studio add-on (such as Cart Explorer map) are cleared.
 4. As the app module is laid to rest, the window handle value for Studio window is cleared. This is a must, as the handle will be different next time Studio runs. At this point, NVDA removes splstudio (Studio app module) from list of app modules in use.
 
@@ -272,12 +273,12 @@ Here, complete time refers to time including seconds. Normally, when you press N
 
 Studio app module comes with three alarms: song outro (ending), intro and microphone active alarm. Because we need to talk about some important things when talking about microphone alarm, we'll just tour the routine used when setting up the intro and outro alarms.
 
-When you press Control+NVDA+2 or Alt+NVDA+2 to open end of track or song intro alarm dialogs, the dialog will display two controls:
+When you press Alt+NVDA+1 or Alt+NVDA+2 to open end of track or song intro alarm dialogs, the dialog will display two controls:
 
 * Alarm setting: a spin box (a sping control) is used to adjust alarm values. You can type the alarm value or use up or down arrow to change the value. If an incorrect value is entered, the maximum value (59 for end of track, 9 for song intro) will be used.
 * Notification check box: This sets whether alarm will play or not.
 
-In reality, a single dialog (splconfig.SPLAlarmDialog class) presents these two alarm dialogs. The type of dialog to be shown is controled by parameters passed into the dialog class. These include the value to be shown, maximum value and dialog title. The process is outlined below:
+In reality, a single dialog (splconfig.SPLAlarmDialog class) presents these two alarm dialogs. The type of dialog to be shown is controled by an integer which denotes which dialog text to present. The process is outlined below:
 
 1. Just before the dialog opens, checks if another dialog or the add-on settings dialog is opened, and if so, NVDA will ask you to close the previously opened dialog first.
 2. Tells NVDA that an alarm dialog is opened. This is meant to prevent the same dialog from being opened repeatedly.
@@ -925,11 +926,23 @@ In case you discard new settings (clicking Cancel), NVDA will check to see if an
 
 ### All about broadcast profiles
 
-In Studio app module world, a broadcast profile (usually shortened to profile) is a group of settings to be used in a show. This is achieved by using a configuration profile list (splconfig.SPLConfigPool) for storing these profiles, and one of them is used at any given time (by default, the first profile).
+In Studio app module world, a broadcast profile (usually shortened to profile) is a group of settings to be used in a show. This is achieved by using a configuration profile container (splconfig.SPLConfigPool for add-on 6.x and 7.x, splconfig.SPLConfig.profiles for 8.0 and later) for storing these profiles, and one of them is used at any given time (by default, the first profile).
 
-There are two ways of creating a profile: brand new or as a copy. Both uses the same dialog (splconfui.NewProfileDialog), with the difference being the base profile in use. For a brand new profile, settings from the normal profile will be used (minus profile-specific settings, which are set to default values), and for a copy, the new profile will contain all settings from the base profile. In both cases, a memory resident profile will be created and initialized just like other profiles (splconfig.unlockConfig, taking the name of the new profile as a parameter); this was done to reduce unnecessary disk writes. Also, new/copy profile dialog (and other dialogs invoked from the main configuration dialog) will disable the main settings dialog.
+There are two ways of creating a profile: brand new or as a copy. Both uses the same dialog (splconfui.NewProfileDialog), with the difference being the base profile in use. For a brand new profile, settings from the normal profile will be used (minus profile-specific settings, which are set to default values), and for a copy, the new profile will contain all settings from the base profile. In both cases, a memory resident profile will be created and initialized just like other profiles (splconfig.unlockConfig/splconfig.SPLConfig.createProfile, taking the name of the new profile as a parameter); this was done to reduce unnecessary disk writes. Also, new/copy profile dialog (and other dialogs invoked from the main configuration dialog) will disable the main settings dialog.
 
 In case the selected profile is deleted, the profile will be removed from the profiles list, the configuration file associated with the profile will be deleted (if it exists) and a previously active profile will take over unless if the active profile itself is gone, in which case normal profile will be set as the active profile. In case of a rename operation, it'll look for a profile with the old name and change some properties to reflect name change. There is an important step the app module will performed if an instant switch profile is renamed or deleted (if renamed, the instant profile variable will hold the new name, and if deleted, instant profile value will be None). A similar procedure is invoked when dealing with time-based profiles.
+
+#### Introducing Config Hub
+
+In add-on 6.x and 7.x, a combination of SPLConfig map and the config pool was used to allow users to switch between profiles. Because these were using facilities provided by other modules, this meant custom variables such as active profile flag had to live in splconfig module.
+
+To solve this problem and to allow centralized profile management, a concept of Configuration Hub (ConfigHub) was introduced in add-on 8.0. Inspired by NVDA's own configuration management facility and powered by Chain Map (a dictionary that holds multiple lookup maps), this class not only stores list of currently loaded profiles and the dictionary representing current settings, it also houses various records such as name of the active profile, a history of previously activated profiles and so on, as well as support routines for profile management.
+
+The various changes due to introduction of Config Hub are:
+
+* Switching profiles: no longer need to copy settings back and forth between live config dictionary and the designated profile in the config pool. Profile switching is simple as swapping new nad old profile maps.
+* A history of activated profiles is now kept inside this dictionary.
+* It is possible to pass in additional options when creating a new profile, such as whether it should be cached, validated now and so on.
 
 #### How does profile switching work
 
@@ -944,8 +957,8 @@ To activate an instant switch profile, press SPL Assistant, F12. For time-based 
 1. Performs some checks, including:
 	* Checks if a switch profile (instant or time-based) is defined.
 	* For instant switch profiles, if a profile is defined, it'll make sure you are not using the instant switch profile yet.
-2. Saves the index of the active profile.
-3. Locates the name of the switch profile and the profile associated with it and switches to the switch profile (reassigns SPLConfig to use the switch profile). At this point, NVDA may announce metadata streaming status if told to do so when switching profiles.
+2. For add-on 7.x and earlier, saves the index of the active profile.
+3. Locates the name of the switch profile and the profile associated with it and switches to the switch profile (for add-on 7.x, reassigns SPLConfig to use the switch profile; for 8.0 and later, swaps normal profile with the instant profile map). At this point, NVDA may announce metadata streaming status if told to do so when switching profiles.
 4. If no duration is specified for a time-based profile, NVDA will set next switch time and date by calling splconfig.setNextTrigger, otherwise this is delayed until the show is complete.
 5. If told to return to the previously active profile, it'll tell SPLConfig to use the previously active profile (the index for the previously active profile is located and is used to pull the profile with the given index from the config pool).
 6. When deactivating a time-based profile, NVDA will now find out when the next switch date and time will be.

@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: June 2016 for SPL Studio add-on 8.0-dev/7.x-LTS
+Revision: July 2016 for SPL Studio add-on 8.0-dev/7.x-LTS
 
 Author: Joseph Lee
 
@@ -61,7 +61,6 @@ In addition to supporting different versions of Studio, add-on versions 8.0 and 
 * SPL Assistant, number row 7 through 0 are unavailable if you are using add-on 7.x with Studio 5.0x. Consequently, Control+NVDA+7 through 0 are unavailable in Studio 5.0x.
 * Track Dial is slated to be removed in add-on 9.0, whereas it'll remain fully functional in add-on 7.x. It's replacement, Columns Explorer and Column Navigator (Control+Alt+left/right arrow keys) are available in add-on 7.x LTS and later (including 8.x).
 * A warning dialog will be shown if you attempt to use add-on 8.x on a computer running Studio 5.0x. Add-on 9.0 will drop support for Studio versions earlier than 5.10 completely.
-* Track Tooltip browser is available in add-on 8.0 and later due to this feature requiring a functionality introduced in NVDA 2016.2 and later.
 
 ## Obtaining, installing and updating the add-on
 
@@ -149,7 +148,7 @@ Note: In Track Dial mode, you cannot use up and down arrow keys to move to the c
 
 ### Columns Explorer
 
-Another way to review track columns is telling NVDA which columns you'd like to obtain information from. This is called Columns Explorer and is activated when you press SPL Assistant, followed by a key from the number row (more on SPL Assistant layer below).
+Another way to review track columns is telling NVDA which columns you'd like to obtain information from. This is called Columns Explorer and is activated when you press SPL Assistant, followed by a key from the number row (more on SPL Assistant layer below). Alternatively, press Control+NVDA+number row commands to review data for individual columns.
 
 By default, the following columns or slots are defined:
 
@@ -385,7 +384,7 @@ Hint: You can use Track Dial mode in Track Tool to review individual columns. Yo
 
 When you are interviewing someone or talk during your show, you may forget that you have your microphone turned on and find out that you are speaking while the next song is playing. Just in case you forget to turn off your microphone, NVDA will let you know via a sound that your microphone has been active for a while. To configure the microphone alarm (often shortened to mic alarm), press Alt+NVDA+4, then type how many seconds should NVDA wait before alerting you about your microphone status. To turn this off, enter value of zero (0). This setting is permanent and is turned off by default.
 
-You can also ask NVDA to give you periodic notifications about microphone being on. See add-on settings section for details.
+You can also ask NVDA to give you periodic notifications about microphone being on. This can be configured from microphone alarm dialog (between 0 and 60 seconds, with 0 being announce once). See add-on settings section for details.
 
 ## Weather and temperature
 
@@ -439,7 +438,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Track comment announcement (off by default): Select how NVDA will notify track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
 * Metadata streaming: The metadata streaming combo box and manage metadata streaming button and the subsequent dialog controls when Studio will connect to metadata streams and to announce streaming status. See metadata streaming section for details.
 * Column order controls: The next two controls (Use screen order checkbox and Manage column announcements button) controls column announcement order. See column announcement section for details.
-* Columns explorer: Allows you to configure columns explorer slots. See Columns Explorer section for details.
+* Columns explorer: The next two buttons opens dialogs where you can configure columns explorer slots when you use Studio and/or Track Tool, respectively. See Columns Explorer section for details.
 * Announcing various status messages: Select "status announcement" button to open a dialog containing three checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count and name of the currently playing cart and the track name (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
 * Advanced settings: This dialog allows you to configure various advanced options. See the next section for details.
 
