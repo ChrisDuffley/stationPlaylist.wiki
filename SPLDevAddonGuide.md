@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: July 2016 for SPL Studio add-on 8.0-dev/7.x-LTS
+Revision: September 2016 for SPL Studio add-on 16.10 beta 2/15.0-LTS
 
 Author: Joseph Lee
 
@@ -44,23 +44,29 @@ And so much more (some features are under development).
 
 ## Add-on requirements and versions
 
-Depending on the version of Studio you're using, you can choose between add-on versions 8.0 and 7.x. See the "differences" section below for a list of features not present in each version.
+Depending on the version of Studio you're using, you can choose between add-on versions 16.10 and 15.x. See the "differences" section below for a list of features not present in each version.
 
-### Version 7.x LTS/8.0 and later
+### Version 15.0 LTS/16.10 and later
 
-The SPL Studio add-on 8.0 requires the following:
+The SPL Studio add-on 16.10 requires the following:
 
-* An evaluation or a registered copy of Station Playlist Studio version 5.10 (5.00 for add-on 7.x) or later installed on a computer running Windows XP or later. If using Studio 5.10 or 5.11, use builds 43 and 13 or later, respectively.
-* NVDA 2016.2 (2015.3 for 7.x) or later. Certain functionality will require recent versions of NVDA.
+* An evaluation or a registered copy of Station Playlist Studio version 5.10 (5.00 for add-on 15.x) or later installed on a computer running Windows XP or later. If using Studio 5.10 or 5.11, use builds 43 and 13 or later, respectively.
+* NVDA 2016.1 (2015.3 for 15.x) or later. Certain functionality will require recent versions of NVDA.
 
-### Differences between 8.0 and 7.x
+### Differences between 16.10 and 15.x
 
-In addition to supporting different versions of Studio, add-on versions 8.0 and 7.x (termed LTS or long-term support releases) contain following differences:
+In addition to supporting different versions of Studio, add-on versions 16.10 and 15.x (termed LTS or long-term support releases) contain following differences:
 
-* In add-on 7.x, first six slots for Columns Explorer for Studio (see below) are reserved for Studio 5.0x columns, whereas this restriction is gone in add-on 8.0. Consequently, add-on 8.0 users can assign all ten slots to whichever column they wish to explore.
-* SPL Assistant, number row 7 through 0 are unavailable if you are using add-on 7.x with Studio 5.0x. Consequently, Control+NVDA+7 through 0 are unavailable in Studio 5.0x.
-* Track Dial is slated to be removed in add-on 9.0, whereas it'll remain fully functional in add-on 7.x. It's replacement, Columns Explorer and Column Navigator (Control+Alt+left/right arrow keys) are available in add-on 7.x LTS and later (including 8.x).
-* A warning dialog will be shown if you attempt to use add-on 8.x on a computer running Studio 5.0x. Add-on 9.0 will drop support for Studio versions earlier than 5.10 completely.
+* In add-on 15.x, first six slots for Columns Explorer for Studio (see below) are reserved for Studio 5.0x columns, whereas this restriction is gone in add-on 16.10. Consequently, add-on 16.10 users can assign all ten slots to whichever column they wish to explore.
+* SPL Assistant, number row 7 through 0 are unavailable if you are using add-on 15.x with Studio 5.0x. Consequently, Control+NVDA+7 through 0 are unavailable in Studio 5.0x.
+* Track Dial is slated to be removed in 2017, whereas it'll remain fully functional in add-on 15.x. It's replacement, Columns Explorer and Column Navigator (Control+Alt+left/right arrow/home/end keys) are available in add-on 15.x LTS and later (including 16.x).
+* A warning dialog will be shown if you attempt to use add-on 16.x on a computer running Studio 5.0x. The first add-on release for 2017 will drop support for Studio versions earlier than 5.10 completely.
+
+Unless otherwise noted, the material in this guide also applies to 15.x LTS.
+
+### About version numbers
+
+Until 2016, add-on versions were identified by major.minor. This has changed in late 2016 so versions are now identified by year.month.revision. For long-term support versions, year.month will correspond to the LTS release date (e.g. 16.10.4-lts).
 
 ## Obtaining, installing and updating the add-on
 
@@ -93,7 +99,7 @@ Note: You cannot use this feature to update between add-on branches. If you wish
 
 ### Welcome dialog
 
-When you start Studio after installing add-on 8.0 or 7.x LTS, a welcome dialog will be presented, giving you essential information about the add-on and basic concepts. After dismissing this dialog, from Studio window, press Alt+NVDA+F1 to reopen this dialog.
+When you start Studio after installing the add-on, a welcome dialog will be presented, giving you essential information about the add-on and basic concepts. After dismissing this dialog, from Studio window, press Alt+NVDA+F1 to reopen this dialog.
 
 ## Using SPl Studio with NVDA
 
@@ -161,7 +167,7 @@ By default, the following columns or slots are defined:
 
 Notice that these are the columns shown when using Studio 5.01 and earlier. For Studio 5.10 and later, slots 7 through 10 (0 key) announces year, album, genre and time scheduled columns.
 
-To configure column slots, open add-on settings, then select Columns Explorer. You'll be greeted with ten combo boxes (one per column slot) where you can select columns you'd like to explore when SPL Assistant, number keys are pressed. If you are using Studio 5.0x with add-on 7.x installed, you'll see six combo boxes instead.
+To configure column slots, open add-on settings, then select Columns Explorer. You'll be greeted with ten combo boxes (one per column slot) where you can select columns you'd like to explore when SPL Assistant, number keys are pressed. If you are using Studio 5.0x with add-on 15.x installed, you'll see six combo boxes instead.
 
 ### Customizing column announcements
 
@@ -450,7 +456,9 @@ Note: you can use this dialog to reset add-on settings and other data to default
 
 The following are options in advanced settings dialog:
 
-* Automatically check for add-on updates (enabled by default): Check this box if you'd like NVDA to check for updated version of the Studio add-on every 24 hours (requires you to use Studio while checking for updates).
+* Automatically check for add-on updates (enabled by default): Check this box if you'd like NVDA to check for updated version of the Studio add-on (requires you to use Studio while checking for updates).
+* Update check interval (weekly or 7 days by default): If automatic update check is turned on, this option will let you choose the update check frequency between 1 day (24 hours) and a month (30 days).
+* Update channel (channel list varies): This combo box allows you to select the update channel. If you are using Test Drive (try) builds, this combo box isn't available, as you'll receive updates from Test Drive channel. See update channel entry in FAQ's below for detials.
 * Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
 * Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
 
@@ -764,7 +772,35 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a major version of the StationPlaylist Studio add-on for NVDA receives support until the next major version is released (typically several months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
 
-As of 2016, add-on versions 3.x (September 2014-June 2015) and 7.x (April 2016-December 2017) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively.
+As of 2016, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively.
+
+Q. Which versions of Studio are supported by which add-on releases?
+
+* Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
+* Studio 5.0x: Add-on 1.0 to 7.4, 15.x (January 2014-December 2017).
+* Studio 5.1x: Add-on 3.5 to 18.x (December 2014-December 2019).
+* Studio 5.2x: Add-on 16.10 to 20.x (October 2016-December 2021).
+
+Q. What are update channels?
+
+With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2016, there are four regular and two limited time channels:
+
+* Canary (or source code level): This includes development branches other than the ones below and is meant for add-on developers (currently one).
+* Try builds: This is for Test Drive Program participants, or in some cases, for the add-on developer to work with one or more users in testing features and troubleshooting bugs.
+* Public snapshots: This designates "master" branch in the source code repository and includes features tested by try build users and will show up in the next stable version.
+* Stable: Designates stable releases ("stable" branch in the source code repository).
+
+In addition, "beta" and/or "long-term support" (LTS) channels appear during beta testing phase or to support a major version for a long time, respectively.
+
+Q. Can I switch between all available update channels?
+
+Different release types will support different update channels. The possible channels for each release type are:
+
+* Canary and try builds: update to respective channels only (canary is source code only). For these releases, update channel combo box will not appear.
+* Snapshots: to other snapshot builds or beta builds if this is such a case.
+* Beta: Only beta builds (several snapshot updates, then to the stable build in the end).
+* Stable: Stable build only, or to beta or long-term if there is an active beta testing cycle going on or if an LTS version is being maintained, respectively.
+* Longterm: Stable or LTS.
 
 ## Credits and contact information
 

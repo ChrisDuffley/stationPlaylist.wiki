@@ -17,8 +17,8 @@ If you want a more thorough guide to using Studio add-on with NVDA, select [add-
 
 If you wish to hear the add-on in action, you can listen to [StationPlaylist audio tutorial][3]. Produced by the add-on author, this tutorial introduces the add-on and tours various aspects of the add-on from installation procedure to broadcasting with SAM encoders.
 
-[1]: http://www.bitbucket.org/nvdaaddonteam/stationplaylist/wiki/SPLAddonReadme
+[1]: http://github.com/josephsl/stationplaylist/wiki/SPLAddonReadme
 
-[2]: http://www.bitbucket.org/nvdaaddonteam/stationplaylist/wiki/SPLAddonGuide
+[2]: http://github.com/josephsl/stationplaylist/wiki/SPLAddonGuide
 
 [3]: http://www.nvda-kr.org/files/StationPlaylist-Studio-and-NVDA.mp3
