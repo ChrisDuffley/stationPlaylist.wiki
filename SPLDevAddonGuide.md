@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: September 2016 for SPL Studio add-on 16.10 beta 2/15.0-LTS
+Revision: October 2016 for SPL Studio add-on 16.10/15.0-LTS
 
 Author: Joseph Lee
 
