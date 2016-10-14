@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: October 2016 for SPL Studio add-on 16.10/15.0-LTS
+Revision: October 2016 for SPL Studio add-on 17.1-dev
 
 Author: Joseph Lee
 
@@ -44,25 +44,10 @@ And so much more (some features are under development).
 
 ## Add-on requirements and versions
 
-Depending on the version of Studio you're using, you can choose between add-on versions 16.10 and 15.x. See the "differences" section below for a list of features not present in each version.
+The SPL Studio add-on 17.1-dev requires the following:
 
-### Version 15.0 LTS/16.10 and later
-
-The SPL Studio add-on 16.10 requires the following:
-
-* An evaluation or a registered copy of Station Playlist Studio version 5.10 (5.00 for add-on 15.x) or later installed on a computer running Windows XP or later. If using Studio 5.10 or 5.11, use builds 43 and 13 or later, respectively.
-* NVDA 2016.1 (2015.3 for 15.x) or later. Certain functionality will require recent versions of NVDA.
-
-### Differences between 16.10 and 15.x
-
-In addition to supporting different versions of Studio, add-on versions 16.10 and 15.x (termed LTS or long-term support releases) contain following differences:
-
-* In add-on 15.x, first six slots for Columns Explorer for Studio (see below) are reserved for Studio 5.0x columns, whereas this restriction is gone in add-on 16.10. Consequently, add-on 16.10 users can assign all ten slots to whichever column they wish to explore.
-* SPL Assistant, number row 7 through 0 are unavailable if you are using add-on 15.x with Studio 5.0x. Consequently, Control+NVDA+7 through 0 are unavailable in Studio 5.0x.
-* Track Dial is slated to be removed in 2017, whereas it'll remain fully functional in add-on 15.x. It's replacement, Columns Explorer and Column Navigator (Control+Alt+left/right arrow/home/end keys) are available in add-on 15.x LTS and later (including 16.x).
-* A warning dialog will be shown if you attempt to use add-on 16.x on a computer running Studio 5.0x. The first add-on release for 2017 will drop support for Studio versions earlier than 5.10 completely.
-
-Unless otherwise noted, the material in this guide also applies to 15.x LTS.
+* An evaluation or a registered copy of Station Playlist Studio version 5.10 or later installed on a computer running Windows XP or later. If using Studio 5.10 or 5.11, use builds 43 and 13 or later, respectively.
+* NVDA 2016.2 or later. Certain functionality will require recent versions of NVDA.
 
 ### About version numbers
 
@@ -95,7 +80,7 @@ Notes:
 
 From time to time, the add-on receives updates that include new and changed features, bug fixes and so on. You can easily update to newer add-on releases by pressing SPL Assistant, Control+Shift+U (first assign a command to enter SPL Assistant layer). Alternatively, NVDA can check for add-on updates automatically. When the add-on tells you that an update is available, say yes so your default web browser can prompt you to open or save the add-on installer.
 
-Note: You cannot use this feature to update between add-on branches. If you wish to do this (say, going from stable version to a development version), you need to install the desired version manually. Also, if using development snapshots, one way to tell add-on revision is the date when the add-on was released, which is displayed alongside the version text (e.g. 7.0-dev (2016-01-14).
+Note: You cannot use this feature to update between add-on branches. If you wish to do this (say, going from stable version to a development version), you need to install the desired version manually. Also, if using development snapshots, one way to tell add-on revision is the date when the add-on was released, which is displayed alongside the version text (e.g. 7.0-dev20160114.
 
 ### Welcome dialog
 
@@ -124,7 +109,7 @@ Note: Starting with add-on version 2.0, the layer commands are not assigned so y
 
 When you start or switch to SPL Studio, you'll be placed in the track playlist. This is a list of tracks you have added to be played via Studio. On top of the track listings is an hour marker to tell you the tracks you have added for this hour.
 
-For each trakc in the playlist, a selector (checkbox for Studio 5.01 and earlier, check mark for Studio 5.10 and later) is available to select tracks for playback. As you select tracks in the playlist, Studio will show the total length of the playlist, useful if you wish to know if the selected track fills the current hour slot.
+For each trakc in the playlist, a check mark is available to select tracks for playback. As you select tracks in the playlist, Studio will show the total length of the playlist, useful if you wish to know if the selected track fills the current hour slot.
 
 If you press NvDA+Up Arrow (not the numpad up arrow) or NvDA+Tab, NVDA will tell you the track information such as duration, artist, whether the track is selected for playback and so on. You can also let NvDA play a beep to indicate the track category, and when you reach top or bottom of the playlist, NVDA will play a beep to let you know of this fact. You can configure these behaviors from add-on settings.
 
@@ -142,15 +127,11 @@ You can use native SPL Studio commands to control track playback. Here is a list
 
 From Studio window, to see if a track is playing, press the SPL Assistant command. NvDA will play a beep. Then press P, and NVDA will announce if the track is playing or stopped.
 
-### Reviewing information about a track with Track Dial
+### Reviewing information about a track
 
-Visually, the playlist viewer is shown as a table. Each row corresponds to track entries and various information about a track (called a tag) is arranged into columns (6 for Studio 5.01 and earlier, 18 for Studio 5.10 and later). To help you review these columns, NVDA provides Track Dial mode where you can use arrow keys to navigate between columns.
+Visually, the playlist viewer is shown as a table. Each row corresponds to track entries and various information about a track (called a tag) is spread across 18 columns.
 
-If you wish to review individual columns for the track entry, press the command you assigned for toggling Track Dial. Alternatively, open SPL Settings dialog and check Track Dial Mode. When you toggle Track Dial by pressing the shortcut key while status announcement is set to beeps (see below), a high beep will confirm that Track Dial has been enabled, and a lower beep will tell you when it is off.
-
-While in this mode, pressing left and right arrow keys will let you review each column and its content such as artist, duration, category and so on, similar to flipping volume dial on a radio. A beep will be heard when you reach the edge of the track item row. When you are done reviewing columns, press the Track Dial toggle command to turn Track Dial off. Track Dial setting is permanent.
-
-Note: In Track Dial mode, you cannot use up and down arrow keys to move to the column above or below the currently reviewing column. However, NVDA will remember which column you were browsing so you can use left and right arrow keys to review surrounding columns. Also, when entering Track Dial, NVDA will announce which column you were reviewing last (except for the leftmost column).
+You can use NvDA's table navigation commands to move between columns such as artist, duration, category and so on. That is, you can press Control+Alt+left or right arrows to move through columns, and press Control+Alt+up or down arrows to move vertically (next or previous row while staying at the column of your choosing). A beep will be heard when you reach the edge of the track item row or the first or last trakc on the playlist viewer (the latter if you enabled top and bottom notifications).
 
 ### Columns Explorer
 
@@ -164,10 +145,14 @@ By default, the following columns or slots are defined:
 4. Intro
 5. Category
 6. Filename
+7. Year
+8. Album
+9. Genre
+10. Time scheduled
 
-Notice that these are the columns shown when using Studio 5.01 and earlier. For Studio 5.10 and later, slots 7 through 10 (0 key) announces year, album, genre and time scheduled columns.
+Note: Position 10 is 0 (zero) key.
 
-To configure column slots, open add-on settings, then select Columns Explorer. You'll be greeted with ten combo boxes (one per column slot) where you can select columns you'd like to explore when SPL Assistant, number keys are pressed. If you are using Studio 5.0x with add-on 15.x installed, you'll see six combo boxes instead.
+To configure column slots, open add-on settings, then select Columns Explorer. You'll be greeted with ten combo boxes (one per column slot) where you can select columns you'd like to explore when SPL Assistant, number keys are pressed.
 
 ### Customizing column announcements
 
@@ -180,10 +165,7 @@ To customize column order or exclude certain columns from being announced, open 
 
 After configuring column order or announcement, select OK, then select OK from the main settings dialog.
 
-Notes:
-
-1. To return to default behavior, from add-on settings, check "Use screen order". Artist and title are always announced.
-2. For studio 5.0x users, you can reorder artist, title, duration, intro, category and filename columns, while users of Studio 5.10 can reoder other columns in addition to these six.
+Note: To return to default behavior, from add-on settings, check "Use screen order". Artist and title are always announced.
 
 ### Track comments
 
@@ -261,7 +243,7 @@ When status such as automation changes, you may not wish to hear the complete an
 
 There are two verbosity levels to choose from:
 
-* Beginner: Gives you more verbose information such as which status has changed. For exapmle, when you press A from playlist viewer, you will hear "Automation On/Automation Off".
+* Beginner: Gives you more verbose information such as which status has changed. For example, when you press A from playlist viewer, you will hear "Automation On/Automation Off".
 * Advanced: Announces just enough information to let you know something has changed. For example, press A from playlist viewer to hear NvDA say "On" or "Off". In this case, you'll know that you've changed automation status.
 
 Note: If you set status announcement to beeps, you'll hear a longer tone when verbosity is set to beginner, and a short tone will be played otherwise (exceptions include microphone alarm).
@@ -384,8 +366,6 @@ Following are the information you can query regarding a track in Track Tool:
 * Control+NVDA+9: Album
 * Control+NVDA+0: CD code for this track.
 
-Hint: You can use Track Dial mode in Track Tool to review individual columns. You can either leave this command unassigned (by default, NVDA will use the command assigned for toggling Track Dial from Studio window), or assign a command to toggle Track Dial in Track Tool. Note that you can use Track Dial for Track Tool while Studio is active.
-
 ## Microphone alarm
 
 When you are interviewing someone or talk during your show, you may forget that you have your microphone turned on and find out that you are speaking while the next song is playing. Just in case you forget to turn off your microphone, NVDA will let you know via a sound that your microphone has been active for a while. To configure the microphone alarm (often shortened to mic alarm), press Alt+NVDA+4, then type how many seconds should NVDA wait before alerting you about your microphone status. To turn this off, enter value of zero (0). This setting is permanent and is turned off by default.
@@ -438,7 +418,6 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Alarm notification (beep by default): Selects alarm notification type. You can select from beep only, message only or both. See alarms section for more details.
 * Library scan announcement (off by default): select the announcement option from this combo box. See library scan section for more details.
 * Announce hour values when announcing track or playlist duration (on by default): If duration of the track or a playlist exceeds one hour, NVDA will announce minutes and seconds or hours, minutes and seconds when this option is disabled or enabled, respectively.
-* Track Dial mode (disabled by default): see Track Dial section for more details.
 * Beep for different track categories (disabled by default): Enabling this option allows NVDA to play different beeps for different track categories when moving between tracks in playlist viewer. See playlist viewer section for details.
 * Notify when located at top or bottom of playlist viewer (enabled by default): If this is turned on, a beep will be heard when you are at the top or bottom of the playlist.
 * Track comment announcement (off by default): Select how NVDA will notify track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
@@ -458,7 +437,7 @@ The following are options in advanced settings dialog:
 
 * Automatically check for add-on updates (enabled by default): Check this box if you'd like NVDA to check for updated version of the Studio add-on (requires you to use Studio while checking for updates).
 * Update check interval (weekly or 7 days by default): If automatic update check is turned on, this option will let you choose the update check frequency between 1 day (24 hours) and a month (30 days).
-* Update channel (channel list varies): This combo box allows you to select the update channel. If you are using Test Drive (try) builds, this combo box isn't available, as you'll receive updates from Test Drive channel. See update channel entry in FAQ's below for detials.
+* Update channel (channel list varies): This combo box allows you to select the update channel. If you are using Test Drive (try) builds, this combo box isn't available, as you'll receive updates from Test Drive channel. See update channel entry in FAQ's below for details.
 * Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
 * Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
 
