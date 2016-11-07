@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: October 2016 for SPL Studio add-on 17.1-dev
+Revision: November 2016 for SPL Studio add-on 17.1-dev
 
 Author: Joseph Lee
 
@@ -129,9 +129,9 @@ From Studio window, to see if a track is playing, press the SPL Assistant comman
 
 ### Reviewing information about a track
 
-Visually, the playlist viewer is shown as a table. Each row corresponds to track entries and various information about a track (called a tag) is spread across 18 columns.
+Visually, the playlist viewer is shown as a table. Each row corresponds to track entries and various information about a track (called a tag) is spread across 18 columns. On the far left is a check mark that denotes whether the track is selected for playback, and one can use the mouse to reorder other columns.
 
-You can use NvDA's table navigation commands to move between columns such as artist, duration, category and so on. That is, you can press Control+Alt+left or right arrows to move through columns, and press Control+Alt+up or down arrows to move vertically (next or previous row while staying at the column of your choosing). A beep will be heard when you reach the edge of the track item row or the first or last trakc on the playlist viewer (the latter if you enabled top and bottom notifications).
+You can use NvDA's table navigation commands to move between columns such as artist, duration, category and so on (termed Column Navigator). That is, you can press Control+Alt+left or right arrows to move through columns, and press Control+Alt+up or down arrows to move vertically (next or previous row while staying at the column of your choosing, either the column you are reviewing or a specific column). You can also press Control+Alt+Home or End to review leftmost or rightmost column. A beep will be heard when you reach the edge of the track item row or the first or last trakc on the playlist viewer (the latter if you enabled top and bottom notifications).
 
 ### Columns Explorer
 
@@ -418,6 +418,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Alarm notification (beep by default): Selects alarm notification type. You can select from beep only, message only or both. See alarms section for more details.
 * Library scan announcement (off by default): select the announcement option from this combo box. See library scan section for more details.
 * Announce hour values when announcing track or playlist duration (on by default): If duration of the track or a playlist exceeds one hour, NVDA will announce minutes and seconds or hours, minutes and seconds when this option is disabled or enabled, respectively.
+* Vertical column navigation announcement (currently reviewing column by default): When you move through columns vertically, you can ask NVDA to keep you on the column you are currently reviewing or announce a specific column. Choose the option or the column you want from this combo box.
 * Beep for different track categories (disabled by default): Enabling this option allows NVDA to play different beeps for different track categories when moving between tracks in playlist viewer. See playlist viewer section for details.
 * Notify when located at top or bottom of playlist viewer (enabled by default): If this is turned on, a beep will be heard when you are at the top or bottom of the playlist.
 * Track comment announcement (off by default): Select how NVDA will notify track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
@@ -756,9 +757,9 @@ As of 2016, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2
 Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
-* Studio 5.0x: Add-on 1.0 to 7.4, 15.x (January 2014-December 2017).
-* Studio 5.1x: Add-on 3.5 to 18.x (December 2014-December 2019).
-* Studio 5.2x: Add-on 16.10 to 20.x (October 2016-December 2021).
+* Studio 5.0x: Add-on 1.0 to 7.5, 15.x (January 2014-December 2017).
+* Studio 5.1x: Add-on 3.2 to 18.x (November 2014-December 2019).
+* Studio 5.2x: Add-on 16.11 to 20.x (November 2016-December 2021).
 
 Q. What are update channels?
 

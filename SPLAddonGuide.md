@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: October 2016 for SPL Studio add-on 16.10.1/15.2-LTS
+Revision: November 2016 for SPL Studio add-on 16.11/15.3-LTS
 
 Author: Joseph Lee
 
@@ -775,9 +775,9 @@ As of 2016, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2
 Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
-* Studio 5.0x: Add-on 1.0 to 7.4, 15.x (January 2014-December 2017).
-* Studio 5.1x: Add-on 3.5 to 18.x (December 2014-December 2019).
-* Studio 5.2x: Add-on 16.10 to 20.x (October 2016-December 2021).
+* Studio 5.0x: Add-on 1.0 to 7.5, 15.x (January 2014-December 2017).
+* Studio 5.1x: Add-on 3.2 to 18.x (November 2014-December 2019).
+* Studio 5.2x: Add-on 16.11 to 20.x (November 2016-December 2021).
 
 Q. What are update channels?
 
