@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: November 2016 for SPL Studio add-on 17.1-dev
+Revision: December 2016 for SPL Studio add-on 17.1-dev
 
 Author: Joseph Lee
 
@@ -47,7 +47,7 @@ And so much more (some features are under development).
 The SPL Studio add-on 17.1-dev requires the following:
 
 * An evaluation or a registered copy of Station Playlist Studio version 5.10 or later installed on a computer running Windows XP or later. If using Studio 5.10 or 5.11, use builds 43 and 13 or later, respectively.
-* NVDA 2016.2 or later. Certain functionality will require recent versions of NVDA.
+* NVDA 2016.4 or later. Certain functionality will require recent versions of NVDA.
 
 ### About version numbers
 
@@ -73,7 +73,7 @@ Notes:
 4. Once add-on 5.0 or later is installed, you cannot go back to an earlier version of the add-on, especially to a 4.x release.
 5. Downgrading from add-on 6.0 or later to an earlier version will cause broadcast profiles to be lost.
 6. You cannot go back to an earlier version of an add-on after installing add-on 7.0 or later due to configuration format change.
-7. If using NvDA 2016.1, you need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks. A reminder dialog will be shown after installing add-on 6.3 or later (you can tell NVDA to suppress this reminder dialog).
+7. If using NvDA 2016.1 or later, you need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks. A reminder dialog will be shown after installing add-on 6.3 or later (you can tell NVDA to suppress this reminder dialog).
 8. Installing the add-on on a computer running an unsupported version of Studio is not supported.
 
 ### Updating Studio add-on
@@ -113,7 +113,7 @@ For each trakc in the playlist, a check mark is available to select tracks for p
 
 If you press NvDA+Up Arrow (not the numpad up arrow) or NvDA+Tab, NVDA will tell you the track information such as duration, artist, whether the track is selected for playback and so on. You can also let NvDA play a beep to indicate the track category, and when you reach top or bottom of the playlist, NVDA will play a beep to let you know of this fact. You can configure these behaviors from add-on settings.
 
-Note: If you are using Studio 5.10 and later, tell Studio to use accessibility mode from options dialog's advanced tab.
+Note: for best experience, tell Studio to use accessibility mode from options dialog.
 
 ### Track playback controlls within Studio window
 
@@ -129,7 +129,7 @@ From Studio window, to see if a track is playing, press the SPL Assistant comman
 
 ### Reviewing information about a track
 
-Visually, the playlist viewer is shown as a table. Each row corresponds to track entries and various information about a track (called a tag) is spread across 18 columns. On the far left is a check mark that denotes whether the track is selected for playback, and one can use the mouse to reorder other columns.
+Visually, the playlist viewer is shown as a table. Each row corresponds to track entries and various information about a track (called tags) is spread across 18 columns. On the far left is a check mark that denotes whether the track is selected for playback, and one can use the mouse to reorder other columns.
 
 You can use NvDA's table navigation commands to move between columns such as artist, duration, category and so on (termed Column Navigator). That is, you can press Control+Alt+left or right arrows to move through columns, and press Control+Alt+up or down arrows to move vertically (next or previous row while staying at the column of your choosing, either the column you are reviewing or a specific column). You can also press Control+Alt+Home or End to review leftmost or rightmost column. A beep will be heard when you reach the edge of the track item row or the first or last trakc on the playlist viewer (the latter if you enabled top and bottom notifications).
 
@@ -188,7 +188,7 @@ As you work with SPL Studio, the following commands are available to obtain vari
 * SPL Assistant, C: Announces the title of the currently playing track.
 * SPL Assistant, N: Announces name and duration of the next track if selected.
 * SPL Assistant, S: Announces the time when the selected track will be played (scheduled).
-* SPL Assistant, Shift+S: Announces length of time before the current track will play (i.e. starts in).
+* SPL Assistant, Shift+S: Announces length of time before the current track will play (i.e. starts in; you should use this command about a second after moving to a new track).
 * SPL Assistant, D: Announces duration of the remaining tracks in the playlist (may become inaccurate (up to several seconds) for very long playlists).
 * SPL Assistant, Y: Announces whether the currently loaded playlist has been modified.
 
@@ -203,7 +203,7 @@ Besides track and time information, NVDA allows you to use native Studio command
 * M: Microphone on/off.
 * N: Microphone on/off without fade.
 * R: Enable or disable record to file.
-* Control+T: Cart edit mode on or off.
+* Control+T: Cart edit/insert mode on or off. If status message is set to beeps and if cart insert mode is active, you will hear "insert" when you press this command and status changes to cart insert mode on.
 
 To announce current values for these options, enter SPL Assistant layer, then press the corresponding native command from the list above (except where noted). For example, to hear if automation is enabled, enter SPL Assistant then press A.
 
@@ -246,7 +246,7 @@ There are two verbosity levels to choose from:
 * Beginner: Gives you more verbose information such as which status has changed. For example, when you press A from playlist viewer, you will hear "Automation On/Automation Off".
 * Advanced: Announces just enough information to let you know something has changed. For example, press A from playlist viewer to hear NvDA say "On" or "Off". In this case, you'll know that you've changed automation status.
 
-Note: If you set status announcement to beeps, you'll hear a longer tone when verbosity is set to beginner, and a short tone will be played otherwise (exceptions include microphone alarm).
+Note: If you set status announcement to beeps, you'll hear a longer tone when verbosity is set to beginner, and a short tone will be played otherwise (exceptions include microphone alarm). Also, cart edit/insert mode toggle isn't affected.
 
 ### Track time alarms
 
@@ -630,8 +630,8 @@ In version 2.0 and later, some commands were removed. You can get them back by a
 * Entering SPL Assistant layer.
 * Switching to SPL Studio from any program.
 * Announcing time in hours, minutes and seconds.
-* Toggling Track Dial (to do this, first select a track, then open NVDA's input gestures dialog).
-* Toggling Track Dial for Track Tool: same as above, except first select a track from Track Tool, then open Input Gestures dialog. In add-on 6.0, this is optional.
+* Toggling Track Dial prior to 2017 (to do this, first select a track, then open NVDA's input gestures dialog).
+* Toggling Track Dial for Track Tool prior to 2017: same as above, except first select a track from Track Tool, then open Input Gestures dialog. In add-on 6.0, this is optional.
 * Column Search.
 * Announcing weather and temperature information.
 * Announcing title and duration of the next track if any.
@@ -662,6 +662,18 @@ You can ask Studio to run from system tray. If this is the case, NvDA will annou
 Q. When I arrow through tracks, NvDA only announces artist name and the status of the check box.
 
 You need to have "report object descriptions" turned on. Go to NVDA menu, preferences, then Object presentation. Enable reporting of descriptions. Also, You can ask NVDA to announce track descriptions only in Studio via Configuration Profiles dialog under app-based triggers (to do this, open Configuration Profiles while Studio is focused; when creating a profile, select SPLStudio, then while Studio is active, change the desired settings).
+
+Q. Which status announcements are affected by different verbosity levels?
+
+The following toggle announcements are affected by verbosity levels, particularly advanced level where either a shortened text or a short beep will be heard:
+
+* Automation.
+* Microphone.
+* Line-in.
+* Record to file.
+* cart edit/insert (prior to December 2016).)
+
+Note: Starting with add-on 16.12/15.4-LTS, cart edit/insert mode toggle will be announced regardless of verbosity level and status announcement type (beep or speech) as cart edit status text also displays cart insert mode status.
 
 Q. How can I monitor a lengthy library scan?
 
