@@ -78,7 +78,7 @@ When I set out to write the add-on in 2013, I put forth certain things the add-o
 * Separation of concerns: Coupled with extensibility, this allowed me to provide just needed commands at the right time, which resulted in two layer command sets (explained below).
 * Easy to follow source code: Although some may say excessive documentation is a noise, I believe it is important for a developer to understand how a function or a module came about. Also, I have used and read user guides for other screen reader scripts to better understand how a feature worked and come up with some enhancements to a point where I found some major bugs with JAWS scripts (one of them, which I hope Brian patched by now is microphone alarm where the alarm would go off despite the fact that microphone was turned off before alarm timeout has expired).
 * Unique feature labels: One way to stand out was to give features interesting names. For instance, during add-on 3.0 development, I decided to give cart learn mode a name that better reflects what the feature does: Cart Explorer to explore cart assignments. Same could be set about NVDA's implementation of enhanced arrow keys (called Track Dial, as the feature is similar to flipping a dial on a remote control).
-* Extensive collaboration and feedback cycle between users and developers: I believed that the real stars of the show were not the add-on code files, but broadcasters who'll use various add-on features. Because of this, I worked with users early on, and their continued feedback shapes future add-on releases. This collaboration and feedback cycle also helped me (the add-on author) understand how the add-on was used and to plan future features to meet the needs of broadcasters who may use this add-on in various scenarios (a good example is broadcast profiles, as you'll see in add-on configuration article).
+* Extensive collaboration and feedback cycle between users and developers: I believed that the real stars of the show were not the add-on code files, but broadcasters who'll use various add-on features. Because of this, I worked with users early on, and their continued feedback shapes future add-on releases. This collaboration and feedback cycle also helped me (the add-on author) understand how the add-on was used and to plan future features to meet the needs of broadcasters who may use this add-on in various scenarios (a good example is broadcast profiles, as you'll see in add-on configuration section).
 
 ### Why two layer sets?
 
@@ -104,7 +104,7 @@ A typical layer command execution is as follows:
 	1. Layer conditions are checked. Until add-on 6.x, the app module wanted to see if you are in the Playlist Viewer (relaxed in add-on 7.0), and for the global plugin, checks if Studio is running.
 	2. Sets a flag telling NVDA that the Assistant/Controller layer is active.
 	3. Adds gestures for the layer set to the main gestures map via bindGestures function. In case of screen reader emulation in SPL Assistant, the appropriate gestures map is selected.
-3. You press a command in the layer set (such as A from Assistant to hear automation status, or press A to turn automation on if using SPL Controller layer). Depending on how the layer script is implemented, it either calls Studio API (for SPL Controller layer and for some Assistant commands) or simulates object navigation to fetch needed information (Assistant layer). In the app module, for performance reasons, the object is cached. More details on mechanics of this procedure in subsequent articles.
+3. You press a command in the layer set (such as A from Assistant to hear automation status, or press A to turn automation on if using SPL Controller layer). Depending on how the layer script is implemented, it either calls Studio API (for SPL Controller layer and for some Assistant commands) or simulates object navigation to fetch needed information (Assistant layer). In the app module, for performance reasons, the object is cached. More details on mechanics of this procedure in subsequent sections.
 4. After the layer command is done, it calls "finish" function (app module/global plugin) to perform clean up actions such as:
 	* Clears layer flags.
 	* Removes the "current" gestures (main gestures and layer commands) and reassigns it to the main gestures map (this is dynamic binding removal).
@@ -127,10 +127,10 @@ Note: For the rest of this article, you'll see some portions of the source code 
 As noted previously, the SPL Studio app module (splstudio/__init__.py) consists of several sections. These include (from top to bottom):
 
 * Imports: Many modules from Python packages and from NVDA screen reader are imported here, including IAccessible controls support, configuration manager and so on.
-* Layer command wrapper: I talked about how layer commands work in a previous article, and the "finally" function at the top is the one that makes this possible.
-* Few helper functions and checks: This includes a flag specifying minimum version of Studio needed, the cached value for Studio window handle (SPLWin) and place holders for threads such as microphone alarm timer (more on this in threads article). This section also includes helper functions such as "messageSound" (displays a message on a braille display and plays a wave file) and other helper functions.
+* Layer command wrapper: I talked about how layer commands work in a previous chapter, and the "finally" function at the top is the one that makes this possible.
+* Few helper functions and checks: This includes a flag specifying minimum version of Studio needed, the cached value for Studio window handle (SPLWin) and place holders for threads such as microphone alarm timer (more on this in threads section). This section also includes helper functions such as "messageSound" (displays a message on a braille display and plays a wave file) and other helper functions.
 * Track item overlay classes: two classes are provided to support Playlist Viewer items in Studio 5.0x and 5.1x, respectivley. We'll come back to these objects later.
-* App module class: This is the core of not only the app module, but the entire add-on package. The app module class (appModules.splstudio.AppModule) is further divided into sections as described in add-on design article.
+* App module class: This is the core of not only the app module, but the entire add-on package. The app module class (appModules.splstudio.AppModule) is further divided into sections as described in add-on design chapter.
 
 Let's now tour the lifecycle of the app module object in question: before and during app module initialization, activities performed while the app module is active, death and add-on updates.
 
@@ -187,7 +187,7 @@ Once the Studio app module is ready, you can then move to Studio window and perf
 * Examine information in columns via Track Dial and/or Columns Explorer.
 * Listen to progress of a library scan in the background.
 * Perform SPL Assistant gestures.
-* For 6.0 and later, manage broadcast profiles (we'll talk about broadcast profiles in configuration management article).
+* For 6.0 and later, manage broadcast profiles (we'll talk about broadcast profiles in configuration management section).
 
 ### Death: termination routines
 
@@ -285,7 +285,7 @@ In reality, a single dialog (splconfig.SPLAlarmDialog class) presents these two 
 2. Tells NVDA that an alarm dialog is opened. This is meant to prevent the same dialog from being opened repeatedly.
 3. After the dialog is dismissed (either a new value is set or you click Cancel), NVDA clears the alarm opened flag, thereby letting other dialogs to be shown. 
 
-We'll learn how the alarm values are stored and retrieved in the configuration management article, and you'll get to meet how intro and outro alarms work in the next article.
+We'll learn how the alarm values are stored and retrieved in the configuration management section, and you'll get to meet how intro and outro alarms work in the next chapter.
 
 ### Toggle settings
 
@@ -295,7 +295,7 @@ Now you know how the alarm dialogs function, what happenn when you toggle some s
 
 ## Event handling: announcing status changes and activating alarms
 
-When you are producing a live show, it is important for your screen reader to announce various status changes such as number of listeners, outro notification, playback status and so on. NVDA is an expert when it comes to handling status changes and activating alarms. In this article, we'll learn the magic behind this expertise: handling events.
+When you are producing a live show, it is important for your screen reader to announce various status changes such as number of listeners, outro notification, playback status and so on. NVDA is an expert when it comes to handling status changes and activating alarms. In this section, we'll learn the magic behind this expertise: handling events.
 
 ### NVDA is event-driven
 
