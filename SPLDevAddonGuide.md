@@ -250,14 +250,14 @@ Note: If you set status announcement to beeps, you'll hear a longer tone when ve
 
 ### Track time alarms
 
-You can ask NVDA to either play a beep, announce a warning or do both when end of track (outro) or intro is approaching. By default, NVDA will play a beep when five seconds are left on the outro and intro, respectively.
+You can ask NVDA to either play a beep, announce a warning or do both when end of track (outro) or intro is approaching. By default, NVDA will play a beep when five seconds are left on the outro and intro.
 
 To adjust the alarm value or to disable them, press Alt+NVDA+1 or Alt+NVDA+2 to open end of track or song intro alarm dialogs, respectively. From here you can adjust:
 
 * Alarm value: adjust the alarm value by using the arrow keys or entering the new value. Depending on the alarm type, you can adjust the value between 1 and maximum (59 for end of track, 9 for song intro).
 * Enable/disable alarms: check the box to have NVDA notify you when end of track or song intro are approaching (check to enable).
 
-Note: these options can be found in add-on settings dialog. Values entered into the alarm dialogs and/or add-on settings dialog will be saved. Also, when you uncheck alarm notification checkboxes from add-on settings dialog, the alarm entry field(s) will not appear.
+Note: these options can be found in add-on settings dialog under Alarms Center. Values entered into the alarm dialogs and/or add-on settings dialog/Alarms Center will be saved to the currently active broadcast profile (see broadcast profiles section for more details about this).
 
 ### Braille Timer
 
@@ -407,15 +407,12 @@ One of the strengths of NVDA is that it contains dedicated dialogs for various s
 
 Most of the settings in this dialog were discussed throughout the add-on guide. Here is a complete list of available settings and their options:
 
-* Broadcast profile and associated controls: See next section on profiles.
+* Broadcast profiles and associated controls: See next section on profiles.
 * Beep for status announcements (unchecked by default): See status announcement section. Status messages can be announced as beeps or words when this option is checked or unchecked, respectively.
 * Message verbosity (beginner by default): See message verbosity section for more details and an entry in frequently asked questions for a complete list of messages that'll be affected by this setting.
-* End of track alarm (default is 5 seconds): See end of track alarm section for more details.
-* Song ramp (intro) time (default is 5 seconds): See intro alarm section for more details.
-* Braille timer (off by default): select the desired braille timer option from this combo box. See braille timer section for more details.
-* Microphone alarm (0 (disabled) by default): See microphone alarm section.
-* Microphone alarm interval (0 by default): Use up and down arrow keys to change the microphone alarm interval between 0 (announced only once) and 60 seconds. See microphone alarm section for more details.
+* Alarms Center: This dialog allows you to configure track outro, intro alarms and notification toggle, microphone alarm and interval. See track alarms and microphone alarm section for details.
 * Alarm notification (beep by default): Selects alarm notification type. You can select from beep only, message only or both. See alarms section for more details.
+* Braille timer (off by default): select the desired braille timer option from this combo box. See braille timer section for more details.
 * Library scan announcement (off by default): select the announcement option from this combo box. See library scan section for more details.
 * Announce hour values when announcing track or playlist duration (on by default): If duration of the track or a playlist exceeds one hour, NVDA will announce minutes and seconds or hours, minutes and seconds when this option is disabled or enabled, respectively.
 * Vertical column navigation announcement (currently reviewing column by default): When you move through columns vertically, you can ask NVDA to keep you on the column you are currently reviewing or announce a specific column. Choose the option or the column you want from this combo box.
@@ -554,7 +551,10 @@ Additional SPL Controller commands include:
 * Shift+R: announce number of tracks in the library.
 * E: Announce number of encoders being monitored along with stream labels for them if defined.
 * I: Announce listener count.
+* Q: Announce various Studio status info. These include track playback status, automation, microphone, line-in, record to file, and cart edit/insert mode toggle. The first two items are announced for Studio 5.10 and later, with 5.20 and later adding other items.
 * F1: Shows a dialog listing available Controller commands.
+
+Note: SPL Controller, Q can be assigned to a different command from Input Gestures dialog.
 
 ## Quickly switch to SPL Studio
 
