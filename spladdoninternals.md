@@ -229,7 +229,7 @@ Now that we know how Studio app module is born and dies, it is time for us to lo
 
 ### Time announcement routines: a tale of four brothers
 
-SPL Studio app module for NVDA comes with four time announcement commands. These are elapsed time, remainig time, broadcaster time and complete time including seconds. The first two uses Studio API to obtain needed information, while others use a combination of Python routines and Windows API functions.
+SPL Studio app module for NVDA comes with four time announcement commands. These are elapsed time, remaining time, broadcaster time and complete time including seconds. The first two uses Studio API to obtain needed information, while others use a combination of Python routines and Windows API functions.
 
 Three of these routines are assigned to commands (sometimes termed gestures). These are:
 
@@ -279,13 +279,22 @@ When you press Alt+NVDA+1 or Alt+NVDA+2 to open end of track or song intro alarm
 * Alarm setting: a spin box (a sping control) is used to adjust alarm values. You can type the alarm value or use up or down arrow to change the value. If an incorrect value is entered, the maximum value (59 for end of track, 9 for song intro) will be used.
 * Notification check box: This sets whether alarm will play or not.
 
-In reality, a single dialog (splconfig.SPLAlarmDialog class) presents these two alarm dialogs. The type of dialog to be shown is controled by an integer which denotes which dialog text to present. The process is outlined below:
+In reality, a single dialog (splconfui.AlarmsCenter class) presents these two alarm dialogs. The type of dialog to be shown is controled by an integer which denotes which dialog text to present. The process is outlined below:
 
 1. Just before the dialog opens, checks if another dialog or the add-on settings dialog is opened, and if so, NVDA will ask you to close the previously opened dialog first.
 2. Tells NVDA that an alarm dialog is opened. This is meant to prevent the same dialog from being opened repeatedly.
 3. After the dialog is dismissed (either a new value is set or you click Cancel), NVDA clears the alarm opened flag, thereby letting other dialogs to be shown. 
 
 We'll learn how the alarm values are stored and retrieved in the configuration management section, and you'll get to meet how intro and outro alarms work in the next chapter.
+
+#### Alarms Center
+
+This single dialog that presents different alarm controls is known as 'Alarms Center". In fact, not only this dialog houses end of track and track intro alarms, it includes microphone alarm controls, and all that's needed to change its appearance is a single integer that specifies which portion of the dialog should be shown. In case of Alarms Center dialog presented from add-on settings (see a later chapter on add-on configuration), all alarm controls will be shown (level = 0), with different levels controlling what controls should be shown as follows:
+
+* 0: Alarms Center, displays all controls.
+* 1: End of track alarm.
+* 2: Track intro alarm.
+* 3: Microphone alarm controls.
 
 ### Toggle settings
 
@@ -573,7 +582,7 @@ But there's more to it than a simple description when it comes to looking at int
 
 ### Recent trends in computing: more and more processors in a single computer
 
-A decade ago, people thought a single core CPU was enough to run multiple programs. This involved the processor spending small fraction of a second devoted to each program. Nowadays, it has become common to see desktops, laptops, smartphones and other small devices using at least two cores (termed multi-core; two cores is dubbed "dual core"). As of August 2015, many computers use processors with four cores (dubbed "quad core"), while enthusiasts prefer more cores (the current record holder for desktop computers (as of August 2015) is 8 (octa core), held by Intel Core I7-5960X, a 3 GHz unlocked processor which costs about a thousand dollars; for servers where more cores are used, the current record holder is a group of eight processors (octa processor) called Intel Xeon E7-8895V3, with each processor boasting eighteen cores with base speed of 2.6 GHz).
+A decade ago, people thought a single core CPU was enough to run multiple programs. This involved the processor spending small fraction of a second devoted to each program. Nowadays, it has become common to see desktops, laptops, smartphones and other small devices using at least two cores (termed multi-core; two cores is dubbed "dual core"). As of 2017, many computers use processors with four cores (dubbed "quad core"), while enthusiasts prefer more cores (the current record holder for desktop computers (as of January 2017) is 10 (deca core), held by Intel Core I7-6950X, a 3 GHz unlocked processor which costs more than 1700 dollars; for servers where more cores are used, the current record holder is a group of eight processors (octa processor) called Intel Xeon E7-8895V3, with each processor boasting eighteen cores with base speed of 2.6 GHz).
 
 Despite the fact that many computers come equipped with multi-core processors, not all programs take advantage of this. Python interpreter is one of those programs, and since NVDA is a Python-based screen reader and due to its operational architecture, many of its operations cannot take advantage of multiple processors. Fortunately, Python provides a way to simulate this - run certain tasks in the background, and this is utilized by NVDA and some of its add-ons as you'll see in this article on library scan and microphone alarm.
 
@@ -685,7 +694,7 @@ Cart Explorer version 1, shipped as part of add-on 3.0, worked as follows:
 4. It so happens that some people will activate Cart Edit Mode to modify cart assignments while in the middle of exploring carts. If this happens, NVDA will remind you (via doExtraAction function used by name change event) that Cart Explorer is active, and when Cart Edit Mode is turned off, NVDA will ask you to reenter Cart Explorer (this was done to parse newly updated cart bank files).
 5. You press Control+NVDA+3, and NVDA will clear carts dictionary, thereby leaving Cart Explorer.
 
-But there was a major concern with this approach: what if a future version of Studio uses a different cart bank format? Thus, I revisited cart bank files again in July 2015, and this time, I noticed a familiar structure: comma-separated values. To test my hypothesis, I opened .cart files in Excel, and voila, it presented itself just like any CSV file. Thus I worked on modifying cart parsing routine, this time using Python's CSV module to parse "cart" files (cart bank files are really CSV files in disguise). This new routine (described below) made its appearance as part of add-on 6.0.
+But there was a major concern with this approach: what if a future version of Studio uses a different cart bank format? Thus, I revisited cart bank files again in July 2015, and this time, I noticed a familiar structure: comma-separated values, and thought about a possibility that a spreadsheet application such as Excel would handle this gracefully. To test my hypothesis, I opened .cart files in Excel, and voila, it presented itself just like any CSV file. Thus I worked on modifying cart parsing routine, this time using Python's CSV module to parse "cart" files (cart bank files are really CSV files in disguise). This new routine (described below) made its appearance as part of add-on 6.0.
 
 ### The magic behind Cart Explorer: handling CSV files
 
@@ -707,7 +716,7 @@ In effect, the routine above (the "magic" behind Cart Explorer) replaced a hand-
 
 Cart Explorer has come a long way; from a simple suggestion to the CSV parsing routine above, Cart Explorer has changed to meet the needs of broadcasters using Studio and NVDA. I would like to improve this further in future releases (another suggestion I received was ability to specify cart file names for individual banks, and I'm thinking about implementing this in the near future).
 
-One of the things you may have noticed as you read this article is how I and other developers continue to research better ways of accomplishing something. You also saw a glimpse of how developers and users shape a feature and how much work is involved to bring a feature suggestion to life. These activities (research and feature development collaboration) are just two of the pillars supporting Studio add-on for NVDA, and highlights how design philosophy and product development approach affects future course of product development.
+One of the things you may have noticed as you read this article so far is how I and other developers continue to research better ways of accomplishing something. You also saw a glimpse of how developers and users shape a feature and how much work is involved to bring a feature suggestion to life. These activities (research and feature development collaboration) are just two of the pillars supporting Studio add-on for NVDA, and highlights how design philosophy and product development approach affects future course of product development.
 
 This ends our detailed tour of internals of major features in Studio app module. When we come back, we'll visit our friend from the past: SPL Assistant layer and inner workings of various layer commands.
 
@@ -941,7 +950,7 @@ To solve this problem and to allow centralized profile management, a concept of 
 
 The various changes due to introduction of Config Hub are:
 
-* Switching profiles: no longer need to copy settings back and forth between live config dictionary and the designated profile in the config pool. Profile switching is simple as swapping new nad old profile maps.
+* Switching profiles: no longer need to copy settings back and forth between live config dictionary and the designated profile in the config pool. Profile switching is simple as swapping new and old profile maps.
 * A history of activated profiles is now kept inside this dictionary.
 * It is possible to pass in additional options when creating a new profile, such as whether it should be cached, validated now and so on.
 

@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: December 2016 for SPL Studio add-on 16.12.1/15.4-LTS
+Revision: January 2017 for SPL Studio add-on 17.01/15.5-LTS
 
 Author: Joseph Lee
 
@@ -331,7 +331,7 @@ Note: The modifier assigns carts to "banks". There are four cart banks that come
 
 To help you learn what jingle will play when a given cart key is pressed, NVDA allows you to explore cart assignments. Press Alt+NVDA+3 to enter Cart Explorer. When you press the cart key once, NVDA will tell you which jingle is assigned to that cart key. When pressed twice, the jingle associated with the cart command will be played. Once you've explored the cart assignments, press Alt+NVDA+3 to leave Cart Explorer.
 
-Hint: if you enable cart edit mode when cart explorer is active, NVDA will notify you that you're still in cart explorer. When you finish assigning carts and turn off cart edit mode, NVDA will advise you to reenter cart explorer to view updated cart assignments. Also, if you are using Studio Standard and press number row keys (with or without modifiers) while cart explorer is active, NVDA will alert you that the cart command is unavailable.
+Hint: If you toggle cart edit mode or use cart insert mode, NVDA will remind you that Cart Explorer is active if this is such a case. Also, if you are using Studio Standard and press number row keys (with or without modifiers) while cart explorer is active, NVDA will alert you that the cart command is unavailable.
 
 Note: Cart explorer will not operate properly if:
 
@@ -344,7 +344,7 @@ As your music collection grows, you might wish to teach Studio where it can find
 
 Once you've selected your music directory, Studio will scan the folder location for available tracks once you close the Options dialog. As the scan information is not available, NVDA will not be able to tell you when the scan is finished. Fortunately, you can use one of the following methods to monitor the current library scan: from insert tracks window or from anywhere.
 
-You can monitor the progress of a library scan from Insert Track dialog (Control+I) by asking Studio to perform library scan by pressing Control+Shift+R. As the tracks are being scanned and depending on scan announcement setting (see below), NVDA will tell you the progress of the library scan. Alternativley, once you tell Studio to scan your music library, after closing the Options dialog, enter SPL Assistant, then press Shift+R to monitor the library scan in the background. NVDA will periodically announce "scanning" followed by number of items scanned. Once the process is complete, NVDA will announce total number of items scanned.
+You can monitor the progress of a library scan from Insert Tracks dialog (Control+I) by asking Studio to perform library scan by pressing Control+Shift+R. As the tracks are being scanned and depending on scan announcement setting (see below), NVDA will tell you the progress of the library scan. Alternativley, once you tell Studio to scan your music library, after closing the Options dialog, enter SPL Assistant, then press Shift+R to monitor the library scan in the background. NVDA will periodically announce "scanning" followed by number of items scanned. Once the process is complete, NVDA will announce total number of items scanned.
 
 To toggle library scan announcement options while scanning the library from inser tracks window or in the background, press Alt+NVDA+R (R for rescan) from Studio window. This command will cycle through the options listed below. Alternatively, from the add-on configuration dialog, select an option from the library scan announcement combo box.
 
@@ -359,7 +359,7 @@ Note: words in parentheses are the options from the scan announcement combo box.
 
 Hint: If you set status announcement to beeps, NVDA will play a high and low tone when the scan starts and completes, respectivley. Also, NvDA will play a middle tone during a scan to alert you that a scan is happening.
 
-Note: to monitor the progress of a library scan from insert tracks window, do not move away from Insert Track dialog until the scan is complete. This does not apply if you start library scan monitoring via SPL Assistant method, as NVDA will announce scan progress from any program including from within Studio.
+Note: to monitor the progress of a library scan from insert tracks window, do not move away from Insert Tracks dialog until the scan is complete. This does not apply if you start library scan monitoring via SPL Assistant method, as NVDA will announce scan progress from any program including from within Studio. Also, if using Studio 5.10 and later and library scan progress is set to scan count, you may hear repeats. Don't worry - this is the case when it takes a long time to perform library scans.
 
 ## Track Tool
 
@@ -697,6 +697,10 @@ Q. How can I monitor a lengthy library scan?
 
 Open Insert Tracks dialog (Control+I). If you've selected progress announcement from library scan announcement options (see above), NVDA will announce the progress of a scan. Don't move away from this window until the scan is complete. Alternativley, you can monitor a lengthy scan from anywhere by using the SPL Assistant method described above.
 
+Q. In Studio 5.10 and later, during a library scan, NVDA repeats current scan count.
+
+This is expected if it takes a long time to perform library scans, particularly if scanning an entire drive. Don't worry if you hear repeats.
+
 Q. Is there a way to migrate stream labels from add-on 3.x to 4.x?
 
 No. Due to incompatible formats used when storing stream labels, NVDA will not migrate stream labels from add-on versions earlier than 4.0. If you are using add-on version 4.0 and later, your stream labels and settings will be preserved across add-on upgrades.
@@ -782,7 +786,7 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a major version of the StationPlaylist Studio add-on for NVDA receives support until the next major version is released (typically several months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
 
-As of 2016, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively.
+As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
