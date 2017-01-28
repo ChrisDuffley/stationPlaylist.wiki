@@ -191,8 +191,30 @@ As you work with SPL Studio, the following commands are available to obtain vari
 * SPL Assistant, Shift+S: Announces length of time before the current track will play (i.e. starts in; you should use this command about a second after moving to a new track).
 * SPL Assistant, D: Announces duration of the remaining tracks in the playlist (may become inaccurate (up to several seconds) for very long playlists).
 * SPL Assistant, Y: Announces whether the currently loaded playlist has been modified.
+* SPL Assistant, F8: Takes a snapshot of the current playlist and presents information about the playlist on a window. These include total duration of the playlist (from start to finish), name of the longest track, number of categories and so on.
 
 In addition, you can assign a command via NVDA's Input Gestures dialog to announce time in hours, minutes and seconds as reported by Studio.
+
+### Playlist snapshots
+
+While planning a show, it is sometimes helpful to get a glimpse of your currently loaded playlist to find out the current longest track, number of hour markers and so on. If you have a long playlist that spans hours, it becomes tedious to write down information for each track and calculate various statistics such as average duration of all tracks.
+
+NVDA can do this task when you tell it to do so. Pressing SPL Assistant, F8 while focused on any track in the playlist will allow NVDA to "take a snapshot" of your current playlist and present various statistics on a window. By default, the following playlist information will be shown:
+
+* Number of items (including tracks, hour markers, break notes and so on) in the playlist.
+* Total duration of the playlist.
+* Name and duration of the longest and shortest tracks.
+* Average duration of all tracks in the playlist.
+* Top categories.
+* Top artists by track count.
+* Music genres represented.)
+* Top albums in the playlist.
+* Number of tracks in the library i.e. how many tracks you can search when searching for a specific track when inserting them into a playlist.
+* How many cart slots are defined so far (in Cart Insert mode, how many carts you can insert into a playlist; in Cart Edit mode, this information may not be accurate).
+
+You can configure snapshot information from add-on settings via playlist snapshots dialog. This dialog houses checkboxes and several number edit fields to specify what information will be gathered when taking a playlist snapshot.
+
+Note: For category, artist, genre and album count, you can ask NVDA to show you up to top ten results, or show all results by setting show count setting to zero (0). After reviewing snapshot information, press escape to close the snapshots window.
 
 ### Setting options and announcing option status
 
