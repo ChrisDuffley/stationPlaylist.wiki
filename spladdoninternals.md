@@ -54,17 +54,17 @@ Some definitions:
 * Add-on: An add-on is a module for a program that adds additional features or changes the behavior of a program (3).
 * API: Application Programming Interface, a set of specifications for programmers for using services offered by a program such as modules, functions and documentation (4). One of the most well-known API's is Python and its documentation (5).
 
-With some basics out of the way, let's dive into SPL add-on internals (you should download the add-on source code, which can be found at http://bitbucket.org/nvdaaddonteam/stationplaylist).
+With some basics out of the way, let's dive into SPL add-on internals (you should download the add-on source code, which can be found at https://github.com/josephsl/stationplaylist).
 
 ### Overall design and source code layout
 
-StationPlaylist Studio add-on for NVDA consists of two app modules and a global plugin. Because Studio comes with Track Tool for managing tracks, the add-on includes an app module for Track Tool in addition to the main app module for Studio.
+StationPlaylist Studio add-on for NVDA consists of three app modules and a global plugin. Because Studio comes with Track Tool for managing tracks, the add-on includes an app module for Track Tool in addition to the main app module for Studio, as well as an app module for StationPlaylsit Creator.
 
-The overall design is that of a partnership between the main Studio app module and the Studio Utilities (SPLStudioUtils) global plugin. Studio app module performs things expected from scripts such as responding to key presses, announcing status information, configuration management and so forth, while the global plugin is responsible for running Studio commands from anywhere and for encoder support (the add-on supports SAM and SPL encoders). In reality, the global plugin is subordinate to the app module, as the app module controls overall functionality of the add-on and because the global plugin requires Studio to be running to unlock some features (here, unlock means using layer commands and encoder support).
+The overall design is that of a partnership between the main Studio app module and the Studio Utilities (SPLUtils) global plugin. Studio app module performs things expected from scripts such as responding to key presses, announcing status information, configuration management and so forth, while the global plugin is responsible for running Studio commands from anywhere and for encoder support (the add-on supports SAM and SPL encoders). In reality, the global plugin is subordinate to the app module, as the app module controls overall functionality of the add-on and because the global plugin requires Studio to be running to unlock some features (here, unlock means using layer commands and encoder support).
 
 The source code consists of:
 
-* appModules: This folder contains the main splstudio (app module) package and the app module for Track Tool.
+* appModules: This folder contains the main splstudio (app module) package and the app modules for Track Tool and Creator.
 * The SPL Studio package consists of various modules, which include __init__ (main app module and track item classes), configuration manager and user interfaces (splconfig and splconfui) and miscellaneous services (splmisc) as well as support modules and various wave files used by the add-on.
 * The main app module file is divided into sections. First, the overlay classes for track items are defined, then comes the app module, further divided into four sections: fundamental methods (constructor, events and others), time commands (end of track, broadcaster time, etc.), other commands (track Finder, cart explorer and others) and SPL Assistant layer. This allows me to identify where a bug is coming from and to add features in appropriate sections.
 * globalPlugins: This folder contains SPLStudioUtils package, which consists of __init__ (main plugin and SPL Controller layer) and encoder support module.
@@ -216,8 +216,8 @@ The update check is performed as follows:
 
 1. If the add-on is told to check for updates, the Studio app module constructor will start a timer whose purpose is to call a function when it is time to check for an update.
 2. If automatic update check is enabled, the update manager (splconfig.updateInit) will determine when the update was checked last. This is done in order to perform update checks every 24 hours.
-3. Once the timer kicks in (automatic update check is on), the update check function (splupdate.updateCheck) will be called. This function uses two parameters to determine if a status progress tone should be played and to schedule the next update check.
-4. The update check function first connects to the URL for the current development branch (more on branches at the end of this article) and compares the filename returned by the server. The filename and version checking is done using a different function which returns None, an empty string or the version if there are no updates, one is using a newer version than the version returned by the server or if a new version is available, respectively.
+3. Once the timer kicks in (automatic update check is on), the update check function (splupdate.updateChecker) will be called. This function uses two parameters to determine if a status progress tone should be played and to schedule the next update check.
+4. The update check function first connects to the URL for the current development branch (more on branches at the end of this article) and compares the filename returned by the server. If the file names does not match, the add-on will interpret this as presence of an update and will return a dictionary containing current add-on version, new version (parsed as a regular expression) and URL for the file, and if not, it returns nothing.
 5. If a new version is available and if the user said "yes" to update prompt, the update metadata (update timestamp) will be cached to be retrieved by the app module later.
 6. This process repeats if automatic check is enabled (a timer will be set to call this function again after 24 hours).
 
@@ -455,7 +455,7 @@ Text is the search term, obj is where the search should begin, direction specifi
 
 In the next section, we'll learn more about how NVDA performs column navigation commands and how it is used in various features. We'll also meet how Track Finder refactor has helped implement an unexpected feature or two in the Studio add-on.
 
-## Method resolution  order and importance of column navigation in track items, Track Tool, Column Search, track place marker and columns explorer
+## Method resolution  order and importance of column navigation in track items, Track Tool and other features
 
 In the previous section, you saw how overlay classes work, as well as how track items in Studio are defined and used. We'll continue our tour of track items by looking at column navigation feature and how it is used in various places. But before we get into that, we need to talk about how NVDA knows how certain commands apply in specific situations via method resolution order.
 
@@ -477,7 +477,7 @@ The contents of the track item class (appModules.splstudio.SPLTrackItem) are as 
 
 * initOverlayClass: This is run when the track item is first encountered. This method checks if Track Dial (see below) is active, and if so, assigns left and right arrow keys to Track Dial functions.
 * reportFocus: This is called when reporting track items to you (broadcaster). It's main job is to see if custom column order is defined (see below) and builds needed pieces if column order is specified.
-* Track Dial and Columns Explorer methods: Various methods and scripts used by Track Dial are defined, including announcing column information, handling leftmost column and so on. Add-on 8.0 adds Columns Explorer routines.
+* Track column navigation: Various methods and scripts used by Track Dial and friends are defined, including announcing column information, handling leftmost column and so on. Add-on 8.0 adds Columns Explorer routines, and 17.1 adds vertical column navigation support.
 * Track comments: Routines related to working with comments for traks (see the previous section for details).
 
 In addition, Studio 5.10 track item (appModules.splstudio.SPL510TrackItem) includes a script to announce changed state when SPACE is pressed (this is done by speaking and/or brailling track name (obj.name)).
@@ -504,9 +504,9 @@ The column text retrieval routine (which lives in SysListView32 and a copy lives
 4. The retriever then creates an internal SysListView32 control used as a place holder to store column text, then asks Windows to tell the process where the column text lives to reveal the column text for the specified column (first calls WriteProcessMemory, sens a message via user32.dll's SendMessage to retrieve text length, then uses ReadProcessMemory to retrieve the actual column text if there is something to read). Once the column text is revealed, the retriever stores the text inside the text buffer (ctypes.create_unicode_buffer, allocated to store the resulting text).
 5. Lastly, the retriever frees resources (VirtualFreeEx) and returns the just retrieved column text, which can be used by routines requesting this.
 
-### Column retrieval and navigation routines: Six scenarios, one servant
+### Column retrieval and navigation routines: from hesitation to a cornerstone
 
-The above routine is used not only in Track Dial, but is also employed by five other routines: Column Search, track place marker, column announcement order, Track Columns Explorer and Track Tool app module. Let's tour how these six friends use this routine in more detail.
+Column content retrieval routine has become one of the cornerstones of the Studio add-on. In addition to Track Dial, seven other routines uses it: Column Search, track place marker, column announcement order, Track Columns Explorer, vertical column navigation, playlist snapshots and Track Tool app module. Let's find out how seven of these work in more detail (playlist snapshots is described under SPL Assistant section, as it deserves a section of its own).
 
 #### Track Dial: Navigating columns in track items
 
@@ -557,6 +557,10 @@ The last argument (columnSearch) determines which version of the dialog to prese
 Another feature that uses column routines is track place marker. You would drop a place marker at the current track (SPL Assistant, Control+K), move around the playlist, then move to the track with the marker set on it (SPL Assistant, K).
 
 Once you drop a place marker, Studio app module will record the filename of the currently focused track, and when you wish to move to the marked track, NVDA will use column search routine to locate it. Unlike a typical column search, NVDA will call the private linear search routine directly and will select the column where filename is stored (in effect, you are asking NvDA to do a column search after choosing filename as the data you are looking for).
+
+#### Vertical column navigation: just announce the column I want
+
+Ever since implementing Track Dial, some broadcasters requested adding support for moving through tracks vertically (as in reading specific columns just like moving to a different row in a table). This also resolved an issue where pressing Control+Alt+up/down arrow keys caused the monitor to flip upside down. This is achieved by asking SPLTrackItem.reportFocus to announce just the column the user wants when Control+Alt+up/down arrow is pressed, all controlled by a hidden class variable. This feature not only works for vertical column navigation - it is also used when a broadcaster requests only one column be announced, and the column to be announced can be customed (not to be confused with column announcement order routine discussed above).
 
 #### Track Tool: one routine, multiple app modules
 
@@ -642,7 +646,7 @@ The library scan routine is performed as follows:
 A. If you tell NVDA to announce scan progress, NVDA will say, "scanning" and/or play a beep (if told to do so).
 B. If NVDA is told to announce scan count, number of items scanned so far will be announced (again with or without a beep).
 C. This reporter function will not be invoked if you tell NVDA to ignore library scan completely or ask it to interupt you only when the overall scan is complete (you can press Alt+NVDA+R to cycle through different library scan announcement settings).
-6. Once library scanning is complete (after checking scan result value every second and seeing that the previous scan result and the current one have same values), NVDA will announce scan results (in some cases, number of items scanned will be announced).
+6. Once library scanning is complete (after checking scan result value every second and seeing that the previous scan result and the current one have same values), NVDA will announce scan results (in some cases, number of items scanned will be announced). In Studio 5.10 and later, the library scan counter will not be defined when scan completes, which is more efficient than keeping track of equalities.
 
 You can imagine what would have happened if the above operation was not a background task: cannot perform other NVDA commands until library scan is complete, cannot cancel this operation and what not. And this is the signature of the thread that performs the above operation:
 
@@ -712,9 +716,9 @@ In effect, the routine above (the "magic" behind Cart Explorer) replaced a hand-
 
 ### Enter Cart Explorer version 3: file modification timestamps
 
-There were two issues with Cart Explorer in the past: confusing statements when cart insert mode was active, and inability to detect that cart editing is finished. Cart insert mode allows broadcasters to press the cart command to have the file inserted into the playlist as a regular track. Inability to detect cart edit completion meant one had to reenter Cart Explorer to view updated cart assignments.
+There were two issues with Cart Explorer version 2: confusing statements when cart insert mode was active, and inability to detect that cart editing is finished. Cart insert mode allows broadcasters to press the cart command to have the file inserted into the playlist as a regular track. Inability to detect cart edit completion meant one had to reenter Cart Explorer to view updated cart assignments.
 
-The first issue was solved by telling users that Cart Explorer was active while cart insert mode was active. The resolution to the second issue involved a bit of work, and involved rewriting parts of Cart Explorer (now version 3), which is included as of add-on 17.01. The biggest difference is recording file modification timestamps for carts when carts dictionary is being built (see above), and if cart edit is turned off, checking the timestamps of newly modified cart banks against previous timestamps (when cart edit is off, when cart assignments have changed, cart files are written back to disk). This means no more need to reenter cart Explorer when cart assignments have changed, a huge relief for broadcasters who need to change cart assignments for holidays or other special occasions.
+The first issue was solved by telling users that Cart Explorer was active while cart insert mode was active. The resolution to the second issue required a bit of work, and involved rewriting parts of Cart Explorer (now version 3), which is included as of add-on 17.01 (optimized in 17.04). The biggest difference is recording file modification timestamps for carts when carts dictionary is being built (see above), and if cart edit is turned off, checking the timestamps of newly modified cart banks against previous timestamps (when cart edit is off, when cart assignments have changed, cart files are written back to disk) and skipping unmodified cart banks. In spring 2017, this was further optimized by allowing carts dictionary to be modified on the fly (only changed bits will be modified, including possible new assignments, changes and deletions). This means no more need to reenter cart Explorer when cart assignments have changed, a huge relief for broadcasters who need to change cart assignments for holidays or other special occasions.
 
 ### Few remarks
 
@@ -747,7 +751,7 @@ Another addition to SPL Assistant layer is ability to emulate layer commands pro
 Once you invoke SPL Assistant layer (a beep will be heard), you can perform one of the following operations:
 
 * Status announcements (automation, microphone, etc.).
-* Tools (library scan, track time analysis, columns explorer and so on).
+* Tools (library scan, track time analysis, obtaining playlist snapshots, columns explorer and so on).
 * Configuration (switching broadcast profiles).
 * Ask for help (opening SPL Assistant help dialog or the online user guide).
 * Checking for add-on updates (manually).
@@ -810,6 +814,8 @@ The commands which utilizes object navigation steps above include:
 * W: Weather and temperature (if configured).
 * Y: Playlist modification.
 
+Note that in Studio 5.20 and later, some of these (such as automation) uses Studio API.
+
 For example, if you press A to obtain automation status from Studio 5.10:
 
 1. Invoke SPL Assistant, then press A.
@@ -821,13 +827,14 @@ For example, if you press A to obtain automation status from Studio 5.10:
 
 #### SPL Assistant 2: tools
 
-These are miscellaneous commands in SPL Assistant, and two of them use Studio API:
+These are miscellaneous commands in SPL Assistant, and three of them use Studio API:
 
 * D: Remaining time for the opened playlist.
 * K: Moves to a marked track. This was discussed in column routines and place marker sections.
 * Control+K: Sets track place marker. Consult the place marker section to learn how it works.
 * Shift+R: Library scan. This is a convenience function to start library scan in the background, useful if you have added new tracks from a number of folders via Studio Options dialog. Consult a previous article on library scan for details on library scan internals.
-* 1 through 0 (6 for studio 5.0x): Columns Explorer (discussed earlier). Unlike other commands in this set, this routine uses Windows API.
+* 1 through 0 (6 for studio 5.0x): Columns Explorer (discussed earlier). Unlike other commands in this set, this routine uses Windows API only.
+* F8: Obtains playlist snapshot information for the currently loaded track. This feature uses a combination of Windows and Studio API's.
 * F9: Marks the current position of the playlist as start of track time analysis (more on this feature below).
 * F10: Performs track time analysis (add-on 6.0).
 
@@ -875,6 +882,7 @@ There are times when a broadcaster will need to obtain certain information quick
 * Name of the next track.
 * Name of the current track.
 * Weather and temperature.
+* Playlist snapshots.
 * Track time analysis marker.
 * Track time analysis.
 
