@@ -2,7 +2,7 @@
 
 Author: Joseph Lee
 
-Based on StationPlaylist Add-on for NvDA 17.1-dev
+Based on StationPlaylist Add-on for NvDA 17.04
 
 ## Introduction
 
@@ -22,7 +22,7 @@ In 2011, Geoff Shang, a seasoned blind broadcaster, started working on SPL Studi
 
 In 2013, I (Joseph Lee) received several emails regarding NVDA's support for SPL Studio with a request for someone to write an add-on for it. As I was still new to add-on development then (this was after I developed Control Usage Assistant and GoldWave), I decided to take on this challenge in order to learn more Python and to practice what I learned in computer science labs at UC Riverside. I first downloaded the existing add-on (0.01) and installed Studio 5.01 on my computer to learn more about this program and to gather suggestions from SPL users. After little over a month of development and preview releases, I released Studio add-on 1.0 in January 2014.
 
-Most of the early versions (1.x, 2.x, 3.x, released throughout 2014) were mostly quick projects that bridged the gap between NVDA and other screen readers (Brian Hartgen's JAWS scripts were my inspiration and have studied documentation for Jeff Bishop's Window-Eyes scripts). These early versions, supporting Studio 4.33 and later, were also used to fix bugs encountered by Studio users - for instance, a broadcaster posted  a YouTube video explaining how NVDA was not reading edit fields, which was fixed early on. Later releases (4.x, 5.x, 6.x, released throughout 2015), further bridged the gap with other screen readers and introduced unique features (for instance, add-on 5.0 introduced a configuration dialog, and 6.0 introduced concept of a broadcast profile). In late 2016, seeing that some of my add-ons were using year.month scheme for versioning, I decided to switch SPL to follow this model after receiving comments from the NVDA community. As of time of writing, add-on 17.1 is in development which adds new features (some of which will be discussed in this document).
+Most of the early versions (1.x, 2.x, 3.x, released throughout 2014) were mostly quick projects that bridged the gap between NVDA and other screen readers (Brian Hartgen's JAWS scripts were my inspiration and have studied documentation for Jeff Bishop's Window-Eyes scripts). These early versions, supporting Studio 4.33 and later, were also used to fix bugs encountered by Studio users - for instance, a broadcaster posted  a YouTube video explaining how NVDA was not reading edit fields, which was fixed early on. Later releases (4.x, 5.x, 6.x, released throughout 2015), further bridged the gap with other screen readers and introduced unique features (for instance, add-on 5.0 introduced a configuration dialog, and 6.0 introduced concept of a broadcast profile). In late 2016, seeing that some of my add-ons were using year.month scheme for versioning, I decided to switch SPL to follow this model after receiving comments from the NVDA community. As of time of writing, add-on 17.06 just hit the air.
 
 Highlights of past major releases and subsequent maintenance releases include:
 
@@ -34,6 +34,7 @@ Highlights of past major releases and subsequent maintenance releases include:
 * 6.x: Broadcast profiles, metadata streaming, column search and announcement reordering.
 * 7.x: second LTS release, add-on updates, time-based profile switching, Track Columns Explorer and others. This is the last version to support Studio 5.01. Renamed to 15.x in late 2016.
 * 16.10 (formerly 8.0): Columns explorer for Track Tool, selective data resets.
+* 17.04 (formerly 9.0: vertical column navigation, playlist snapshots, support for Studio 5.20.
 
 Throughout this article, you'll get a chance to see how the add-on works, design philosophy and how the add-on is being developed, with glimpses into the past and future. My hope is that this add-on internals article would be a valuable reference for users and developers - for users to see the inner workings of this add-on, and for developers to use this add-on as an example of how an add-on is planned, implemented, tested, released and maintained.
 
@@ -184,7 +185,7 @@ Once the Studio app module is ready, you can then move to Studio window and perf
 * Press commands, and NVDA will respond by either opening a dialog or speaking what it did.
 * Announce status changes such as microphone status. The length and format of these messages (and other add-on messages) are controlled by message verbosity flag (in case verbosity is set to advanced, NVDA will shorten these announcements, which comes from a messages pool). A special case is announcing artist and title of the currently playing track automatically, for which object navigation is employed. This is necessary due to a broken option in Studio itself.
 * Find tracks.
-* Examine information in columns via Track Dial and/or Columns Explorer.
+* Examine information in columns via Track Dial and/or Columns Explorer (Track Dial was deprecated in 2017).
 * Listen to progress of a library scan in the background.
 * Perform SPL Assistant gestures.
 * For 6.0 and later, manage broadcast profiles (we'll talk about broadcast profiles in configuration management section).
@@ -417,7 +418,7 @@ Then in 2015, when I was designing Track Dial (next section), I thought about sc
 
 Each track item in Studio's playlist viewer consists of a row of columns (6 for Studio 5.0x and earlier, 18 for 5.10 and later). As far as NVDA is concerned, it is an overlay class that provides a number of services, including:
 
-* Track Dial toggle and announcing column information.
+* Routines for navigating and announcing various columns.
 * Announcing columns in specific order (see the next chapter on importance of column navigation).
 * Obtaining track comments if defined (see track comments section below).
 * For studio 5.10 and later, a routine to handle when check marks are checked (when you check a track by pressing SPACE, NVDA will announce the newly checked state and will update the braille display accordingly).
@@ -477,12 +478,14 @@ The contents of the track item class (appModules.splstudio.SPLTrackItem) are as 
 
 * initOverlayClass: This is run when the track item is first encountered. This method checks if Track Dial (see below) is active, and if so, assigns left and right arrow keys to Track Dial functions.
 * reportFocus: This is called when reporting track items to you (broadcaster). It's main job is to see if custom column order is defined (see below) and builds needed pieces if column order is specified.
-* Track column navigation: Various methods and scripts used by Track Dial and friends are defined, including announcing column information, handling leftmost column and so on. Add-on 8.0 adds Columns Explorer routines, and 17.1 adds vertical column navigation support.
+* Track column navigation: Various methods and scripts used by Track Dial and friends are defined, including announcing column information, handling leftmost column and so on. Add-on 8.0 adds Columns Explorer routines, and 17.04 adds vertical column navigation support.
 * Track comments: Routines related to working with comments for traks (see the previous section for details).
 
 In addition, Studio 5.10 track item (appModules.splstudio.SPL510TrackItem) includes a script to announce changed state when SPACE is pressed (this is done by speaking and/or brailling track name (obj.name)).
 
 ### Birth of Track Dial: from hesitation to possibilities
+
+Note: Information on Track Dial is kept for reference purposes. Track Dial was deprecated in 2017 with the release of add-on 17.04.
 
 As I was writing the add-on, one of the top suggestions I received was ability to use enhanced arrow keys feature to review columns. This feature allows broadcasters using screen reader scripts to use arrow keys to review column information such as artist, duration and so on. As of time of this writing, all three screen reader scripts support this feature.
 
@@ -509,6 +512,8 @@ The column text retrieval routine (which lives in SysListView32 and a copy lives
 Column content retrieval routine has become one of the cornerstones of the Studio add-on. In addition to Track Dial, seven other routines uses it: Column Search, track place marker, column announcement order, Track Columns Explorer, vertical column navigation, playlist snapshots and Track Tool app module. Let's find out how seven of these work in more detail (playlist snapshots is described under SPL Assistant section, as it deserves a section of its own).
 
 #### Track Dial: Navigating columns in track items
+
+Note: no longer applicable since 17.04.
 
 The column retriever routine is just one of the activities performed during Track Dial, and to see the beauty of this feature, assign a command to toggle Track Dial (you need to focus on the track item before opening Input Gestures dialog, as Track Dial is used by track items alone). Once you assign a command to toggle Track Dial and toggle this on, Studio will set a flag indicating that Track Dial is on, which causes left and right arrow keys to be assigned to column navigation commands (this flag is stored as part of the add-on configuration database). If you tell NVDA to play beeps for status announcements (see previous chapter), NVDA will play a high beep. Once you are done with Track Dial, press the just assigned command to turn off Track Dial, at which point left and right arrow keys return to their original functions, a low beep will be heard (if told to do so) and Track Dial flag will be cleared.
 
@@ -1032,12 +1037,13 @@ The following commands utilize Studio API:
 * L/Shift+L: Line in on/off.
 * M/Shift+M/N: Microphone on/off/instant on/off toggle.
 * P: Play.
+* Q: Obtain various status information. Due to API changes, this command works better in studio 5.20 and later.)
 * R: Remaining time for the currently playing track (if any).
 * Shift+R: Library scan progress and umber of items scanned.
 * S/T: Stop with fade/instant stop.
 * U: Play/pause.
 
-For readers familiar with Studio keyboard commands, you'll find yourself at home (they are indeed Studio commands except pressing Shift will turn a feature off and Shift+R will remind you of Control+Shift+R for library scan from Insert Tracks dialog).
+For readers familiar with Studio keyboard commands, you'll find yourself at home (they are indeed Studio commands except pressing Shift will turn a feature off and Shift+R will remind you of Control+Shift+R for library scan from Insert Tracks dialog). The letter "Q" stands for "query Studio status".
 
 Here are the two exceptions
 
@@ -1058,7 +1064,7 @@ B. If counter is 1, NVDA will locate the Studio window by looking for the main S
 C. For all other values, NVDA will assume the last window found is the Studio window (held in fg variable) and return it.
 4. Back at the focus to Studio script, NvDA will either announce if Studio is minimized or switch to the foreground window returned by the fetch window function (fg.SetFocus).
 
-In 2017, this has been simplified to useing SetForegroundWindow Windows API function with the handle to the Studio window being the only required parameter. Not only this simplified this routine significantly, it also improved performance of this command. One side effect is that it is no longer possible to detect Studio being minimized, but one can get a clue of this if NVDA says "unavailable" when trying to switch to Studio. One can then go to system tray and restore Studio window.
+In 2017, this has been simplified to use SetForegroundWindow Windows API function with the handle to the Studio window being the only required parameter. Not only this simplified this routine significantly, it also improved performance of this command. One side effect is that it is no longer possible to detect Studio being minimized, but one can get a clue of this if NVDA says "unavailable" when trying to switch to Studio. One can then go to system tray and restore Studio window.
 
 ### Conclusion
 
@@ -1067,7 +1073,7 @@ The routines discussed above (SPL Controller and the command to switch to Studio
 
 ## Encoder support
 
-We have now arrived at the penultimate article in this Add-on Internals series for StationPlaylist add-on: encoder support, the second pillar for the SPL Utilities global plugin. We'll talk about how encoder support is implemented, how NVDA can detect stream labels and a behind the scenes overview of what happens when you connect to a streaming server.
+We have now arrived at the penultimate chapter in this Add-on Internals article for StationPlaylist add-on: encoder support, the second pillar for the SPL Utilities global plugin. We'll talk about how encoder support is implemented, how NVDA can detect stream labels and a behind the scenes overview of what happens when you connect to a streaming server.
 
 ### Encoder support: From suggestion to implementation
 
@@ -1081,7 +1087,7 @@ While I was resolving problems with SAM encoders, I also worked on refactoring e
 
 ### Encoder entries: Yet another overlay class family
 
-Just like Studio track items (see the article on track items), encoder entries are overlay classes. Each encoder type (SAM or SPL) inherits from a single encoder object (SPLStudioUtils.encoders.EncoderWindow) that provides basic services such as settings commands, announcing stream labels and so on. Then each encoder type adds encoder-specific routines such as different connection detection routines, ways of obtaining stream labels and so on. Speaking of stream labels and settings, the base encoder class is helped by some friends from the encoder module itself, including a configuration map to store stream labels and basic settings, a routine to obtain encoder ID (encoder string and the IAccessible child ID) and so on.
+Just like Studio track items (see the section on track items), encoder entries are overlay classes. Each encoder type (SAM or SPL) inherits from a single encoder object (SPLStudioUtils.encoders.EncoderWindow) that provides basic services such as settings commands, announcing stream labels and so on. Then each encoder type adds encoder-specific routines such as different connection detection routines, ways of obtaining stream labels and so on. Speaking of stream labels and settings, the base encoder class is helped by some friends from the encoder module itself, including a configuration map to store stream labels and basic settings, a routine to obtain encoder ID (encoder string and the IAccessible child ID) and so on.
 
 On top of the base encoder class are two encoder classes, representing SAM encoder entries and SPL encoder entries. SAM encoder entries (SPLStudioUtils.encoders.SAMEncoderWindow) is laid out just like Studio's track items, whereas SPL encoder entries (SPLStudioUtils.encoders.SPLEncoderWindow) is a typical SysListView32 control (see an article on column routines for more information). Both classes provide similar routines, with the only difference being how connection messages are handled.
 
@@ -1090,15 +1096,17 @@ On top of the base encoder class are two encoder classes, representing SAM encod
 All encoder classes provide the following common services:
 
 * Configuring settings: four settings can be configured:
-A. Pressing F11 will tell NVDA if NVDA should switch to Studio when the encoder is connected.
-B. Pressing Shift+F11 will ask Studio will play the next track when connected.
-C. Pressing Control+F11 will enable background encoder monitoring (more on this in a second).
-D. Enabling or disabling connection progress tones (add-on 7.0, configurable from encoder settings dialog described below).
-E. Once these settings are changed, the new values will be stored in appropriate flag in the encoder entry, which in turn are saved in the configuration map.
-* Applies settings. This is done by initOverlayClass method - once called, this method will look up various settings for the encoder from the configuration map (key is the setting flag, value is the encoder ID). Another job of this routine is to load stream labels when an encoder first gains focus (if this was loaded earlier, it could be a waste of space, especially if encoders are never used).
+	* Pressing F11 will tell NVDA if NVDA should switch to Studio when the encoder is connected.
+	*Pressing Shift+F11 will ask Studio will play the next track when connected.
+	* Pressing Control+F11 will enable background encoder monitoring (more on this in a second).
+	* Enabling or disabling connection progress tones (add-on 7.0, configurable from encoder settings dialog described below).
+	* Once these settings are changed, the new values will be stored in appropriate flag in the encoder entry, which in turn are saved in the configuration map.
+* Retrieves settings. This is done by various property methods - once called, these methods will look up various settings for the encoder from the configuration map (key is the setting flag, value is the encoder ID).
+* Monitors and responds to connection status changes. The response routine (onConnection method) attempts to set focus to Studio and/or play the first checked track if configured to do so.
+* Loads stream labels when an encoder first gains focus (if this was loaded earlier, it could be a waste of space, especially if encoders are never used).
 * Announces stream labels (if defined) via reportFocus method. In contrast with the Studio track item version, an encoder's reportFocus routine:
-A. Locates stream labels for the current encoder (the configuration map stores stream labels as dictionaries (sections), with each dictionary representing the encoder type, key is the encoder position and the value is the label; each encoder, when told to look up stream labels, will consult its own labels dictionary).
-B. If a label is found, NVDA will announce the label (in braille, surrounded by parentheses).
+	1. Locates stream labels for the current encoder (the configuration map stores stream labels as dictionaries (sections), with each dictionary representing the encoder type, key is the encoder position and the value is the label; each encoder, when told to look up stream labels, will consult its own labels dictionary).
+	2. If a label is found, NVDA will announce the label (in braille, surrounded by parentheses).
 * Define and remove stream labels. This is done via stream labels dialog (F12) that'll make sure you entered a label (if not, the encoder position is removed from the encoder-specific stream labels dictionary).
 * Updates stream label position when told to do so (via a dialog, activated by pressing Control+F12). This is needed if encoders were removed, as you may hear stream label for an encoder that no longer exists. This is implemented as a variation of find predecessor algorithm.
 * Announces encoder columns. The base class can announce encoder position (Control+NVDA+1) and stream label (Control+NVDA+2), while SAM can announce encoder format, status and description and SPL allows one to hear encoder format and transfer rate/connection status.
@@ -1110,7 +1118,7 @@ An encoder ID is a string which uniquely identifies an encoder. This consists of
 
 ### More and more threads: connection messages and background encoder monitoring
 
-As we saw in a previous article, threads allow developers to let programs perform certain tasks in the background. Even in encoder support, threads are employed for various tasks, including connection message announcement and background encoder monitoring.
+As we saw in a previous chapter, threads allow developers to let programs perform certain tasks in the background. Even in encoder support, threads are employed for various tasks, including connection message announcement and background encoder monitoring.
 
 Each encoder overlay class (not the base encoder) includes dedicated connection handling routines (reportConnectionStatus). Depending on how you invoke this, it starts up as follows:
 
@@ -1122,8 +1130,8 @@ The connection handling routine performs the following:
 1. Locates status message for the encoder entry. For SAM, it is the description text, and for SPL, it is one of the entry's child objects (columns). This will be done as long as Studio and/or NVDA is live (that is, if the thread is running).
 2. Announces error messages if any and will try again after waiting a little while (fraction of a second).
 3. If connected, NvDA will play a tone, then:
-A. Do nothing if not told to focus to studio nor play the next track.
-B. Focuses to studio and/or plays the next track if no tracks are playing.
+	* Do nothing if not told to focus to studio nor play the next track.
+	* Focuses to studio and/or plays the next track if no tracks are playing by calling onConnect method.
 4. For other messages, NVDA will periodically play a progress tone and announce connection status so far as reported by the encoder.
 5. This loop repeats as long as this encoder is being monitored in the background.
 
@@ -1139,8 +1147,8 @@ For SAM encoders:
 For SPL encoders:
 
 * When you press F9 to connect, NVDA does the following:
-1. Locates "connect" button, and if it says "Connect", clicks it (obj.doAction).
-2. Moves focus back to the entry (self.SetFocus).
+	1. Locates "connect" button, and if it says "Connect", clicks it (obj.doAction).
+	2. Moves focus back to the entry (self.SetFocus).
 * To disconnect, press TAB until you arrive at "Disconnect" button and press SPACE.
 
 ## Final notes and add-on development process overview
@@ -1149,9 +1157,9 @@ Now that we've visited internals of StationPlaylist Studio add-on, I'd like to g
 
 ### Lab setup, development equipment and software
 
-For all my software development, I use two computers: a touchscreen laptop and a desktop, both running Windows 10 and latest NVDA next branch snapshots. Both also run Cygwin to run various command-line tools (Git, SCons, etc.), and in case I need to compile NVDA from source code, installed Visual Studio 2012 with latest update and other dependencies.
+For all my software development, I use two computers: a touchscreen laptop and a desktop, both running Windows 10 and latest NVDA next branch snapshots. Both also run Cygwin and/or Windows Subsystem for Linux (WSL, otherwise known as BASH on Ubuntu on Windows)to run various command-line tools (Git, SCons, etc.), and in case I need to compile NVDA from source code, installed Visual Studio 2015 with latest update and other dependencies.
 
-In case of SPL add-on, I have different Studio versions installed: 5.01 on my laptop and 5.10 on the desktop. This allows me to work on both versions at once (both computers have the full source code of the add-on, though I tend to write bug fixes on my laptop and experiment with new things on my desktop).
+In case of SPL add-on, I have different Studio versions installed: 5.11 on my laptop and 5.20 on the desktop. This allows me to work on both versions at once (both computers have the full source code of the add-on, though I tend to write bug fixes on my laptop and experiment with new things on my desktop).
 
 ### Git: a "smart" source code manager
 
@@ -1191,22 +1199,39 @@ Follow me as I show you how a typical SPL add-on version is developed, released 
 6. Starting in fall 2015, I've merged development branches into a staging branch for testing purposes. This branch is also used to generate try (Test Drive program) builds so those who've signed up for early access program can leave feedback (try builds are generated about once a week).
 7. After testing the feature for a while and if the feature is stable, I merge the feature branch into master.
 8. Every few weeks, I publish master branch snapshots to gather feedback from users willing to test drive snapshots. With the advent of add-on updates in add-on 7.0, one can update between snapshots or stable versions (whichever branch one is using, the update check routine wil use that branch; for example, if one is using master snapshots, updates will be fetched from master branch only).
-9. At some point, I set release target window for the next add-on version (for 6.0, it was December 2015). This determines when feature freeze should be and beta release window (for 6.0, beta 1 was released in October 2015). Between feature freeze and the first beta release, I concentrate on code refinements and bug fixes.
+9. At some point, I set release target window for the next add-on version (for 6.0, it was December 2015). This determines when feature freeze should be and beta release window (for 6.0, beta 1 was released in October 2015). Between feature freeze and the first beta release, I concentrate on code refinements and bug fixes. This has changed significnatly in 2017 (see below).
 10. After going through several beta cycles (typically two), I ask NVDA community add-on reviewers to review my add-on code and request add-on release during the release window (this is done by merging master branch into stable branch).
 11. Once the add-on version is released, subsequent maintenance versions (localization updates, bug fixes, minor tweaks) will be released from the stable branch, with the master branch containing the code for the next major version.
 12. Once the next version enters beta cycle, further maintenance releases may or may not happen (an exception is long-term support release, described below).
+
+#### Changes in 2017
+
+In late 2016, I and some users had a conference call regarding the future direction of the add-on. During this call, participants felt that the add-on now includes all the features people need, so it was decided to scale back on features and focus on compatibility with new Studio releases. In the end, it was decided that a version of the add-on to be released in 2017 will be the final major version of the Studio add-on, with future updates being byte-sized chunks.
+
+This decision also aligned with my other add-ons where new versions were released every month or so, along with the fact that features are complete for most add-ons. The new regular update schedule for SPL add-on was implemented as of June 2017.
+
+There were two more implications of this decision:
+
+* No more waits: a new stable feature should not be held up for up to six months if it is ready for the public, thus updates include both new features and bug fixes.
+* The Test Drive program (see below) should not be an exclusive thing anymore, but an opt-in process, as I felt early feedback loop is crucial to success of a product such as this add-on.
+
+With this in mind, the following things were changed in 2017:
+
+* No more betas: the development branch (now called slow ring) is considered live beta branch.
+* Anyone can switch to try build branch (now called fast ring snapshots) provided that they are willing to provide early feedback.
+* Long-term support updates are now tied to new major Studio releases.
 
 #### Long-term support release
 
 A typical add-on version is supported until the next add-on version is released (currently several months). However, there are times when an add-on version receives extended support (termed long-term support (LTS) release). This happens if the next major version of Studio is released or a version of Studio with user interface changes is released.
 
-A LTS version is a major version of the SPL add-on with some notable differences:
+A LTS version is a major version or a major periodic release of the SPL add-on with some notable differences:
 
-* Support duration: A LTS version is supported for at least two add-on development cycles (at least a year).
-* Features: A LTS version may contain some features from the next major add-on release.
+* Support duration: A LTS version is supported for at least a year.
+* Features: A LTS version may contain some features from the next major add-on release provided that it can be safely backported.
 * Studio version supported: A LTS version is the last version to support the oldest supported Studio version. This is designed to give people plenty of time to upgrade to newer Studio releases.
 
-As of March 2016, the most recent (and so far the only) LTS version was add-on 3.x (September 2014 to June 2015), with add-on 7.0 designated as the next LTS release. Add-on 3.x was maintained thus:
+As of June 2017, the most recent LTS version is add-on 15.x, formerly 7.x until October 2016 (October 2016 to December 2017). Previous LTS release (and so far the only unsupported LTS by far) was 3.x (September 2014 to June 2015). For example, add-on 3.x was maintained thus:
 
 1. Add-on 3.0 was released in September 2014.
 2. Add-on 3.5 (December 2014) could have been the last maintenance version for add-on 3.x if it was not a LTS version.

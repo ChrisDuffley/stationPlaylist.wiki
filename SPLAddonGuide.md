@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: April 2017 for SPL Studio add-on 17.04
+Revision: June 2017 for SPL Studio add-on 17.06
 
 Author: Joseph Lee
 

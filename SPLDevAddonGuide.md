@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: April 2017 for SPL Studio add-on 17.04
+Revision: June 2017 for SPL Studio add-on 17.2-dev
 
 Author: Joseph Lee
 
@@ -181,7 +181,7 @@ As you work with SPL Studio, the following commands are available to obtain vari
 
 * Alt+Shift+T: announces elapsed time for the currently playing trakc.
 * Control+Alt+T: Announces the remaining time for the currently playing track.
-* NVDA+Shift+F12: Announces broadcaster time (time as reported by Studio such as 5 minutes to 2).
+* NVDA+Shift+F12: Announces broadcaster time (time as reported by Studio such as 5 minutes to 2). Pressing this command twice will announce minutes and secondsl eft until top of the next hour.
 * SPL Assistant, H: Announces the duration of the playlist for the hour slot.
 * SPL Assistant, Shift+H: Announces remaining track duration for the current hour slot.
 * SPL Assistant, P: Announces whether a track is playing.
@@ -297,9 +297,9 @@ If you need to fill an hour slot with a track, you can find one by using time ra
 
 ### Track finder
 
-If you are focused on the track list and wish to find a track (by artist name or by song title), you can use track finder to locate the desired track. To find tracks, press Control+NVDA+F (or SPL Assistant, F), then type the part of the name of the track. NvDA will locate the track with the given name, or if it cannot find it, will alert you that it cannot do so.
+If you are focused on the track list and wish to find a track (by artist name or by song title), you can use track finder to locate the desired track. To find tracks, press Control+NVDA+F (or SPL Assistant, F), then type the part of the name of the track into the editable combo box that appears. NvDA will locate the track with the given name, or if it cannot find it, will alert you that it cannot do so.
 
-If you have searched for a track before, press NvDA+F3 to find forward or NVDA+Shift+F3 to find backward.
+If you have searched for a track before, press NvDA+F3 to find forward or NVDA+Shift+F3 to find backward. You can also choose to search a previously entered term from Track Finder dialog's text entry combo box.
 
 Note: Track search terms are case-sensitive.
 
@@ -309,7 +309,7 @@ Track Finder is not limited to searching for artist or title. You can ask NVDA t
 
 This dialog includes the following:
 
-* Search field: enter the information you wish to find in a column.
+* Search field: enter the information you wish to find in a column or choose a term you've searched before.
 * Columns: This combo box allows you to specify which column you wish to search for the entered information.
 
 Note: Pressing NVDA+F3 or NVDA+Shift+F3 will continue to search artist and title.
