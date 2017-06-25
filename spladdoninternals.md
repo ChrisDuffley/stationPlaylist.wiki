@@ -35,6 +35,7 @@ Highlights of past major releases and subsequent maintenance releases include:
 * 7.x: second LTS release, add-on updates, time-based profile switching, Track Columns Explorer and others. This is the last version to support Studio 5.01. Renamed to 15.x in late 2016.
 * 16.10 (formerly 8.0): Columns explorer for Track Tool, selective data resets.
 * 17.04 (formerly 9.0: vertical column navigation, playlist snapshots, support for Studio 5.20.
+* 17.08 (10.0: listener request notification, column header announcement suppression. This is the last major version, with subsequent versions using continuous delivery.
 
 Throughout this article, you'll get a chance to see how the add-on works, design philosophy and how the add-on is being developed, with glimpses into the past and future. My hope is that this add-on internals article would be a valuable reference for users and developers - for users to see the inner workings of this add-on, and for developers to use this add-on as an example of how an add-on is planned, implemented, tested, released and maintained.
 
@@ -303,9 +304,9 @@ Studio add-on comes with some toggle settings that affect the operation of the a
 
 Now you know how the alarm dialogs function, what happenn when you toggle some settings and went through a behind the scenes tour of various time announcement commands. There are other things we need to talk about, and we'll continue our discussion of the Studio app module with how alarms come into play and how status changes are announced.
 
-## Event handling: announcing status changes and activating alarms
+## Event handling: announcing status changes, activating alarms and more
 
-When you are producing a live show, it is important for your screen reader to announce various status changes such as number of listeners, outro notification, playback status and so on. NVDA is an expert when it comes to handling status changes and activating alarms. In this section, we'll learn the magic behind this expertise: handling events.
+When you are producing a live show, it is important for your screen reader to announce various status changes and happenings such as number of listeners, outro notification, playback status, alerting you of listener requests and so on. NVDA is an expert when it comes to handling status changes, activating alarms and more. In this section, we'll learn the magic behind this expertise: handling events.
 
 ### NVDA is event-driven
 
@@ -374,11 +375,18 @@ The structure of event_nameChange function defined in the Studio app module is s
 
 ### Other events defined in the Studio app module
 
-There are three more events defined in the Studio app module. They are:
+There are four more events defined in the Studio app module. They are:
 
 * Gain focus: performs focus-related routines such as checking if you are in Insert Tracks dialog in order to turn off background library scanning (more on background library scan in a future installment).
 * App module gain focus: Used to handle touchscreens (yes, Studio app module has a dedicated SPL touch mode) such as assigning additional commands.
 * App module lose focus: opposite of the event above.
+* Show: this event is specifically designed to respond to listener requests, discussed below.
+
+#### Listener requests
+
+A seldom talked about component of StationPlaylist Studio is the ability to host a website with a PHP script to allow listeners to request tracks to be played by a broadcaster. When a request is made, Studio pops up a listener request dialog that lists requested tracks.
+
+Due to limitations of old NVDA releases, Studio app module did not have an easy way to detect the appearance of this dialog and notify you of listener requests. This is no longer the case, as NVDA allows show events to be registered for background event tracking. However, because anything can fire show events, tracking show events is not recommended. Knowing this, the Studio app module keeps an eye on show events for one and only one window: listener requests, represented by window class name of TRequests, with the only job assigned for this event handler being playing a sound when requests arrive provided that the requests pop-up option is set in Studio.
 
 So far, we have covered things that the app module performs wherever you are in Studio. the next few sections will cover how the app module handles specific situations, such as working with items in the playlist viewer, finding tracks, library scans and so on.
 
@@ -513,7 +521,7 @@ Column content retrieval routine has become one of the cornerstones of the Studi
 
 #### Track Dial: Navigating columns in track items
 
-Note: no longer applicable since 17.04.
+Note: no longer applicable since 17.04, included here for completeness.
 
 The column retriever routine is just one of the activities performed during Track Dial, and to see the beauty of this feature, assign a command to toggle Track Dial (you need to focus on the track item before opening Input Gestures dialog, as Track Dial is used by track items alone). Once you assign a command to toggle Track Dial and toggle this on, Studio will set a flag indicating that Track Dial is on, which causes left and right arrow keys to be assigned to column navigation commands (this flag is stored as part of the add-on configuration database). If you tell NVDA to play beeps for status announcements (see previous chapter), NVDA will play a high beep. Once you are done with Track Dial, press the just assigned command to turn off Track Dial, at which point left and right arrow keys return to their original functions, a low beep will be heard (if told to do so) and Track Dial flag will be cleared.
 
@@ -529,7 +537,7 @@ In order to use this, you must tell NVDA to not use screen order (add-on setting
 
 Once column order and included columns are defined, NVDA will use this information to build track item description text. This is done by repeatedly calling the column retriever routine for columns you wish to hear, then using the column order you defined to build parts of the description text (a combination of a list and str.join is used).
 
-For example, if NVDA is told to announce title and artist (in that specific order), NVDA will first locate title, then will add artist information. This is then presented as, "Title: some title, Artist: some artist".
+For example, if NVDA is told to announce title and artist (in that specific order), NVDA will first locate title, then will add artist information. This is then presented as, "Title: some title, Artist: some artist". It is also possible to suppress announcement of column headers, and this is controlled by the column header announcement checkbox in add-on settings.
 
 #### Track Columns Explorer: Retrieve information from specific columns
 
@@ -591,7 +599,7 @@ But there's more to it than a simple description when it comes to looking at int
 
 ### Recent trends in computing: more and more processors in a single computer
 
-A decade ago, people thought a single core CPU was enough to run multiple programs. This involved the processor spending small fraction of a second devoted to each program. Nowadays, it has become common to see desktops, laptops, smartphones and other small devices using at least two cores (termed multi-core; two cores is dubbed "dual core"). As of 2017, many computers use processors with four cores (dubbed "quad core"), while enthusiasts prefer more cores (the current record holder for desktop computers (as of January 2017) is 10 (deca core), held by Intel Core I7-6950X, a 3 GHz unlocked processor which costs more than 1700 dollars; for servers where more cores are used, the current record holder is a group of eight processors (octa processor) called Intel Xeon E7-8895V3, with each processor boasting eighteen cores with base speed of 2.6 GHz).
+A decade ago, people thought a single core CPU was enough to run multiple programs. This involved the processor spending small fraction of a second devoted to each program. Nowadays, it has become common to see desktops, laptops, smartphones and other small devices using at least two cores (termed multi-core; two cores is dubbed "dual core"). As of 2017, many computers use processors with four cores (dubbed "quad core"), while enthusiasts prefer more cores (the current record holder for desktop computers (as of July 2017) is 18, held by Intel Core I9-7980XE, a 3 GHz unlocked processor which costs 2000 dollars; for servers where more cores are used, the current record holder is a group of eight processors (octa processor) called Intel Xeon E7-8895V3, with each processor boasting eighteen cores with base speed of 2.6 GHz).
 
 Despite the fact that many computers come equipped with multi-core processors, not all programs take advantage of this. Python interpreter is one of those programs, and since NVDA is a Python-based screen reader and due to its operational architecture, many of its operations cannot take advantage of multiple processors. Fortunately, Python provides a way to simulate this - run certain tasks in the background, and this is utilized by NVDA and some of its add-ons as you'll see in this article on library scan and microphone alarm.
 
@@ -717,7 +725,7 @@ C. Next, the helper routine will try to locate the name of the jingle assigned t
 5. Back at the cartExplorerInit function, if no erorrs were found while parsing a cart bank, it'll move onto the next one, otherwise it will inform the Studio app module by modifying a flag value in the carts dictionary (stored as an integer, representing number of cart bankks with errors).
 6. By now cartExplorerInit is desperate to pass the carts dictionary to someone, and this someone turns out to be the Studio app module - once picked up by the app module, carts dictionary is hired by you to look up cart names for cart keys while you use Cart Explorer (to fire the carts dictionary, simply deactivate Cart Explorer by pressing Control+NVDA+3).
 
-In effect, the routine above (the "magic" behind Cart Explorer) replaced a hand-written cart bank parser and simplified the add-on code (I regret not investigating CSV last year). As far as user experience is concerned, this is same as Cart Explorer 1, with the difference being the parsing routine. With the addition of splmisc.cartExplorerInit, the majority of the splmisc module (miscellaneous services, containing the Track Finder/Column Search combo dialog, column retriever and Cart Explorer preparation tool) was completed. But the innovations continued.
+In effect, the routine above (the "magic" behind Cart Explorer) replaced a hand-written cart bank parser and simplified the add-on code (I regret not investigating CSV module in 2014). As far as user experience is concerned, this is same as Cart Explorer 1, with the difference being the parsing routine. With the addition of splmisc.cartExplorerInit, the majority of the splmisc module (miscellaneous services, containing the Track Finder/Column Search combo dialog, column retriever and Cart Explorer preparation tool) was completed. But the innovations continued.
 
 ### Enter Cart Explorer version 3: file modification timestamps
 
@@ -1259,7 +1267,7 @@ Copyrights: StationPlaylist Studio, Track Tool and StationPlaylist Encoders are 
 2. Window-Eyes app for StationPlaylist (Jeff Bishop/AI Squared): https://www.gwmicro.com/App_Central/Apps/App_Details/index.php?scriptid=1268&readMore&media=print
 3. Plug-in (Wikipedia): https://en.wikipedia.org/wiki/Plug-in_(computing)
 4. Application Programming Interface (Wikipedia): https://en.wikipedia.org/wiki/Application_programming_interface
-5. Python 2.7.10 documentation overview (Python Software Foundation): https://docs.python.org/2/
+5. Python 2.7.13 documentation overview (Python Software Foundation): https://docs.python.org/2/
 6. Handle (Wikipedia): https://en.wikipedia.org/wiki/Handle_(computing)
 7. What is a Windows handle (Stack Overflow): http://stackoverflow.com/questions/902967/what-is-a-windows-handle
 8. FindWindow (user32.dll) reference (Windows API): https://msdn.microsoft.com/en-us/library/windows/desktop/ms633499(v=vs.85).aspx

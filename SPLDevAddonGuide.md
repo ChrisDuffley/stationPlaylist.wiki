@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: June 2017 for SPL Studio add-on 17.2-dev
+Revision: July 2017 for SPL Studio add-on 17.08beta
 
 Author: Joseph Lee
 
@@ -444,7 +444,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Metadata streaming: The metadata streaming combo box and manage metadata streaming button and the subsequent dialog controls when Studio will connect to metadata streams and to announce streaming status. See metadata streaming section for details.
 * Column order controls: The next two controls (Use screen order checkbox and Manage column announcements button) controls column announcement order. See column announcement section for details.
 * Columns explorer: The next two buttons opens dialogs where you can configure columns explorer slots when you use Studio and/or Track Tool, respectively. See Columns Explorer section for details.
-* Announcing various status messages: Select "status announcement" button to open a dialog containing three checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count and name of the currently playing cart and the track name (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
+* Announcing various status messages: Select "status announcement" button to open a dialog containing four checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track. It also includes a combo box to configure announcement of name of the playing track (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
 * Advanced settings: This dialog allows you to configure various advanced options. See the next section for details.
 
 After configuring the above settings, select OK from main settings dialog to save your changes or Cancel to discard them.
@@ -456,7 +456,7 @@ Note: you can use this dialog to reset add-on settings and other data to default
 The following are options in advanced settings dialog:
 
 * Automatically check for add-on updates (enabled by default): Check this box if you'd like NVDA to check for updated version of the Studio add-on (requires you to use Studio while checking for updates).
-* Update check interval (weekly or 7 days by default): If automatic update check is turned on, this option will let you choose the update check frequency between 1 day (24 hours) and a month (30 days).
+* Update check interval (monthly or 30 days by default): If automatic update check is turned on, this option will let you choose the update check frequency between 0 days and six months (180 days). If set to 0 (zero) days, NVDA will check for add-on updates when Studio starts.
 * Update channel (channel list varies): This combo box allows you to select the update channel. If you are using Test Drive (try) builds, this combo box isn't available, as you'll receive updates from Test Drive channel. See update channel entry in FAQ's below for details.
 * Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
 * Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
