@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: July 2017 for SPL Studio add-on 17.07
+Revision: August 2017 for SPL Studio add-on 17.08
 
 Author: Joseph Lee
 
@@ -42,10 +42,10 @@ And so much more (some features are under development).
 
 ## Add-on requirements and versions
 
-The SPL Studio add-on 17.04-dev requires the following:
+The SPL Studio add-on 17.08 requires the following:
 
 * An evaluation or a registered copy of Station Playlist Studio version 5.10 or later installed on a computer running Windows XP or later. If using Studio 5.10 or 5.11, use builds 43 and 13 or later, respectively.
-* NVDA 2016.4 or later. Certain functionality will require recent versions of NVDA.
+* NVDA 2017.1 or later. Certain functionality will require recent versions of NVDA.
 
 ### About version numbers
 
@@ -154,7 +154,7 @@ To configure column slots, open add-on settings, then select Columns Explorer. Y
 
 ### Customizing column announcements
 
-By default, NVDA will announce all available information about a track. However, you can ask NVDA to not announce certain columns or change column announcement order.
+By default, NVDA will announce all available information about a track. However, you can ask NVDA to not announce certain columns, change column announcement order, or prevent announcement of column header text such as Artist, Genre and so on.
 
 To customize column order or exclude certain columns from being announced, open add-on settings, then uncheck "use screen order" checkbox. Then select "Manage column announcements". The controls in this dialog are:
 
@@ -163,7 +163,9 @@ To customize column order or exclude certain columns from being announced, open 
 
 After configuring column order or announcement, select OK, then select OK from the main settings dialog.
 
-Note: To return to default behavior, from add-on settings, check "Use screen order". Artist and title are always announced.
+To let NVDA only announce column content, from add-on settings, uncheck "Include column headers when announcing track information". With this checkbox checked, NVDA may say things such as, "Artist: artist name", and if unchecked, NVDA will only say, "artist name".
+
+Note: To return to default behavior of announcing columns in screen order and/or announce all columns, from add-on settings, check "Use screen order". Artist and title are always announced.
 
 ### Track comments
 
@@ -173,18 +175,24 @@ To add a track comment, press Alt+NVDA+C three times. Type your comment and pres
 
 Note: You cannot add track comments to hour markers, break notes and other such tracks.
 
+### Listener requests
+
+From time to time, listeners may chime in and request a track or two to be played. Provided that you are using the StationPlaylist request scripts on your website, you can be notified of request arrival. When this happens, NVDA will play a beep to notify you of this. Once requests arrive, press Control+Q from StationPlaylist to open requests window.
+
+Note: in order to use this, StationPlaylist must be set to pop up requests window when requests arrive.
+
 ### Playlist and time information
 
 As you work with SPL Studio, the following commands are available to obtain various information about current playlist and the currently playing track:
 
 * Alt+Shift+T: announces elapsed time for the currently playing trakc.
 * Control+Alt+T: Announces the remaining time for the currently playing track.
-* NVDA+Shift+F12: Announces broadcaster time (time as reported by Studio such as 5 minutes to 2).
+* NVDA+Shift+F12: Announces broadcaster time (time as reported by Studio such as 5 minutes to 2). Pressing this command twice will announce minutes and secondsl eft until top of the next hour.
 * SPL Assistant, H: Announces the duration of the playlist for the hour slot.
 * SPL Assistant, Shift+H: Announces remaining track duration for the current hour slot.
 * SPL Assistant, P: Announces whether a track is playing.
-* SPL Assistant, C: Announces the title of the currently playing track.
-* SPL Assistant, N: Announces name and duration of the next track if selected.
+* SPL Assistant, C: Announces the title of the currently playing track and playback player, if any.
+* SPL Assistant, N: Announces name and duration of the next track if selected, as well as the player that will be used to play the track.
 * SPL Assistant, S: Announces the time when the selected track will be played (scheduled).
 * SPL Assistant, Shift+S: Announces length of time before the current track will play (i.e. starts in; you should use this command about a second after moving to a new track).
 * SPL Assistant, D: Announces duration of the remaining tracks in the playlist (may become inaccurate (up to several seconds) for very long playlists).
@@ -192,6 +200,8 @@ As you work with SPL Studio, the following commands are available to obtain vari
 * SPL Assistant, F8: Takes a snapshot of the current playlist and presents information about the playlist on a window. These include total duration of the playlist (from start to finish), name of the longest track, number of categories and so on.
 
 In addition, you can assign a command via NVDA's Input Gestures dialog to announce time in hours, minutes and seconds as reported by Studio.
+
+Note: for current and next track commands, you can ask NVDA to announce internal player used for playback, as Studio uses multiple internal players for track playback.
 
 ### Playlist snapshots
 
@@ -295,9 +305,9 @@ If you need to fill an hour slot with a track, you can find one by using time ra
 
 ### Track finder
 
-If you are focused on the track list and wish to find a track (by artist name or by song title), you can use track finder to locate the desired track. To find tracks, press Control+NVDA+F (or SPL Assistant, F), then type the part of the name of the track. NvDA will locate the track with the given name, or if it cannot find it, will alert you that it cannot do so.
+If you are focused on the track list and wish to find a track (by artist name or by song title), you can use track finder to locate the desired track. To find tracks, press Control+NVDA+F (or SPL Assistant, F), then type the part of the name of the track into the editable combo box that appears. NvDA will locate the track with the given name, or if it cannot find it, will alert you that it cannot do so.
 
-If you have searched for a track before, press NvDA+F3 to find forward or NVDA+Shift+F3 to find backward.
+If you have searched for a track before, press NvDA+F3 to find forward or NVDA+Shift+F3 to find backward. You can also choose to search a previously entered term from Track Finder dialog's text entry combo box.
 
 Note: Track search terms are case-sensitive.
 
@@ -307,7 +317,7 @@ Track Finder is not limited to searching for artist or title. You can ask NVDA t
 
 This dialog includes the following:
 
-* Search field: enter the information you wish to find in a column.
+* Search field: enter the information you wish to find in a column or choose a term you've searched before.
 * Columns: This combo box allows you to specify which column you wish to search for the entered information.
 
 Note: Pressing NVDA+F3 or NVDA+Shift+F3 will continue to search artist and title.
@@ -437,12 +447,15 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Announce hour values when announcing track or playlist duration (on by default): If duration of the track or a playlist exceeds one hour, NVDA will announce minutes and seconds or hours, minutes and seconds when this option is disabled or enabled, respectively.
 * Vertical column navigation announcement (currently reviewing column by default): When you move through columns vertically, you can ask NVDA to keep you on the column you are currently reviewing or announce a specific column. Choose the option or the column you want from this combo box.
 * Beep for different track categories (disabled by default): Enabling this option allows NVDA to play different beeps for different track categories when moving between tracks in playlist viewer. See playlist viewer section for details.
+* Track comment announcement (off by default): Select how NVDA will notify you of track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
 * Notify when located at top or bottom of playlist viewer (enabled by default): If this is turned on, a beep will be heard when you are at the top or bottom of the playlist.
-* Track comment announcement (off by default): Select how NVDA will notify track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
+* Play a sound when listener requests arrive (enabled by default): if checked, NVDA will play a beep to indicate request arrival. See listener requests section for details.
+* Playlist snapshots: use playlist snapshots dialog to configure information to be gathered when you issue playlist snapshots command. See playlist snapshots section for details.
 * Metadata streaming: The metadata streaming combo box and manage metadata streaming button and the subsequent dialog controls when Studio will connect to metadata streams and to announce streaming status. See metadata streaming section for details.
 * Column order controls: The next two controls (Use screen order checkbox and Manage column announcements button) controls column announcement order. See column announcement section for details.
+* Include column headers when announcing track information (enabled by default): if turned on, column header text will be announced along with column content. see column announcement section for details.
 * Columns explorer: The next two buttons opens dialogs where you can configure columns explorer slots when you use Studio and/or Track Tool, respectively. See Columns Explorer section for details.
-* Announcing various status messages: Select "status announcement" button to open a dialog containing three checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count and name of the currently playing cart and the track name (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
+* Announcing various status messages: Select "status announcement" button to open a dialog containing four checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track. It also includes a combo box to configure announcement of name of the playing track (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
 * Advanced settings: This dialog allows you to configure various advanced options. See the next section for details.
 
 After configuring the above settings, select OK from main settings dialog to save your changes or Cancel to discard them.
@@ -454,8 +467,8 @@ Note: you can use this dialog to reset add-on settings and other data to default
 The following are options in advanced settings dialog:
 
 * Automatically check for add-on updates (enabled by default): Check this box if you'd like NVDA to check for updated version of the Studio add-on (requires you to use Studio while checking for updates).
-* Update check interval (weekly or 7 days by default): If automatic update check is turned on, this option will let you choose the update check frequency between 1 day (24 hours) and a month (30 days).
-* Update channel (channel list varies): This combo box allows you to select the update channel. If you are using Test Drive (try) builds, this combo box isn't available, as you'll receive updates from Test Drive channel. See update channel entry in FAQ's below for details.
+* Update check interval (monthly or 30 days by default): If automatic update check is turned on, this option will let you choose the update check frequency between 0 days and six months (180 days). If set to 0 (zero) days, NVDA will check for add-on updates when Studio starts.
+* Update channel (channel list varies): This combo box allows you to select the update channel. See update channel entry in FAQ's below for details.
 * Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
 * Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
 
@@ -481,7 +494,7 @@ StationPlaylist add-on takes this one step further. If you host multiple shows, 
 
 So far, we've dealt with only one profile: normal profile. By default, NVDA uses default broadcast profile when adjusting settings. You can then use this profile to create new profiles based on this profile, or create a new profile with default settings applied.
 
-As of add-on 7.0, the following settings can be stored in profiles:
+As of add-on 17.08, the following settings can be stored in profiles:
 
 * End of track notification toggle.
 * End of track alarm.
@@ -491,6 +504,7 @@ As of add-on 7.0, the following settings can be stored in profiles:
 * Microphone alarm interval.
 * Use screen order when announcing columns.
 * Column announcement order and included columns.
+* Include column headers when announcing track information.
 * Metadata streaming URL's.
 
 Broadcast profiles are managed from Studio add-on settings dialog. Profile-related controls are as follows:
@@ -781,30 +795,30 @@ There is a dedicated mailing list for users of NVDA and SPL, which can be found 
 
 Q. Can I test the absolute latest version of the add-on for testing purposes?
 
-Yes (called Studio Add-on Test Drive program). Anyone can test latest version for free. First, subscribe to NvDA SPL list, then look for messages regarding Test Drive builds (sometimes called try builds). Note that try builds are bleeding-edge code (equivalent to NVDA's next snapshots), so don't try them in a production environment.
+Yes (called Studio Add-on Test Drive program). Anyone can test latest version for free. First, subscribe to NvDA SPL list, then look for messages regarding Test Drive builds (sometimes called development snapshots). Note that some snapshots (particularly ones designated as Test Drive Fast) are bleeding-edge code (equivalent to NVDA's next snapshots), so don't try them in a production environment.
 
 Q. I keep hearing about LTS releases. What are they?
 
-LTS stands for long-term support. This is a special version of a software that will be supported for a very long time.
+LTS stands for long-term support. This is a special version of a software that will be supported for a very long time for stability reasons.
 
-Usually a major version of the StationPlaylist Studio add-on for NVDA receives support until the next major version is released (typically several months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
+Usually a major version of the StationPlaylist Studio add-on for NVDA receives support until the next major version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
 
-As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively.
+As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for late 2018 or when the next major version of Studio is released, whichever happens later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.x (January 2014-December 2017).
-* Studio 5.1x: Add-on 3.2 to 18.x (November 2014-December 2019).
-* Studio 5.2x: Add-on 16.11 to 20.x (November 2016-December 2021).
+* Studio 5.1x: Add-on 3.2 to next LTS (November 2014-December 2019 at the earliest).
+* Studio 5.2x: Add-on 16.11 to a future LTS (November 2016-December 2021 at the earliest).
 
 Q. What are update channels?
 
-With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2016, there are four regular and two limited time channels:
+With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2017, there are four regular and two limited time channels:
 
 * Canary (or source code level): This includes development branches other than the ones below and is meant for add-on developers (currently one).
-* Try builds: This is for Test Drive Program participants, or in some cases, for the add-on developer to work with one or more users in testing features and troubleshooting bugs.
-* Public snapshots: This designates "master" branch in the source code repository and includes features tested by try build users and will show up in the next stable version.
+* Try builds (Test Drive Fast): This is for Test Drive Program participants, or in some cases, for the add-on developer to work with one or more users in testing features and troubleshooting bugs.
+* Public snapshots (Test Drive Slow): This designates "master" branch in the source code repository and includes features tested by try build users and will show up in the next stable version.
 * Stable: Designates stable releases ("stable" branch in the source code repository).
 
 In addition, "beta" and/or "long-term support" (LTS) channels appear during beta testing phase or to support a major version for a long time, respectively.
@@ -813,8 +827,8 @@ Q. Can I switch between all available update channels?
 
 Different release types will support different update channels. The possible channels for each release type are:
 
-* Canary and try builds: update to respective channels only (canary is source code only). For these releases, update channel combo box will not appear.
-* Snapshots: to other snapshot builds or beta builds if this is such a case.
+* Canary and offline try builds: update to respective channels only (canary is source code only). For these releases, update channel combo box will not appear. The offline try builds are testing builds meant to troubleshoot an issue with one or more broadcasters.
+* Snapshots (Fast or slow): to other snapshot builds or beta builds if this is such a case.
 * Beta: Only beta builds (several snapshot updates, then to the stable build in the end).
 * Stable: Stable build only, or to beta or long-term if there is an active beta testing cycle going on or if an LTS version is being maintained, respectively.
 * Longterm: Stable or LTS.

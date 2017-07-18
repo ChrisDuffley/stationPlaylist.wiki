@@ -177,6 +177,12 @@ To add a track comment, press Alt+NVDA+C three times. Type your comment and pres
 
 Note: You cannot add track comments to hour markers, break notes and other such tracks.
 
+### Listener requests
+
+From time to time, listeners may chime in and request a track or two to be played. Provided that you are using the StationPlaylist request scripts on your website, you can be notified of request arrival. When this happens, NVDA will play a beep to notify you of this. Once requests arrive, press Control+Q from StationPlaylist to open requests window.
+
+Note: in order to use this, StationPlaylist must be set to pop up requests window when requests arrive.
+
 ### Playlist and time information
 
 As you work with SPL Studio, the following commands are available to obtain various information about current playlist and the currently playing track:
@@ -187,8 +193,8 @@ As you work with SPL Studio, the following commands are available to obtain vari
 * SPL Assistant, H: Announces the duration of the playlist for the hour slot.
 * SPL Assistant, Shift+H: Announces remaining track duration for the current hour slot.
 * SPL Assistant, P: Announces whether a track is playing.
-* SPL Assistant, C: Announces the title of the currently playing track.
-* SPL Assistant, N: Announces name and duration of the next track if selected.
+* SPL Assistant, C: Announces the title of the currently playing track and playback player, if any.
+* SPL Assistant, N: Announces name and duration of the next track if selected, as well as the player that will be used to play the track.
 * SPL Assistant, S: Announces the time when the selected track will be played (scheduled).
 * SPL Assistant, Shift+S: Announces length of time before the current track will play (i.e. starts in; you should use this command about a second after moving to a new track).
 * SPL Assistant, D: Announces duration of the remaining tracks in the playlist (may become inaccurate (up to several seconds) for very long playlists).
@@ -196,6 +202,8 @@ As you work with SPL Studio, the following commands are available to obtain vari
 * SPL Assistant, F8: Takes a snapshot of the current playlist and presents information about the playlist on a window. These include total duration of the playlist (from start to finish), name of the longest track, number of categories and so on.
 
 In addition, you can assign a command via NVDA's Input Gestures dialog to announce time in hours, minutes and seconds as reported by Studio.
+
+Note: for current and next track commands, you can ask NVDA to announce internal player used for playback, as Studio uses multiple internal players for track playback.
 
 ### Playlist snapshots
 
@@ -441,8 +449,10 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Announce hour values when announcing track or playlist duration (on by default): If duration of the track or a playlist exceeds one hour, NVDA will announce minutes and seconds or hours, minutes and seconds when this option is disabled or enabled, respectively.
 * Vertical column navigation announcement (currently reviewing column by default): When you move through columns vertically, you can ask NVDA to keep you on the column you are currently reviewing or announce a specific column. Choose the option or the column you want from this combo box.
 * Beep for different track categories (disabled by default): Enabling this option allows NVDA to play different beeps for different track categories when moving between tracks in playlist viewer. See playlist viewer section for details.
+* Track comment announcement (off by default): Select how NVDA will notify you of track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
 * Notify when located at top or bottom of playlist viewer (enabled by default): If this is turned on, a beep will be heard when you are at the top or bottom of the playlist.
-* Track comment announcement (off by default): Select how NVDA will notify track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
+* Play a sound when listener requests arrive (enabled by default): if checked, NVDA will play a beep to indicate request arrival. See listener requests section for details.
+* Playlist snapshots: use playlist snapshots dialog to configure information to be gathered when you issue playlist snapshots command. See playlist snapshots section for details.
 * Metadata streaming: The metadata streaming combo box and manage metadata streaming button and the subsequent dialog controls when Studio will connect to metadata streams and to announce streaming status. See metadata streaming section for details.
 * Column order controls: The next two controls (Use screen order checkbox and Manage column announcements button) controls column announcement order. See column announcement section for details.
 * Include column headers when announcing track information (enabled by default): if turned on, column header text will be announced along with column content. see column announcement section for details.
@@ -787,22 +797,22 @@ There is a dedicated mailing list for users of NVDA and SPL, which can be found 
 
 Q. Can I test the absolute latest version of the add-on for testing purposes?
 
-Yes (called Studio Add-on Test Drive program). Anyone can test latest version for free. First, subscribe to NvDA SPL list, then look for messages regarding Test Drive builds (sometimes called development snapshots). Note that try builds are bleeding-edge code (equivalent to NVDA's next snapshots), so don't try them in a production environment.
+Yes (called Studio Add-on Test Drive program). Anyone can test latest version for free. First, subscribe to NvDA SPL list, then look for messages regarding Test Drive builds (sometimes called development snapshots). Note that some snapshots (particularly ones designated as Test Drive Fast) are bleeding-edge code (equivalent to NVDA's next snapshots), so don't try them in a production environment.
 
 Q. I keep hearing about LTS releases. What are they?
 
-LTS stands for long-term support. This is a special version of a software that will be supported for a very long time.
+LTS stands for long-term support. This is a special version of a software that will be supported for a very long time for stability reasons.
 
-Usually a major version of the StationPlaylist Studio add-on for NVDA receives support until the next major version is released (typically several months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
+Usually a major version of the StationPlaylist Studio add-on for NVDA receives support until the next major version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
 
-As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively.
+As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for late 2018 or when the next major version of Studio is released, whichever happens later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.x (January 2014-December 2017).
-* Studio 5.1x: Add-on 3.2 to 18.x (November 2014-December 2019).
-* Studio 5.2x: Add-on 16.11 to 20.x (November 2016-December 2021).
+* Studio 5.1x: Add-on 3.2 to next LTS (November 2014-December 2019 at the earliest).
+* Studio 5.2x: Add-on 16.11 to a future LTS (November 2016-December 2021 at the earliest).
 
 Q. What are update channels?
 
@@ -819,7 +829,7 @@ Q. Can I switch between all available update channels?
 
 Different release types will support different update channels. The possible channels for each release type are:
 
-* Canary and try builds: update to respective channels only (canary is source code only). For these releases, update channel combo box will not appear.
+* Canary and offline try builds: update to respective channels only (canary is source code only). For these releases, update channel combo box will not appear. The offline try builds are testing builds meant to troubleshoot an issue with one or more broadcasters.
 * Snapshots (Fast or slow): to other snapshot builds or beta builds if this is such a case.
 * Beta: Only beta builds (several snapshot updates, then to the stable build in the end).
 * Stable: Stable build only, or to beta or long-term if there is an active beta testing cycle going on or if an LTS version is being maintained, respectively.
