@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: August 2017 for SPL Studio add-on 17.08
+Revision: September 2017 for SPL Studio add-on 17.09
 
 Author: Joseph Lee
 
@@ -42,10 +42,10 @@ And so much more (some features are under development).
 
 ## Add-on requirements and versions
 
-The SPL Studio add-on 17.08 requires the following:
+The SPL Studio add-on 17.04-dev requires the following:
 
 * An evaluation or a registered copy of Station Playlist Studio version 5.10 or later installed on a computer running Windows XP or later. If using Studio 5.10 or 5.11, use builds 43 and 13 or later, respectively.
-* NVDA 2017.1 or later. Certain functionality will require recent versions of NVDA.
+* NVDA 2016.4 or later. Certain functionality will require recent versions of NVDA.
 
 ### About version numbers
 
@@ -665,14 +665,14 @@ In version 2.0 and later, some commands were removed. You can get them back by a
 * Switching to SPL Studio from any program.
 * Obtaining Studio status information from any program.
 * Announcing time in hours, minutes and seconds.
-* Toggling Track Dial prior to 2017 (to do this, first select a track, then open NVDA's input gestures dialog).
-* Toggling Track Dial for Track Tool prior to 2017: same as above, except first select a track from Track Tool, then open Input Gestures dialog. In add-on 6.0, this is optional.
 * Column Search.
+* Time range finder.
 * Announcing weather and temperature information.
 * Announcing title and duration of the next track if any.
 * Announcing title and length of the currently playing track.
 * Announcing metadata streaming status.
 * Opening a dialog to quickly toggle metadata streaming.
+* Obtaining playlist snapshots.
 
 Q. Can I use SPL Assistant commands from Studio windows other than playlist viewer?
 
@@ -688,7 +688,9 @@ Due to an issue with Studio itself, you need to install add-on 5.6 or later to l
 
 Q. How can I view latest cart assignments?
 
-After you edit cart assignments via cart edit mode, reenter cart explorer to view updated cart assignments.
+Prior to 2017: after you edit cart assignments via cart edit mode, reenter cart explorer to view updated cart assignments.
+
+2017 and later: when you exit cart edit mode, cart explorer will reflect latest cart assignments.
 
 Q. When I try to switch to Studio, NVDA says, "SPL minimized."
 
@@ -779,7 +781,9 @@ If you are using add-on version 3.3 and later, you can press F9 or Control+F9 fr
 
 Q. How can I monitor all encoders when connecting all of them at once by pressing Control+F9 from SAM encoder window?
 
-Move through the encoders and press F9. Note that you should not set any encoder to trigger NVDA to focus to Studio when connected. Instead, please set one of the encoders to trigger Studio to play the first track when connected.
+Prior to 2016: move through the encoders and press F9. Note that you should not set any encoder to trigger NVDA to focus to Studio when connected. Instead, please set one of the encoders to trigger Studio to play the first track when connected.
+
+2016 and later: press Control+F9. Note that one of the streams should be set so Studio can start playback once connected.
 
 Q. Playback volume is lowered in Studio whenever NVDA speaks.
 
@@ -791,7 +795,7 @@ This is one of the limitations of Studio and/or the add-on. One owrkaround is to
 
 Q. What is the best way to suggest new features, send bug reports or connect with other add-on users?
 
-There is a dedicated mailing list for users of NVDA and SPL, which can be found at http://groups.io/g/nvda-spl.
+There is a dedicated mailing list for users of NVDA and SPL, which can be found at https://groups.io/g/nvda-spl.
 
 Q. Can I test the absolute latest version of the add-on for testing purposes?
 
@@ -814,14 +818,15 @@ Q. Which versions of Studio are supported by which add-on releases?
 
 Q. What are update channels?
 
-With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2017, there are four regular and two limited time channels:
+With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2017, there are four regular and three limited time channels:
 
 * Canary (or source code level): This includes development branches other than the ones below and is meant for add-on developers (currently one).
-* Try builds (Test Drive Fast): This is for Test Drive Program participants, or in some cases, for the add-on developer to work with one or more users in testing features and troubleshooting bugs.
-* Public snapshots (Test Drive Slow): This designates "master" branch in the source code repository and includes features tested by try build users and will show up in the next stable version.
+* Try builds: sometimes called "offline try builds", meant to troubleshoot issues with one or more broadcasters.
+* Bleeding-edge (Test Drive Fast): This is for those who wants to test latest and greatest features and provide early feedback, or in some cases, for the add-on developer to work with one or more users in testing features and troubleshooting bugs. Prior to spring 2017, only those on Test Drive program can switch to this channel, relaxed since then to allow anyone to test builds from this channel.
+* Live beta (Test Drive Slow): This designates "master" branch in the source code repository and includes features tested by Test Drive Fast channel users and will show up in the next stable version.
 * Stable: Designates stable releases ("stable" branch in the source code repository).
 
-In addition, "beta" and/or "long-term support" (LTS) channels appear during beta testing phase or to support a major version for a long time, respectively.
+In addition, prior to and during LTS maintenance, "LTS Prep" and "Longterm" channels are created.
 
 Q. Can I switch between all available update channels?
 
@@ -829,7 +834,7 @@ Different release types will support different update channels. The possible cha
 
 * Canary and offline try builds: update to respective channels only (canary is source code only). For these releases, update channel combo box will not appear. The offline try builds are testing builds meant to troubleshoot an issue with one or more broadcasters.
 * Snapshots (Fast or slow): to other snapshot builds or beta builds if this is such a case.
-* Beta: Only beta builds (several snapshot updates, then to the stable build in the end).
+* Beta (prior to 2018): Only beta builds (several snapshot updates, then to the stable build in the end).
 * Stable: Stable build only, or to beta or long-term if there is an active beta testing cycle going on or if an LTS version is being maintained, respectively.
 * Longterm: Stable or LTS.
 
