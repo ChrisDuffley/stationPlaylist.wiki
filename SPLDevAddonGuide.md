@@ -805,14 +805,21 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a major version of the StationPlaylist Studio add-on for NVDA receives support until the next major version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
 
-As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for late 2018 or when the next major version of Studio is released, whichever happens later.
+As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for mid-2018 or when the next major version of Studio is released, whichever happens later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.x (January 2014-December 2017).
-* Studio 5.1x: Add-on 3.2 to next LTS (November 2014-December 2019 at the earliest).
-* Studio 5.2x: Add-on 16.11 to a future LTS (November 2016-December 2021 at the earliest).
+* Studio 5.10: Add-on 3.2 to next LTS (November 2014-June 2019 at the earliest). This is also the last release series to support Windows versions earlier than Windows 7 Service Pack 1.
+* Studio 5.11 and 5.20: Add-on 16.11 to a future LTS (November 2016-December 2021 at the earliest).
+* Studio 5.30: Add-on 17.1x to a future LTS (November 2017 to December 2022 at the earliest).
+
+Note: the schedule above is subject to change.
+
+Q. After 2017, can I use the add-on on Windows versions prior to Windows 7 Service Pack 1?
+
+In August 2017, NV Access announced that NVDA 2017.3 is the last version to support Windows releases prior to Windows 7 Service Pack 1. To cater to needs of broadcasters who might be using earlier Windows releases such as Windows XP, the add-on will support older Windows versions for a foreseeable future, with an LTS scheduled for 2018 marked as the last release series to support old Windows releases.
 
 Q. What are update channels?
 
