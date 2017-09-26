@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: September 2017 for SPL Studio add-on 17.09
+Revision: October 2017 for SPL Studio add-on 17.10
 
 Author: Joseph Lee
 
@@ -42,14 +42,19 @@ And so much more (some features are under development).
 
 ## Add-on requirements and versions
 
-The SPL Studio add-on 17.04-dev requires the following:
+The SPL Studio add-on 17.10 requires the following:
 
 * An evaluation or a registered copy of Station Playlist Studio version 5.10 or later installed on a computer running Windows XP or later. If using Studio 5.10 or 5.11, use builds 43 and 13 or later, respectively.
-* NVDA 2016.4 or later. Certain functionality will require recent versions of NVDA.
+	* If using StationPlaylist Studio 5.0x and/or Windows releases prior to Windows 7 Service Pack 1, use 15.x-LTS (long-term support). Certain features discussed in this guide are unavailable when using LTS series.
+* NVDA 2017.1 or later. Certain functionality will require recent versions of NVDA.
 
 ### About version numbers
 
 Until 2016, add-on versions were identified by major.minor. This has changed in late 2016 so versions are now identified by year.month.revision. For long-term support versions, year.month will correspond to the LTS release date (e.g. 16.10.4-lts).
+
+### Support for old Windows releases
+
+In August 2017, NV Access announced end of support for Windows XP, Vista and 7 without Service Pack 1. Consequently, support for these Windows releases from this add-on will end in April 2018. After January 2018, old Windows releases will not be supported on stable versions of the add-on, with only 15.x-LTS supporting these releases.
 
 ## Obtaining, installing and updating the add-on
 
@@ -259,17 +264,31 @@ Note: When the microphone is turned on with or without fade, pressing M from SPL
 
 NVDA isn't the only screen reader with scripts for Studio. There are scripts for JAWS for Windows and Window-Eyes that provides similar functionality to NVDA add-on.
 
-The SPL Assistant layer commands described throughout this guide are the default commands when the add-on is first installed. You can change layer command compatibility by going to Advanced Settings in add-on settings dialog. See the section on advanced settings for details and commands used when compatibility mode is active.
+The SPL Assistant layer commands described throughout this guide are the default commands when the add-on is first installed. You can change layer command compatibility by going to Advanced Settings in add-on settings dialog.
+
+Following are SPL Assistant command assignments when JAWS for Windows layout is active:
+
+* C: Cart Explorer (you can toggle this by pressing Alt+NVDA+3).
+* L: Listener count.
+* R: Playlist duration.
+
+Following are SPL Assistant command assignments when Window-Eyes layout is in use:
+
+* E: Elapsed time of the currently playing track.
+* G: Metadata streaming status.
+* R: Remaining time for the currently playing track.
+
+Other SPL Assistant commands described in this guide are same across all layouts.
 
 ### Status announcements
 
 Sometimes, you might find that NVDA might be too verbose when announcing status information such as toggling automation from the main playlist window. You can ask NVDA to play beeps instead of announcing status for these options while toggling them.
 
-To change this (which will become permanent), open SPL add-on settings and select Beep for status announcements checkbox. When you change status announcements to beeps, NvDA will play beeps to indicate events such as toggling microphone, end of track announcements and so on. These settings will also work if you are using SPL Controller to toggle Studio options (see below).
+To change this (which will become permanent), open SPL add-on settings, go to General Add-on Settings dialog, then select Beep for status announcements checkbox. When you change status announcements to beeps, NvDA will play beeps to indicate events such as toggling microphone, end of track announcements and so on. These settings will also work if you are using SPL Controller to toggle Studio options (see below).
 
 ### Message verbosity
 
-When status such as automation changes, you may not wish to hear the complete announcement. If you would like to hear just enough information, you can change message verbosity from add-on settings dialog.
+When status such as automation changes, you may not wish to hear the complete announcement. If you would like to hear just enough information, you can change message verbosity from add-on settings dialog under General Add-on Settings.
 
 There are two verbosity levels to choose from:
 
@@ -360,7 +379,7 @@ Once you've selected your music directory, Studio will scan the folder location 
 
 You can monitor the progress of a library scan from Insert Tracks dialog (Control+I) by asking Studio to perform library scan by pressing Control+Shift+R. As the tracks are being scanned and depending on scan announcement setting (see below), NVDA will tell you the progress of the library scan. Alternativley, once you tell Studio to scan your music library, after closing the Options dialog, enter SPL Assistant, then press Shift+R to monitor the library scan in the background. NVDA will periodically announce "scanning" followed by number of items scanned. Once the process is complete, NVDA will announce total number of items scanned.
 
-To toggle library scan announcement options while scanning the library from inser tracks window or in the background, press Alt+NVDA+R (R for rescan) from Studio window. This command will cycle through the options listed below. Alternatively, from the add-on configuration dialog, select an option from the library scan announcement combo box.
+To toggle library scan announcement options while scanning the library from inser tracks window or in the background, press Alt+NVDA+R (R for rescan) from Studio window. This command will cycle through the options listed below. Alternatively, from the add-on configuration dialog, open general add-on settings, then select an option from the library scan announcement combo box.
 
 The available options are:
 
@@ -437,56 +456,40 @@ One of the strengths of NVDA is that it contains dedicated dialogs for various s
 
 Most of the settings in this dialog were discussed throughout the add-on guide. Here is a complete list of available settings and their options:
 
-* Broadcast profiles and associated controls: See next section on profiles.
-* Beep for status announcements (unchecked by default): See status announcement section. Status messages can be announced as beeps or words when this option is checked or unchecked, respectively.
-* Message verbosity (beginner by default): See message verbosity section for more details and an entry in frequently asked questions for a complete list of messages that'll be affected by this setting.
+* Broadcast profiles and associated controls (unless disabled via command-line switches): See next section on profiles.
+* General add-on settings: home to a number of general options, including:
+	* Beep for status announcements (unchecked by default): See status announcement section. Status messages can be announced as beeps or words when this option is checked or unchecked, respectively.
+	* Message verbosity (beginner by default): See message verbosity section for more details and an entry in frequently asked questions for a complete list of messages that'll be affected by this setting.
+	* Braille timer (off by default): select the desired braille timer option from this combo box. See braille timer section for more details.
+	* Library scan announcement (off by default): select the announcement option from this combo box. See library scan section for more details.
+	* Announce hour values when announcing track or playlist duration (on by default): If duration of the track or a playlist exceeds one hour, NVDA will announce minutes and seconds or hours, minutes and seconds when this option is disabled or enabled, respectively.
+	* Vertical column navigation announcement (currently reviewing column by default): When you move through columns vertically, you can ask NVDA to keep you on the column you are currently reviewing or announce a specific column. Choose the option or the column you want from this combo box.
+	* Beep for different track categories (disabled by default): Enabling this option allows NVDA to play different beeps for different track categories when moving between tracks in playlist viewer. See playlist viewer section for details.
+	* Track comment announcement (off by default): Select how NVDA will notify you of track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
+	* Notify when located at top or bottom of playlist viewer (enabled by default): If this is turned on, a beep will be heard when you are at the top or bottom of the playlist.
+	* Play a sound when listener requests arrive (enabled by default): if checked, NVDA will play a beep to indicate request arrival. See listener requests section for details.
 * Alarms Center: This dialog allows you to configure track outro, intro alarms and notification toggle, microphone alarm and interval. See track alarms and microphone alarm section for details.
 * Alarm notification (beep by default): Selects alarm notification type. You can select from beep only, message only or both. See alarms section for more details.
-* Braille timer (off by default): select the desired braille timer option from this combo box. See braille timer section for more details.
-* Library scan announcement (off by default): select the announcement option from this combo box. See library scan section for more details.
-* Announce hour values when announcing track or playlist duration (on by default): If duration of the track or a playlist exceeds one hour, NVDA will announce minutes and seconds or hours, minutes and seconds when this option is disabled or enabled, respectively.
-* Vertical column navigation announcement (currently reviewing column by default): When you move through columns vertically, you can ask NVDA to keep you on the column you are currently reviewing or announce a specific column. Choose the option or the column you want from this combo box.
-* Beep for different track categories (disabled by default): Enabling this option allows NVDA to play different beeps for different track categories when moving between tracks in playlist viewer. See playlist viewer section for details.
-* Track comment announcement (off by default): Select how NVDA will notify you of track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
-* Notify when located at top or bottom of playlist viewer (enabled by default): If this is turned on, a beep will be heard when you are at the top or bottom of the playlist.
-* Play a sound when listener requests arrive (enabled by default): if checked, NVDA will play a beep to indicate request arrival. See listener requests section for details.
 * Playlist snapshots: use playlist snapshots dialog to configure information to be gathered when you issue playlist snapshots command. See playlist snapshots section for details.
 * Metadata streaming: The metadata streaming combo box and manage metadata streaming button and the subsequent dialog controls when Studio will connect to metadata streams and to announce streaming status. See metadata streaming section for details.
 * Column order controls: The next two controls (Use screen order checkbox and Manage column announcements button) controls column announcement order. See column announcement section for details.
 * Include column headers when announcing track information (enabled by default): if turned on, column header text will be announced along with column content. see column announcement section for details.
 * Columns explorer: The next two buttons opens dialogs where you can configure columns explorer slots when you use Studio and/or Track Tool, respectively. See Columns Explorer section for details.
 * Announcing various status messages: Select "status announcement" button to open a dialog containing four checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track. It also includes a combo box to configure announcement of name of the playing track (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
-* Advanced settings: This dialog allows you to configure various advanced options. See the next section for details.
+* Advanced settings: This dialog allows you to configure various advanced options. These include:
+	* Automatically check for add-on updates (enabled by default): Check this box if you'd like NVDA to check for updated version of the Studio add-on (requires you to use Studio while checking for updates).
+	* Update check interval (monthly or 30 days by default): If automatic update check is turned on, this option will let you choose the update check frequency between 0 days and six months (180 days). If set to 0 (zero) days, NVDA will check for add-on updates when Studio starts.
+	* Update channel (channel list varies): This combo box allows you to select the update channel. See update channel entry in FAQ's below for details.
+	* Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
+	* Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
 
 After configuring the above settings, select OK from main settings dialog to save your changes or Cancel to discard them.
 
 Note: you can use this dialog to reset add-on settings and other data to default values (applied to all profiles). To do this, select Reset settings button, check the checkboxes for various data items (instant switch flag, time-based profiles, encoder settings and track comments), then answer yes when prompted. If no checkboxes are checked, only add-on settings will be returned to defaults. The add-on configuration dialog will close automatically once default settings are applied.
 
-### Advanced settings
-
-The following are options in advanced settings dialog:
-
-* Automatically check for add-on updates (enabled by default): Check this box if you'd like NVDA to check for updated version of the Studio add-on (requires you to use Studio while checking for updates).
-* Update check interval (monthly or 30 days by default): If automatic update check is turned on, this option will let you choose the update check frequency between 0 days and six months (180 days). If set to 0 (zero) days, NVDA will check for add-on updates when Studio starts.
-* Update channel (channel list varies): This combo box allows you to select the update channel. See update channel entry in FAQ's below for details.
-* Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
-* Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
-
-Following are SPL Assistant command assignments when JAWS for Windows layout is active:
-
-* C: Cart Explorer (you can toggle this by pressing Alt+NVDA+3).
-* L: Listener count.
-* R: Playlist duration.
-
-Following are SPL Assistant command assignments when Window-Eyes layout is in use:
-
-* E: Elapsed time of the currently playing track.
-* G: Metadata streaming status.
-* R: Remaining time for the currently playing track.
-
-Other SPL Assistant commands are same across all layouts.
-
 ## Broadcast profiles
+
+Note: the following section isn't applicable if broadcast profiles are disabled via command-line switches (see FAQ's).
 
 In a recent version of NVDA, a feature was added to let you customize NvDA settings to be applied while using a program or during say all. This is called "configuration profiles". By default, you would use normal configuration, and you can create new profiles to be used anywhere or when using an app. Consult NVDA's user guide on configuration profiles.
 
@@ -494,7 +497,7 @@ StationPlaylist add-on takes this one step further. If you host multiple shows, 
 
 So far, we've dealt with only one profile: normal profile. By default, NVDA uses default broadcast profile when adjusting settings. You can then use this profile to create new profiles based on this profile, or create a new profile with default settings applied.
 
-As of add-on 17.08, the following settings can be stored in profiles:
+As of add-on 17.10, the following settings can be stored in profiles:
 
 * End of track notification toggle.
 * End of track alarm.
@@ -775,6 +778,10 @@ Q. When I try to switch to another profile, NVDA says, "you are already in the i
 
 You need to be using a profile different from that of the instant switch profile before you can switch profiles.
 
+Q. I created several broadcast profiles. They loaded fine until recently, but are not showing up, although the profile files still exist.
+
+This is likely a result of add-on using only the normal profile via command-line switches. See an entry on command-line switches.
+
 Q. Can I monitor connection attempts from somewhere other than encoder window?
 
 If you are using add-on version 3.3 and later, you can press F9 or Control+F9 from an encoder window to connect to a streaming server, then move to another program. NVDA will monitor for connection attempt status (connected or an error message).
@@ -807,14 +814,21 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a major version of the StationPlaylist Studio add-on for NVDA receives support until the next major version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
 
-As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for late 2018 or when the next major version of Studio is released, whichever happens later.
+As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for mid-2018 or when the next major version of Studio is released, whichever happens later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
-* Studio 5.0x: Add-on 1.0 to 7.5, 15.x (January 2014-December 2017).
-* Studio 5.1x: Add-on 3.2 to next LTS (November 2014-December 2019 at the earliest).
-* Studio 5.2x: Add-on 16.11 to a future LTS (November 2016-December 2021 at the earliest).
+* Studio 5.0x: Add-on 1.0 to 7.5, 15.x (January 2014-April 2018).
+* Studio 5.10: Add-on 3.2 to next LTS (November 2014-December 2021).
+* Studio 5.11 and 5.20: Add-on 16.11 to a future LTS (November 2016-December 2021 at the earliest).
+* Studio 5.30: Add-on 17.1x to a future LTS (November 2017 to December 2022 at the earliest).
+
+Note: the schedule above is subject to change.
+
+Q. After 2017, can I use the add-on on Windows versions prior to Windows 7 Service Pack 1?
+
+In August 2017, NV Access announced that NVDA 2017.3 is the last version to support Windows releases prior to Windows 7 Service Pack 1. To cater to needs of broadcasters who might be using earlier Windows releases such as Windows XP, the add-on will support older Windows versions for a foreseeable future, with an LTS scheduled for 2018 marked as the last release series to support old Windows releases.
 
 Q. What are update channels?
 
@@ -837,6 +851,18 @@ Different release types will support different update channels. The possible cha
 * Beta (prior to 2018): Only beta builds (several snapshot updates, then to the stable build in the end).
 * Stable: Stable build only, or to beta or long-term if there is an active beta testing cycle going on or if an LTS version is being maintained, respectively.
 * Longterm: Stable or LTS.
+
+Q. Are there command-line switches unique to this add-on?
+
+Starting with add-on 17.10, it became possible to specify behavior of the add-on via command-line switches. You would pass in these switches when you start NVDA from Run dialog (Windows+R).
+
+The switches for this add-on are:
+
+* --spl-configvolatile: makes broadcast profiles read-only (changes will not be saved to disk).
+* --spl-normalprofileonly: only loads normal profile.
+* --spl-configinmemory: not only this will use normal profile only, but settings will not be loaded from disk nor saved to it.
+
+If using the latter two switches, broadcast profiles list and profile controls will not appear in add-on settings dialog.
 
 ## Credits and contact information
 
