@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: October 2017 for SPL Studio add-on 17.10
+Revision: November 2017 for SPL Studio add-on 17.11
 
 Author: Joseph Lee
 
@@ -580,8 +580,6 @@ after entering SPL Controller, press one of the following commands:
 
 Notice that the commands are same as SPL control commands available while SPL Studio is used. Also, the toggle commands by themselves enables a particular option, while pressing shift with the toggle key disables it.
 
-Note: you'll hear beeps when you turn microphone on or off.
-
 Additional SPL Controller commands include:
 
 * R: Announce remaining time for the currently playing track in seconds.
@@ -589,7 +587,7 @@ Additional SPL Controller commands include:
 * E: Announce number of encoders being monitored along with stream labels for them if defined.
 * I: Announce listener count.
 * Q: Announce various Studio status info. These include track playback status, automation, microphone, line-in, record to file, and cart edit/insert mode toggle. The first two items are announced for Studio 5.10 and later, with 5.20 and later adding other items.
-* F1: Shows a dialog listing available Controller commands.
+* F1 or H: Shows a dialog listing available Controller commands.
 
 Note: SPL Controller, Q can be assigned to a different command from Input Gestures dialog.
 
@@ -812,17 +810,17 @@ Q. I keep hearing about LTS releases. What are they?
 
 LTS stands for long-term support. This is a special version of a software that will be supported for a very long time for stability reasons.
 
-Usually a major version of the StationPlaylist Studio add-on for NVDA receives support until the next major version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
+Usually a version of the StationPlaylist Studio add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
 
-As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016-December 2017; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for mid-2018 or when the next major version of Studio is released, whichever happens later.
+As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016- April 2018; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for mid-2018 or when the next major version of Studio is released, whichever happens later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.x (January 2014-April 2018).
-* Studio 5.10: Add-on 3.2 to next LTS (November 2014-December 2021).
-* Studio 5.11 and 5.20: Add-on 16.11 to a future LTS (November 2016-December 2021 at the earliest).
-* Studio 5.30: Add-on 17.1x to a future LTS (November 2017 to December 2022 at the earliest).
+* Studio 5.10: Add-on 3.2 to next LTS (November 2014-December 2020).
+* Studio 5.11 and 5.20: Add-on 16.11 to a future LTS (November 2016-December 2020 at the earliest).
+* Studio 5.30: Add-on 17.11 to a future LTS (November 2017 to December 2022 at the earliest).
 
 Note: the schedule above is subject to change.
 
