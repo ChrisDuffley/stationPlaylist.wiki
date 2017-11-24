@@ -579,8 +579,9 @@ after entering SPL Controller, press one of the following commands:
 * U: Pause or continue playing.
 * S: Stop with fade out.
 * T: Instant stop.
+* Function keys and number row keys (with or without modifiers): play assigned carts.
 
-Notice that the commands are same as SPL control commands available while SPL Studio is used. Also, the toggle commands by themselves enables a particular option, while pressing shift with the toggle key disables it.
+Notice that the commands are same as SPL control commands available while SPL Studio is used. Also, the toggle commands by themselves enables a particular option, while pressing shift with the toggle key disables it (except when playing carts via SPL Controller).
 
 Additional SPL Controller commands include:
 
@@ -589,9 +590,15 @@ Additional SPL Controller commands include:
 * E: Announce number of encoders being monitored along with stream labels for them if defined.
 * I: Announce listener count.
 * Q: Announce various Studio status info. These include track playback status, automation, microphone, line-in, record to file, and cart edit/insert mode toggle. The first two items are announced for Studio 5.10 and later, with 5.20 and later adding other items.
-* F1 or H: Shows a dialog listing available Controller commands.
+* C: Name and duration of the currently playing track (if any).
+* Shift+C: Name and duration of the upcoming track (if any).
+* H: Shows a dialog listing available Controller commands.
 
 Note: SPL Controller, Q can be assigned to a different command from Input Gestures dialog.
+
+###Carts without borders
+
+In addition to playing carts when focused on Studio and learning about their assignments (see Cart Explorer section for details), you can play cart keys after entering SPL Controller. To do this, enter SPL Controller layer, then press the cart key.
 
 ## Quickly switch to SPL Studio
 
