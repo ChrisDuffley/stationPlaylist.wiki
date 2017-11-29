@@ -2,7 +2,7 @@
 
 Author: Joseph Lee
 
-Based on StationPlaylist Studio Add-on for NvDA 17.10
+Based on StationPlaylist Studio Add-on for NvDA 17.12
 
 ## Introduction
 
@@ -36,6 +36,7 @@ Highlights of past major releases and subsequent maintenance releases include:
 * 16.10 (formerly 8.0): Columns explorer for Track Tool, selective data resets.
 * 17.04 (formerly 9.0: vertical column navigation, playlist snapshots, support for Studio 5.20.
 * 17.08 (10.0: listener request notification, column header announcement suppression. This is the last major version, with subsequent versions using continuous delivery.
+* 17.12: end of support for old Windows releases, add-on settings reorganization, extension points.
 
 Throughout this article, you'll get a chance to see how the add-on works, design philosophy and how the add-on is being developed, with glimpses into the past and future. My hope is that this add-on internals article would be a valuable reference for users and developers - for users to see the inner workings of this add-on, and for developers to use this add-on as an example of how an add-on is planned, implemented, tested, released and maintained.
 
@@ -162,7 +163,7 @@ Certain app module add-ons shipts with an app module with a constructor define, 
 
 1. Checks whether a supported version of Studio is running, and if not, raises RuntimeError exception, preventing you from using the app module while an unsupported version of Studio is in use (as of add-on 7.0, you need to use Studio 5.00 and later).
 2. Unless silenced by `globalVars.appArgs.minimal` being True, NVDA announces, "Using SPL Studio version 5.01" if Studio 5.01 is in use (of course, NVDA will say 5.10 when Studio 5.10 is in use). This is done via ui.message function (part of NVDA Core) which lets you hear spoken messages or read the message on a braille display. In reality, ui.message function calls two functions serially (one after the other): speech.speakMessage (speaking something via a synthesizer) and braille.handler.message (brailling messages on a braille display if connected).
-3. Next, add-on settings are initialized by calling splconfig.initConfig(). For add-on 6.x and 7.x, the first four steps are performed by the initConfig function itself, while in 8.0 it is handled by SPLConfig class constructor. Add-on 17.10 changes this significantly (see the next section). This is done as follows:
+3. Next, add-on settings and related subsystems are initialized by calling splconfig.initialize(). For add-on 6.x and 7.x, the first four steps are performed by the init (formerly initConfig) function itself, while in 8.0 it is handled by SPLConfig class constructor. Add-on 17.10 changes this significantly (see the next section). This is done as follows:
 	1. For add-on 6.x and 7.x, loads a predefined configuration file named userConfigPath/splstudio.ini. In add-on 6.0 and later, this is known as "normal profile). In add-on 6.x and 7.x, this is done by calling splconfig.unlockConfig() function that handles configuration validation via ConfigObj and Validator, and in 8.0 and later, this is part of SPLConfig constructor. In add-on 17.10 and later, this step will not take place if NVDA is told to use an in-memory config.
 	2. For add-on 6.0 and later, loads broadcast profiles from addonDir/profiles folder. These are .ini files and are processed just like the normal profile except that global settings are pulled in from the normal profile. In add-on 8.0, just like normal profile, this is done when constructing SPLConfig object. In add-on 17.10 and later, if the add-on is told to use normal profile only, this step will not occur.
 	3. Each profile is then appended to a record keeper container (splconfig.SPLConfigPool for 6.x and 7.x, splconfig.SPLConfig.profiles in 8.0 and later). Then the active profile is set and splconfig.SPLConfig (user configuration map) is set to the first profile in the configuration pool (normal profile; for add-on 5.x and earlier or if only normal profile is to be used (17.10 and later), there is (or will be) just one profile so append step is skipped).
@@ -173,6 +174,7 @@ Certain app module add-ons shipts with an app module with a constructor define, 
 	8. Prepares routines used by time-based profile switching facility by loading triggers map and checking if NVDA should switch to the next profile (this is done if the show associated with the given profile hasn't ended yet). See time-based profile section for details.
 	9. Encoder settings file is loaded, and if ConfigObj throws errors, encoder settings will be reset to defaults.
 	10. In add-on 8.0, track comments are loaded (if any). See track items section for details.
+	11. Although not part of the init routine, starting from 17.12, various modules register one or more functions for action notifications. See extension points section for details.
 4. Starting with NVDA 2015.3, it became possible for an app module to request NVDA to monitor certain events for certain controls even if the app is not being used. This is done by calling eventHandler.requestEvents function with three arguments: process ID, window class for the control in question and the event to be monitored. For earlier versions of NVDA (checked via built-in hasattr function), this step is skipped, and background status monitor flag is then set accordingly. We'll discuss event handling throughout this article.
 5. Next, GUI subsystem is initialized (NVDA uses wxPython). This routine adds an entry in NVDA's preferences menu entitled "SPL Studio Settings", the add-on configuration dialog.
 6. As described above, the app module will look for the window handle for the Studio app.
@@ -202,6 +204,22 @@ Once the Studio app module is ready, you can then move to Studio window and perf
 * Listen to progress of a library scan in the background.
 * Perform SPL Assistant gestures.
 * For 6.0 and later, manage broadcast profiles (we'll talk about broadcast profiles in configuration management section).
+* For 17.12 and later, respond to actions such as broadcast profile switches.
+
+#### Extension points
+
+Introduced in NVDA 2017.4, an extension point is a notification system from NVDA that tells modules and functions to perform tasks when something happens. For example, the braille subsystem will load a different braille display if different configuration profiles specify this change, or a speech synthesizer can filter certain text from spoken messages before announcing it to users.
+
+There are three extension point types:
+
+* Action: a function can wait for something to happen, such as change of profiles, loading and saving settings and others, and act accordingly once an action takes place.
+* Decider: A data processor inside a script or a function can tell NVDA to continue processing data, such as passing a keystroke to remote system.
+* Filter: a speech processor can add, change, or remove texts before letting synthesizers announce the would-be spoken text.
+
+In Studio add-on, actions are used to notify modules of some action such as when Studio exits, broadcast profile switches and so on. There are two actions defined (in splactions module):
+
+* Broadcast profile switch: notifies microphone alarm thread and metadata streaming configuration to switch streams or turn off the alarm (see below for details).
+* Studio exiting: tells add-on dialogs to close without saving settings.
 
 ### Death: termination routines
 
@@ -210,15 +228,16 @@ While using Studio add-on, you can stop using the add-on in various ways, includ
 Here is a list of steps Studio app module performs when it is about to leave this world:
 
 1. The "terminate" method is called. Just like the startup (constructor) routine, this method first calls the terminate method defined in the default app module, which closes handles and performs other closing routines.
-2. Calls splconfig.saveConfig() function to save add-on settings. This function goes through following steps in add-on 7.0:
+2. Calls splconfig.terminate() function to save add-on settings and perform shutdown routines for some features. This function goes through following steps in add-on 7.0:
 	1. In add-on 7.0, if update check timer is running, the timer is told to stop, and update metadata is copied back to normal profile.
 	2. Unless disabled through flags in 17.10, profiles are saved (beginning with normal profile) to disk if and only if profile-specific settings were changed (an online cache used for storing profile settings when they are loaded is kept for this purpose). This step will not occur if an in-memory version of normal profile is in use.
 	3. If there is an instant switch profile defined, this is recorded in the normal profile, otherwise it is removed from the profile database.
 	4. Once all profiles are saved, various flags, active profile and config pool is cleared.
 	5. For add-on 5.x and earlier, there is only one broadcast profile to worry about, and this profile is saved at this point.
 	6. These steps are part of splconfig.SPLConfig.save method in add-on 8.0 and later.
-3. NVDA then attempts to remove SPL Studio Settings entry from NVDA's preferences menu, then various maps used by Studio add-on (such as Cart Explorer map) are cleared.
-4. As the app module is laid to rest, the window handle value for Studio window is cleared. This is a must, as the handle will be different next time Studio runs. At this point, NVDA removes splstudio (Studio app module) from list of app modules in use.
+3. In 17.12 and later, NVDA notifies registered handlers for app terminate action. As noted above, this will cause add-on dialogs to close without saving settings.
+4. NVDA then attempts to remove SPL Studio Settings entry from NVDA's preferences menu, then various maps used by Studio add-on (such as Cart Explorer map) are cleared.
+5. As the app module is laid to rest, the window handle value for Studio window is cleared. This is a must, as the handle will be different next time Studio runs. At this point, NVDA removes splstudio (Studio app module) from list of app modules in use.
 
 ### Add-on updates: updating to latest and greatest version
 
@@ -278,7 +297,7 @@ When you listen to radio shows, you may hear messages such as, "five minutes to 
 
 Studio does display broadcaster clock. However, because it is in the middle of the screen, one has to use object navigation commands to locate it, and this method was used in older Studio add-on releases. This involved locating the foreground window (api.getForegroundObject()) and navigating through a preset direction to arrive at the clock object, and this is still used in some places. However, this was prone to a critical problem: sometimes, the object we're interested in changed positions (a good example was when different builds of Studio 5.10 were released).
 
-Recently, this method was abandoned in favor of using Python's time module to obtain current time and convert it into a format that is familiar to broadcasters, thus removing the need to use object navigation. When you press NVDA+Shift+F12, NVDA first fetches local time (time.localtime), then converts this into a format suitable for output. Along the way NVDA tries to emulate how Studio displays broadcaster clock. When processing is complete, NVDA announces the output text.
+Recently, this method was abandoned in favor of using Python's time module to obtain current time and convert it into a format that is familiar to broadcasters, thus removing the need to use object navigation. When you press NVDA+Shift+F12, NVDA first fetches local time (time.localtime), then converts this into a format suitable for output. Along the way NVDA tries to emulate how Studio displays broadcaster clock. Recently, a slight modification was made so this process can be used to obtain time left to top of the hour when NVDA+Shift+F12 is pressed twice, with the difference being subtracting local time from top of the next hour. When processing is completefor both cases, NVDA announces the output text.
 
 ### Complete time: Windows API to the rescue
 
@@ -293,7 +312,7 @@ When you press Alt+NVDA+1 or Alt+NVDA+2 to open end of track or song intro alarm
 * Alarm setting: a spin box (a sping control) is used to adjust alarm values. You can type the alarm value or use up or down arrow to change the value. If an incorrect value is entered, the maximum value (59 for end of track, 9 for song intro) will be used.
 * Notification check box: This sets whether alarm will play or not.
 
-In reality, a single dialog (splconfui.AlarmsCenter class) presents these two alarm dialogs. The type of dialog to be shown is controled by an integer which denotes which dialog text to present. The process is outlined below:
+In reality, a single dialog (splconfui.AlarmsCenter class) presents these two alarm dialogs (there are two additional dialogs, covered in the next section). The type of dialog to be shown is controled by an integer which denotes which dialog text to present. The process is outlined below:
 
 1. Just before the dialog opens, checks if another dialog or the add-on settings dialog is opened, and if so, NVDA will ask you to close the previously opened dialog first.
 2. Tells NVDA that an alarm dialog is opened. This is meant to prevent the same dialog from being opened repeatedly.
@@ -941,7 +960,7 @@ Until recently, Studio app module handled all add-on configuration routines. Wit
 
 ### How settings are loaded, used and saved
 
-As mentioned in the chapter on life of the Studio app module, one of the things the app module does is load the add-on configuration database by calling splconfig.initConfig function. The job of this function is to load the add-on configuration map from various places (for add-on 5.x, it will be the main configuration map only, while 6.0 also searches appModules/profiles folder to load broadcast profiles). The format of the configuration file is that of a typical ini file, and as far as NVDA is concerned, it is a dictionary.
+As mentioned in the chapter on life of the Studio app module, one of the things the app module does is load the add-on configuration database by calling splconfig.initialize function. The job of this function is to load the add-on configuration map from various places (for add-on 5.x, it will be the main configuration map only, while 6.0 also searches appModules/profiles folder to load broadcast profiles). The format of the configuration file is that of a typical ini file, and as far as NVDA is concerned, it is a dictionary.
 
 When the configuration database is ready, Studio app module will then use values stored in this settings dictionary to perform various tasks, including microphone alarm, announcing listener count and so on. If multiple profiles are defined, NVDA will start with the first configuration map (normal profile), and the active profile is denoted by splconfig.SPLConfig map (more on profiles in a moment).
 
@@ -1005,7 +1024,7 @@ To activate an instant switch profile, press SPL Assistant, F12. For time-based 
 	* Checks if a switch profile (instant or time-based) is defined.
 	* For instant switch profiles, if a profile is defined, it'll make sure you are not using the instant switch profile yet.
 2. For add-on 7.x and earlier, saves the index of the active profile.
-3. Locates the name of the switch profile and the profile associated with it and switches to the switch profile (for add-on 7.x, reassigns SPLConfig to use the switch profile; for 8.0 and later, swaps normal profile with the instant profile map). At this point, NVDA may announce metadata streaming status if told to do so when switching profiles.
+3. Locates the name of the switch profile and the profile associated with it and switches to the switch profile (for add-on 7.x, reassigns SPLConfig to use the switch profile; for 8.0 and later, swaps normal profile with the instant profile map). At this point, NVDA may announce metadata streaming status if told to do so when switching profiles, and with 17.12, made simpler through an action extension point notifier that tells appropriate functions to respond to profile switch action.
 4. If no duration is specified for a time-based profile, NVDA will set next switch time and date by calling splconfig.setNextTrigger, otherwise this is delayed until the show is complete.
 5. If told to return to the previously active profile, it'll tell SPLConfig to use the previously active profile (the index for the previously active profile is located and is used to pull the profile with the given index from the config pool).
 6. When deactivating a time-based profile, NVDA will now find out when the next switch date and time will be.
@@ -1211,7 +1230,7 @@ You may recall our discussion of Cart Explorer and how it went through extensive
 
 Follow me as I show you how a typical SPL add-on version is developed, released and maintained:
 
-1. Before starting work on the new add-on version, I write down some goals the add-on should achieve, including feature ideas, user (your) suggestions and so on.
+1. Before starting work on the new add-on version, I write down some goals the add-on should achieve, including feature ideas, user (your) suggestions and so on. With changes to the process in 2017, a feature development may span multiple versions.
 2. I then hold a conference call with add-on users to see what they think about some ideas and gather feedback (these are also written down).
 3. I then create separate branches for each feature in order to isolate  code and not to break existing code.
 4. Next, I write todo comments reminding myself as to what the feature should be like, then I start working on it. As each feature is being developed, I do mental simulations as to how you might use the feature under development, such as possible errors, messages spoken and so on.
@@ -1243,16 +1262,16 @@ With this in mind, the following things were changed in 2017:
 
 #### Long-term support release
 
-A typical add-on version is supported until the next add-on version is released (currently several months). However, there are times when an add-on version receives extended support (termed long-term support (LTS) release). This happens if the next major version of Studio is released, a version of Studio with user interface changes is released, or critical changes are expected in future NVDA releases such as ending support for a Windows version.
+A typical add-on version is supported until the next add-on version is released (currently several weeks to months). However, there are times when an add-on version receives extended support (termed long-term support (LTS) release). This happens if the next major version of Studio is released, a version of Studio with user interface changes is released, or critical changes are expected in future NVDA releases such as ending support for a Windows version.
 
 A LTS version is a major version or a major periodic release of the SPL add-on with some notable differences:
 
 * Support duration: A LTS version is supported for at least a year.
 * Features: A LTS version may contain some features from future add-on releases provided that they can be safely backported.
 * Studio version supported: A LTS version is the last version to support the oldest supported Studio version. This is designed to give people plenty of time to upgrade to newer Studio releases.
-* Last version with old NVDA technology in use: in some cases, LTS releases are made to support users of old NVDA releases. After the LTS release is created, add-on source code will shift to using newer code from NVDA. This criteria will first be applied to an LTS release scheduled for 2018.
+* Last version with old NVDA technology in use: in some cases, LTS releases are made to support users of old NVDA releases. After the LTS release is created, add-on source code will shift to using newer code from NVDA. This criteria will first be applied to an LTS release scheduled for 2018 as a result of NVDA's end of support for Windows XP, Vista and 7 without Service Pack 1.
 
-As of September 2017, the most recent LTS version is add-on 15.x, formerly 7.x until October 2016 (October 2016 to December 2017). Previous LTS release (and so far the only unsupported LTS by far) was 3.x (September 2014 to June 2015). For example, add-on 3.x was maintained thus:
+As of December 2017, the most recent LTS version is add-on 15.x, formerly 7.x until October 2016 (October 2016 to December 2017). Previous LTS release (and so far the only unsupported LTS by far) was 3.x (September 2014 to June 2015). For example, add-on 3.x was maintained thus:
 
 1. Add-on 3.0 was released in September 2014.
 2. Add-on 3.5 (December 2014) could have been the last maintenance version for add-on 3.x if it was not a LTS version.
@@ -1260,7 +1279,7 @@ As of September 2017, the most recent LTS version is add-on 15.x, formerly 7.x u
 4. When add-on 5.0 beta was released (May 2015), add-on 3.x (3.9 was available then) entered end of support countdown (no more maintenance releases).
 5. A few weeks later, when add-on 5.0 came out (June 2015), add-on 3.x became unsupported.
 
-The next LTS release is scheduled for 2018 not only because it will be the last version to support Studio 5.10 (not 5.11), and also to part ways with Windows releases prior to Windows 7 Service Pack 1 (due to announcement from NV Access that 2017.3 will be the last version to support old releases).
+The next LTS release is scheduled for early 2019 not only because it will be the last version to support Studio 5.10 (not 5.11), and also to part ways with Windows releases prior to Windows 7 Service Pack 1 (due to announcement from NV Access that 2017.3 will be the last version to support old releases).
 
 ### Final thoughts
 

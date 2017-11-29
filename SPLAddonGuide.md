@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: November 2017 for SPL Studio add-on 17.11
+Revision: December 2017 for SPL Studio add-on 17.12
 
 Author: Joseph Lee
 
@@ -44,7 +44,7 @@ And so much more (some features are under development).
 
 The SPL Studio add-on 17.10 requires the following:
 
-* An evaluation or a registered copy of Station Playlist Studio version 5.10 or later installed on a computer running Windows XP or later. If using Studio 5.10 or 5.11, use builds 43 and 13 or later, respectively.
+* An evaluation or a registered copy of Station Playlist Studio version 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
 	* If using StationPlaylist Studio 5.0x and/or Windows releases prior to Windows 7 Service Pack 1, use 15.x-LTS (long-term support). Certain features discussed in this guide are unavailable when using LTS series.
 * NVDA 2017.1 or later. Certain functionality will require recent versions of NVDA.
 
@@ -54,7 +54,7 @@ Until 2016, add-on versions were identified by major.minor. This has changed in 
 
 ### Support for old Windows releases
 
-In August 2017, NV Access announced end of support for Windows XP, Vista and 7 without Service Pack 1. Consequently, support for these Windows releases from this add-on will end in April 2018. After January 2018, old Windows releases will not be supported on stable versions of the add-on, with only 15.x-LTS supporting these releases.
+In August 2017, NV Access announced end of support for Windows XP, Vista and 7 without Service Pack 1. Consequently, support for these Windows releases from this add-on will end in April 2018. After November 2017, old Windows releases will not be supported on stable versions of the add-on, with only 15.x-LTS supporting these releases.
 
 ## Obtaining, installing and updating the add-on
 
@@ -83,7 +83,7 @@ Notes:
 
 From time to time, the add-on receives updates that include new and changed features, bug fixes and so on. You can easily update to newer add-on releases by pressing SPL Assistant, Control+Shift+U (first assign a command to enter SPL Assistant layer). Alternatively, NVDA can check for add-on updates automatically. When the add-on tells you that an update is available, say yes. Once the update downloads, NVDA will ask if you'd like to install the add-on.
 
-Note: You cannot use this feature to update between add-on branches. If you wish to do this (say, going from stable version to a development version), you need to install the desired version manually. Also, if using development snapshots, one way to tell add-on revision is the date when the add-on was released, which is displayed alongside the version text (e.g. 7.0-dev20160114.
+Note: You cannot use this feature to update between add-on branches. If you wish to do this (say, going from stable version to a development version), you need to install the desired version manually or select the desired update channel from add-on settings. Also, if using development snapshots, one way to tell add-on revision is the date when the add-on was released, which is displayed alongside the version text (e.g. 7.0-dev20160114.
 
 ### Welcome dialog
 
@@ -577,8 +577,9 @@ after entering SPL Controller, press one of the following commands:
 * U: Pause or continue playing.
 * S: Stop with fade out.
 * T: Instant stop.
+* Function keys and number row keys (with or without modifiers): play assigned carts.
 
-Notice that the commands are same as SPL control commands available while SPL Studio is used. Also, the toggle commands by themselves enables a particular option, while pressing shift with the toggle key disables it.
+Notice that the commands are same as SPL control commands available while SPL Studio is used. Also, the toggle commands by themselves enables a particular option, while pressing shift with the toggle key disables it (except when playing carts via SPL Controller).
 
 Additional SPL Controller commands include:
 
@@ -587,9 +588,16 @@ Additional SPL Controller commands include:
 * E: Announce number of encoders being monitored along with stream labels for them if defined.
 * I: Announce listener count.
 * Q: Announce various Studio status info. These include track playback status, automation, microphone, line-in, record to file, and cart edit/insert mode toggle. The first two items are announced for Studio 5.10 and later, with 5.20 and later adding other items.
-* F1 or H: Shows a dialog listing available Controller commands.
+* C: Name and duration of the currently playing track (if any).
+* Shift+C: Name and duration of the upcoming track (if any).
+* Cart keys (function keys and number row keys with or without modifiers): carts without borders.
+* H: Shows a dialog listing available Controller commands.
 
 Note: SPL Controller, Q can be assigned to a different command from Input Gestures dialog.
+
+###Carts without borders
+
+In addition to playing carts when focused on Studio and learning about their assignments (see Cart Explorer section for details), you can play cart keys after entering SPL Controller. To do this, enter SPL Controller layer, then press the cart key.
 
 ## Quickly switch to SPL Studio
 
@@ -768,9 +776,9 @@ This could be due to following issues:
 1. You are using Studio 4.33 with add-on 4.0 or later. Add-on 4.0 does not support Studio versions earlier than 5.00.
 2. Certain commands, especially time commands require that you're focused on the main playlist window. If you open another window such as Options dialog and try to perform some time-related commands, NVDA will announce the message above. This is the case for add-on versions prior to 7.0.
 
-Q. When trying to switch profiles, NVDA says, "no instant switch profile is defined".
+Q. When trying to switch profiles by pressing SPL Assistant, F12, NVDA says, "no instant switch profile is defined".
 
-Before switching profiles, you need to define an instant profile. See instant switch profile section for more details.
+Before switching profiles instantly, you need to define an instant profile. See instant switch profile section for more details.
 
 Q. When I try to switch to another profile, NVDA says, "you are already in the instant switch profile".
 
@@ -797,6 +805,10 @@ You need to disable audio ducking (NVDA+Shift+D).
 Q. NVDA responds slowly when I press V from playlist viewer and Studio opens SPL Recorder.
 
 This is one of the limitations of Studio and/or the add-on. One owrkaround is to use a dummy encoder for recording a show.
+
+Q. When I press SPL Controller, then number row key to play carts, NVDA just plays beeps.
+
+SPL Studio Standard will not let you assign carts to number row keys (1 through 9, 0, hyphen, equals), thus SPL Controller will honor which Studio edition you're using by preventing you from playing number row carts when using Studio Standard.
 
 Q. What is the best way to suggest new features, send bug reports or connect with other add-on users?
 

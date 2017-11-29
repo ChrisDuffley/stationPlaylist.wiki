@@ -592,6 +592,7 @@ Additional SPL Controller commands include:
 * Q: Announce various Studio status info. These include track playback status, automation, microphone, line-in, record to file, and cart edit/insert mode toggle. The first two items are announced for Studio 5.10 and later, with 5.20 and later adding other items.
 * C: Name and duration of the currently playing track (if any).
 * Shift+C: Name and duration of the upcoming track (if any).
+* Cart keys (function keys and number row keys with or without modifiers): carts without borders.
 * H: Shows a dialog listing available Controller commands.
 
 Note: SPL Controller, Q can be assigned to a different command from Input Gestures dialog.
@@ -777,9 +778,9 @@ This could be due to following issues:
 1. You are using Studio 4.33 with add-on 4.0 or later. Add-on 4.0 does not support Studio versions earlier than 5.00.
 2. Certain commands, especially time commands require that you're focused on the main playlist window. If you open another window such as Options dialog and try to perform some time-related commands, NVDA will announce the message above. This is the case for add-on versions prior to 7.0.
 
-Q. When trying to switch profiles, NVDA says, "no instant switch profile is defined".
+Q. When trying to switch profiles by pressing SPL Assistant, F12, NVDA says, "no instant switch profile is defined".
 
-Before switching profiles, you need to define an instant profile. See instant switch profile section for more details.
+Before switching profiles instantly, you need to define an instant profile. See instant switch profile section for more details.
 
 Q. When I try to switch to another profile, NVDA says, "you are already in the instant switch profile".
 
@@ -806,6 +807,10 @@ You need to disable audio ducking (NVDA+Shift+D).
 Q. NVDA responds slowly when I press V from playlist viewer and Studio opens SPL Recorder.
 
 This is one of the limitations of Studio and/or the add-on. One owrkaround is to use a dummy encoder for recording a show.
+
+Q. When I press SPL Controller, then number row key to play carts, NVDA just plays beeps.
+
+SPL Studio Standard will not let you assign carts to number row keys (1 through 9, 0, hyphen, equals), thus SPL Controller will honor which Studio edition you're using by preventing you from playing number row carts when using Studio Standard.
 
 Q. What is the best way to suggest new features, send bug reports or connect with other add-on users?
 
