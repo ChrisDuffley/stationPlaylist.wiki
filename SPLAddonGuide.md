@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: December 2017 for SPL Studio add-on 17.12
+Revision: January 2018 for SPL Studio add-on 18.01
 
 Author: Joseph Lee
 
@@ -30,7 +30,7 @@ The SPL Studio add-on for NvDA contains following features:
 * announcing playback time such as remaining time for the current track.
 * Managing SPL Studio functions from other programs.
 * Announcement of when the end of track and song intros are approaching.
-* A dedicated mode to learn cart machine assignments.
+* A dedicated mode to learn cart machine assignments and play carts from anywhere.
 * A handy alarm to let you know your microphone has been turned on for a while.
 * A central configuration dialog to configure various add-on settings.
 * Customize NVDA's behavior on a per show basis via broadcast profiles.

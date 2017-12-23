@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: November 2017 for SPL Studio add-on 17.12
+Revision: January 2018 for SPL Studio add-on 18.02
 
 Author: Joseph Lee
 
@@ -32,7 +32,7 @@ The SPL Studio add-on for NvDA contains following features:
 * announcing playback time such as remaining time for the current track.
 * Managing SPL Studio functions from other programs.
 * Announcement of when the end of track and song intros are approaching.
-* A dedicated mode to learn cart machine assignments.
+* A dedicated mode to learn cart machine assignments and play carts from anywhere.
 * A handy alarm to let you know your microphone has been turned on for a while.
 * A central configuration dialog to configure various add-on settings.
 * Customize NVDA's behavior on a per show basis via broadcast profiles.
@@ -44,11 +44,11 @@ And so much more (some features are under development).
 
 ## Add-on requirements and versions
 
-The SPL Studio add-on 17.10 requires the following:
+The SPL Studio add-on 18.02 requires the following:
 
 * An evaluation or a registered copy of Station Playlist Studio version 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
 	* If using StationPlaylist Studio 5.0x and/or Windows releases prior to Windows 7 Service Pack 1, use 15.x-LTS (long-term support). Certain features discussed in this guide are unavailable when using LTS series.
-* NVDA 2017.1 or later. Certain functionality will require recent versions of NVDA.
+* NVDA 2017.4 or later. Certain functionality will require recent versions of NVDA.
 
 ### About version numbers
 
