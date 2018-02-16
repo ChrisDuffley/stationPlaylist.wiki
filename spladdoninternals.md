@@ -2,7 +2,7 @@
 
 Author: Joseph Lee
 
-Based on StationPlaylist Studio Add-on for NvDA 17.12
+Based on StationPlaylist Studio Add-on for NvDA 18.02
 
 ## Introduction
 
@@ -272,24 +272,19 @@ Three of these routines are assigned to commands (sometimes termed gestures). Th
 
 One can then use Input Gestures dialog (part of NVDA screen reader) to change them or assign a command to complete time routine.
 
-### A step sideways with statusAPI function: A central Studio API handler and dispatcher
+### A step sideways with studioAPI function: A central Studio API handler and dispatcher
 
-Before going any further, it is important to mention a function that not only is used by the first two time routines, but also comes in handy in SPL Assistant and other methods. This function, called statusAPI (part of the main app module and defined as a module-level function), sends messages to Studio window and schedules follow-up routines according to arguments passed into it. The signature is:
+Before going any further, it is important to mention a function that not only is used by the first two time routines, but also comes in handy in SPL Assistant and other methods. This function, called studioAPI (part of the main app module and defined as a module-level function), sends messages to Studio window and retrieves the value returned. The signature is:
 
-	statusAPI(arg, command, func=None, ret=False, offset=None)
+	studioAPI(arg, command)
 
-With the arguments being the message to be sent to studio window (arg and command), follow-up function if any, whether it should return the message return value and time offsets if any. In effect, this is a higher order function (a function that takes another function as an argument). The studioAPI function then:
+With the arguments being the message to be sent to studio window (arg and command). At first glance, it may seem similar to user32's SendMessage function (in fact, that's what the studioAPI function will call), but unlike a typical SendMessage function routine, the Studio handle and message type is automatically filled in, hence only argument (WParem) and command (LParem) are needed.
 
-1. Checks if a handle to Studio window is available.
-2. Sends a message to Studio window via user32.dll's SendMessage function (see a previous installment for more details and reference) and stores the result. Unlike a typical SendMessage function routine, the Studio handle and message type is automatically filled in, hence only argument (WParem) and command (LParem) are needed.
-3. Depending on arguments passed in, studioAPI function:
-
-A. Returns the message result if told to do so (ret=True).
-B. Calls a follow-up function if told to do so. As of time of this writing, this function is a time announcer (announceTime, which announces the result of converting milliseconds to human-readable representation via a private function). This time announcer takes the result or SendMessage function and offset if any.
+In older versions of the add-on, studioAPI did more than return results. It called a callback with or without an offset, as well as not return anything. However, the only callback passed in was time announcer (next section), thus in 2018, studioAPI function has been relegated to a thin wrapper around SendMessage function with Studio window handle and message typed filled in.
 
 ### First applications of studioAPI function: Announcing elapsed and remaining times
 
-When you press Control+Alt+T or Alt+Shift+T to hear remaining or elapsed time, the script will first check if you are in the main Playlist Viewer, and if so, will call studioAPI function with correct arguments and commands with announceTime as the follow-up function. In fact, the only differences are argument that is used and the error message.
+When you press Control+Alt+T or Alt+Shift+T to hear remaining or elapsed time, the script will first check if you are in the main Playlist Viewer, and if so, will call studioAPI function with correct arguments and commands, the result then being fed to announceTime function. In fact, the only differences are argument that is used and the error message.
 
 ### Broadcaster time: Simulating Studio's broadcaster clock
 
@@ -804,7 +799,7 @@ For the first two categories, they can be divided further into commands which us
 
 #### SPL Assistant 1: status announcements
 
-These commands allow you to obtain various status information such as title and duration of the next track, cart edit mode status and so on. These can be divided into those which uses object navigation (old style) and Studio API (new style) commands.
+These commands allow you to obtain various status information such as title and duration of the next track, cart edit mode status and so on. These can be divided into those which uses object navigation (old style) and Studio API (new style) commands. In some cases, both methods are available and the appropriate version is chosen based on Studio version in use.
 
 The following commands (sorted alphabetically) utilize Studio API to perform needed functions:
 
@@ -836,10 +831,10 @@ Before the new style routines were written, all commands used object navigation.
 1. The Studio app module contains a map of indecies where the object lives in relation to the foreground window. For example, for a given object, if index was 0, NVDA nows that the object is the first child of the foreground object. Technically, it is a dictionary of lists, with each list item (indecies) corresponding to the version of Studio the add-on supports.
 2. To fetch needed objects and to record the command type, a number of constants are defined in the app module (all integers, denoting what you wish to hear). These constants serve as keys to the object index map.
 3. After entering SPL Assistant layer and once you press one of the commands below, NVDA will do the following:
-A. Each command will obtain the object in question by calling object fetcher (status function) with the announcement type as the parameter (status(SPLConstant; for example, for cart edit mode, the signature is self.status(self.SPLPlayStatus), with the constant denoting a status bar).
-B. The object fetcher (status function) will first consult an object cache (part of the Studio app module) hoping that the needed object is ready for use (for performance reasons).
-C. If the object was not cached, the fetcher will first write down the foreground window, then use the directions specified in the object index map (the constant passed into the status function is the key to this map and different values are returned based on Studio version) to locate, cache and return the object in question (in that order).
-D. Back at the routine for the command, it is up to the routine as to what to do with it (sometimes, the actual object is a child of the just returned object).
+	1. Each command will obtain the object in question by calling object fetcher (status function) with the announcement type as the parameter (status(SPLConstant; for example, for cart edit mode, the signature is self.status(self.SPLPlayStatus), with the constant denoting a status bar).
+	2. The object fetcher (status function) will first consult an object cache (part of the Studio app module) hoping that the needed object is ready for use (for performance reasons).
+	3. If the object was not cached, the fetcher will first write down the foreground window, then use the directions specified in the object index map (the constant passed into the status function is the key to this map and different values are returned based on Studio version) to locate, cache and return the object in question (in that order).
+	4. Back at the routine for the command, it is up to the routine as to what to do with it (sometimes, the actual object is a child of the just returned object).
 
 The commands which utilizes object navigation steps above include:
 
@@ -868,6 +863,14 @@ For example, if you press A to obtain automation status from Studio 5.10:
 4. Seeing that the status bar isn't cached, object fetcher will now look at the index map and will decide which column to read (for this example, it is column 2 (index 1)). The column records the child position of the status bar relative to the foreground window (in our case, index is 6 or the seventh child).
 5. Once the child object position index is obtained, object fetcher will locate the actual object and cache it (self._cachedStatusObjs[infoIndex] = fg.children[statusObj]), then returns the object to the automation announcement routine.
 6. Back at the script routine, NVDA will be reminded that it needs to look at one of the object's children (status bars can contain child objects if exposed by accessibility API's), then will announce one of it's contents (second child object, which records automation status).
+
+In Studio 5.20 and later:
+
+1. Invoke SPL Assistant, then press A.
+2. Calls Studio API to retrieve the given status flag (in this case, 1, which records automation status).
+3. A lookup table with possible status bar messages is then consulted, and the appropriate message based on status flag and value is retrieved and announced.
+
+Not all status bar messages will use Studio API and status messages table. The lone exception is cart mode status, which requires consulting two flag values returned by Studio to construct the actual announcement (cart edit mode on/off and whether cart insert mode is active).
 
 #### SPL Assistant 2: tools
 
