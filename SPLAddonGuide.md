@@ -42,11 +42,11 @@ And so much more (some features are under development).
 
 ## Add-on requirements and versions
 
-The SPL Studio add-on 17.10 requires the following:
+The SPL Studio add-on 18.03 requires the following:
 
 * An evaluation or a registered copy of Station Playlist Studio version 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
 	* If using StationPlaylist Studio 5.0x and/or Windows releases prior to Windows 7 Service Pack 1, use 15.x-LTS (long-term support). Certain features discussed in this guide are unavailable when using LTS series.
-* NVDA 2017.1 or later. Certain functionality will require recent versions of NVDA.
+* NVDA 2017.4 or later. Certain functionality will require recent versions of NVDA.
 
 ### About version numbers
 
@@ -72,18 +72,27 @@ Notes:
 
 1. If you are upgrading from a prior version of this add-on, NVDA will ask if you still wish to install the add-on. Say Yes to continue.
 2. If you are upgrading from add-on versions prior to 2.0, remove the previous version first before installing 2.0 or later. This is not the case for users upgrading from 2.0 or later versions.
-3. To use touchscreen commands, you need to install NVDA 2012.3 or later on a computer running Windows 8 or later.
-4. Once add-on 5.0 or later is installed, you cannot go back to an earlier version of the add-on, especially to a 4.x release.
-5. Downgrading from add-on 6.0 or later to an earlier version will cause broadcast profiles to be lost.
-6. You cannot go back to an earlier version of an add-on after installing add-on 7.0 or later due to configuration format change.
-7. If using NvDA 2016.1 or later, you need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks. A reminder dialog will be shown after installing add-on 6.3 or later (you can tell NVDA to suppress this reminder dialog).
-8. Installing the add-on on a computer running an unsupported version of Studio is not supported.
+3. If you are running Windows 10 and obtained NVDA via Microsoft Store, you cannot install this add-on.
+4. To use touchscreen commands, you need to install NVDA 2012.3 or later on a computer running Windows 8 or later.
+5. Once add-on 5.0 or later is installed, you cannot go back to an earlier version of the add-on, especially to a 4.x release.
+6. Downgrading from add-on 6.0 or later to an earlier version will cause broadcast profiles to be lost.
+7. You cannot go back to an earlier version of an add-on after installing add-on 7.0 or later due to configuration format change.
+8. If using NvDA 2016.1 or later, you need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks. A reminder dialog will be shown after installing add-on 6.3 or later (you can tell NVDA to suppress this reminder dialog).
+9. Installing the add-on on a computer running an unsupported version of Studio is not supported.
 
 ### Updating Studio add-on
 
-From time to time, the add-on receives updates that include new and changed features, bug fixes and so on. You can easily update to newer add-on releases by pressing SPL Assistant, Control+Shift+U (first assign a command to enter SPL Assistant layer). Alternatively, NVDA can check for add-on updates automatically. When the add-on tells you that an update is available, say yes. Once the update downloads, NVDA will ask if you'd like to install the add-on.
+From time to time, the add-on receives updates that include new and changed features, bug fixes and so on. Provided that NVDA lets you update add-ons, you can easily update to new releases by pressing SPL Assistant, Control+Shift+U (first assign a command to enter SPL Assistant layer). Alternatively, NVDA can check for add-on updates automatically. When the add-on tells you that an update is available, say yes. Once the update downloads, NVDA will ask if you'd like to install the add-on.
 
-Note: You cannot use this feature to update between add-on branches. If you wish to do this (say, going from stable version to a development version), you need to install the desired version manually or select the desired update channel from add-on settings. Also, if using development snapshots, one way to tell add-on revision is the date when the add-on was released, which is displayed alongside the version text (e.g. 7.0-dev20160114.
+Notes:
+
+1. You cannot use this feature to update between add-on branches. If you wish to do this (say, going from stable version to a development version), you need to check for updates after selecting the desired update channel and restarting NVDA, or you need to install the desired version manually. Also, if using development snapshots, one way to tell add-on revision is the date when the add-on was released, which is displayed alongside the version text (e.g. 7.0-dev20160114.
+2. NVDA and/or the add-on will refuse to check for updates if at least one of the following conditions are true:
+	* NVDA is running in secure mode.
+	* You are running NVDA from source code.
+	* You are using Windows Store edition of NVDA.
+	* You are using a build of the add-on that does not support updates (for example, if using a custom build supplied by the developer).
+	* NVDA itself checks for add-on updates, in which case the add-on itself will not check for updates.
 
 ### Welcome dialog
 
@@ -838,7 +847,7 @@ Note: the schedule above is subject to change.
 
 Q. After 2017, can I use the add-on on Windows versions prior to Windows 7 Service Pack 1?
 
-In August 2017, NV Access announced that NVDA 2017.3 is the last version to support Windows releases prior to Windows 7 Service Pack 1. To cater to needs of broadcasters who might be using earlier Windows releases such as Windows XP, the add-on will support older Windows versions for a foreseeable future, with an LTS scheduled for 2018 marked as the last release series to support old Windows releases.
+In August 2017, NV Access announced that NVDA 2017.3 is the last version to support Windows releases prior to Windows 7 Service Pack 1. To cater to needs of broadcasters who might be using earlier Windows releases such as Windows XP, the add-on will support older Windows versions for a foreseeable future.
 
 Q. What are update channels?
 
@@ -856,9 +865,9 @@ Q. Can I switch between all available update channels?
 
 Different release types will support different update channels. The possible channels for each release type are:
 
-* Canary and offline try builds: update to respective channels only (canary is source code only). For these releases, update channel combo box will not appear. The offline try builds are testing builds meant to troubleshoot an issue with one or more broadcasters.
-* Snapshots (Fast or slow): to other snapshot builds or beta builds if this is such a case.
-* Beta (prior to 2018): Only beta builds (several snapshot updates, then to the stable build in the end).
+* Canary and offline try builds: update to respective channels only (canary is source code only). For these releases, update channel combo box will not appear. The offline try builds are testing builds meant to troubleshoot an issue with one or more broadcasters, and as such, most of these builds will disable add-on update feature altogether.
+* Snapshots (Test Drive Fast or slow): to other snapshot builds or beta builds if this is such a case. Test Drive Fast is equivalent to NVDA next snapshots (alpha-level), whereas Slow is beta quality channel, equivalent to NVDA master snapshots.
+* Beta (prior to 2018): Only beta builds (several snapshot updates, then to the stable build in the end). Test Drive Slow replaced this channel in 2018.
 * Stable: Stable build only, or to beta or long-term if there is an active beta testing cycle going on or if an LTS version is being maintained, respectively.
 * Longterm: Stable or LTS.
 
