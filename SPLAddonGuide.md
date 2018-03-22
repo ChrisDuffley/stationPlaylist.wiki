@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: March 2018 for SPL Studio add-on 18.03
+Revision: April 2018 for SPL Studio add-on 18.04
 
 Author: Joseph Lee
 
@@ -42,10 +42,9 @@ And so much more (some features are under development).
 
 ## Add-on requirements and versions
 
-The SPL Studio add-on 18.03 requires the following:
+The SPL Studio add-on 18.04 requires the following:
 
 * An evaluation or a registered copy of Station Playlist Studio version 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
-	* If using StationPlaylist Studio 5.0x and/or Windows releases prior to Windows 7 Service Pack 1, use 15.x-LTS (long-term support). Certain features discussed in this guide are unavailable when using LTS series.
 * NVDA 2017.4 or later. Certain functionality will require recent versions of NVDA.
 
 ### About version numbers
@@ -86,7 +85,7 @@ From time to time, the add-on receives updates that include new and changed feat
 
 Notes:
 
-1. You cannot use this feature to update between add-on branches. If you wish to do this (say, going from stable version to a development version), you need to check for updates after selecting the desired update channel and restarting NVDA, or you need to install the desired version manually. Also, if using development snapshots, one way to tell add-on revision is the date when the add-on was released, which is displayed alongside the version text (e.g. 7.0-dev20160114.
+1. You cannot use this feature to update between add-on branches. If you wish to do this (say, going from stable version to a development version), you need to check for updates after selecting the desired update channel and restarting NVDA, or you need to install the desired version manually. Also, if using development snapshots, one way to tell add-on revision is the date when the add-on was released, which is displayed alongside the version text (e.g. 20180315-dev.
 2. NVDA and/or the add-on will refuse to check for updates if at least one of the following conditions are true:
 	* NVDA is running in secure mode.
 	* You are running NVDA from source code.
@@ -382,11 +381,9 @@ Note: Cart explorer will not operate properly if:
 
 ### Music Library scan
 
-As your music collection grows, you might wish to teach Studio where it can find tracks for your shows. To help you with this, Studio has an option to remember where you've stored your music files. This can be access from Studio's options dialog under folder name section.
+As your music collection grows, you might wish to teach Studio where it can find tracks for your shows. To help you with this, Studio has an option to remember where you've stored your music files. This can be access from Studio's options dialog under folder name section. Then, you can start a library scan right away or open insert tracks dialog to start a scan.
 
-Once you've selected your music directory, Studio will scan the folder location for available tracks once you close the Options dialog. As the scan information is not available, NVDA will not be able to tell you when the scan is finished. Fortunately, you can use one of the following methods to monitor the current library scan: from insert tracks window or from anywhere.
-
-You can monitor the progress of a library scan from Insert Tracks dialog (Control+I) by asking Studio to perform library scan by pressing Control+Shift+R. As the tracks are being scanned and depending on scan announcement setting (see below), NVDA will tell you the progress of the library scan. Alternativley, once you tell Studio to scan your music library, after closing the Options dialog, enter SPL Assistant, then press Shift+R to monitor the library scan in the background. NVDA will periodically announce "scanning" followed by number of items scanned. Once the process is complete, NVDA will announce total number of items scanned.
+If using Options dialog method, once you've selected your music directory, Studio will scan the folder location for available tracks once you close the Options dialog. If using Insert Tracks dialog (Control+I) method, once the dialog opens, press Control+Shift+R to start a fresh library scan. You can then close insert tracks dialog so Studio can scan the library in the background. In either case, depending on library scan announcement setting (see below), NVDA will be silent while Studio is scanning the library, or NVDA may announce scan progress periodically.
 
 To toggle library scan announcement options while scanning the library from inser tracks window or in the background, press Alt+NVDA+R (R for rescan) from Studio window. This command will cycle through the options listed below. Alternatively, from the add-on configuration dialog, open general add-on settings, then select an option from the library scan announcement combo box.
 
@@ -401,7 +398,7 @@ Note: words in parentheses are the options from the scan announcement combo box.
 
 Hint: If you set status announcement to beeps, NVDA will play a high and low tone when the scan starts and completes, respectivley. Also, NvDA will play a middle tone during a scan to alert you that a scan is happening.
 
-Note: to monitor the progress of a library scan from insert tracks window, do not move away from Insert Tracks dialog until the scan is complete. This does not apply if you start library scan monitoring via SPL Assistant method, as NVDA will announce scan progress from any program including from within Studio. Also, if library scan progress is set to scan count, you may hear repeats. Don't worry - this is the case when it takes a long time to perform library scans.
+Note: to monitor the progress of a library scan from insert tracks window, do not move away from Insert Tracks dialog until the scan is complete. This does not apply if you start library scan monitoring via Studio Options dialog method, as NVDA will announce scan progress from any program including from within Studio. Also, if library scan progress is set to scan count, you may hear repeats. Don't worry - this is the case when it takes a long time to perform library scans.
 
 ## Track Tool
 
@@ -506,7 +503,7 @@ StationPlaylist add-on takes this one step further. If you host multiple shows, 
 
 So far, we've dealt with only one profile: normal profile. By default, NVDA uses default broadcast profile when adjusting settings. You can then use this profile to create new profiles based on this profile, or create a new profile with default settings applied.
 
-As of add-on 17.10, the following settings can be stored in profiles:
+As of add-on 18.04, the following settings can be stored in profiles:
 
 * End of track notification toggle.
 * End of track alarm.
@@ -833,13 +830,13 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a version of the StationPlaylist Studio add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
 
-As of 2017, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016- April 2018; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for mid-2018 or when the next major version of Studio is released, whichever happens later.
+As of 2018, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016- April 2018; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for mid-2018 or when the next major version of Studio is released, whichever happens later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
-* Studio 5.0x: Add-on 1.0 to 7.5, 15.x (January 2014-April 2018).
-* Studio 5.10: Add-on 3.2 to next LTS (November 2014-December 2020).
+* Studio 5.0x: Add-on 1.0 to 7.5, 15.0 to 15.14 (January 2014-April 2018).
+* Studio 5.10: Add-on 3.2 to next LTS (November 2014-June 2020).
 * Studio 5.11 and 5.20: Add-on 16.11 to a future LTS (November 2016-December 2020 at the earliest).
 * Studio 5.30: Add-on 17.11 to a future LTS (November 2017 to December 2022 at the earliest).
 
@@ -847,11 +844,11 @@ Note: the schedule above is subject to change.
 
 Q. After 2017, can I use the add-on on Windows versions prior to Windows 7 Service Pack 1?
 
-In August 2017, NV Access announced that NVDA 2017.3 is the last version to support Windows releases prior to Windows 7 Service Pack 1. To cater to needs of broadcasters who might be using earlier Windows releases such as Windows XP, the add-on will support older Windows versions for a foreseeable future.
+In August 2017, NV Access announced that NVDA 2017.3 is the last version to support Windows releases prior to Windows 7 Service Pack 1. To cater to needs of broadcasters who might be using earlier Windows releases such as Windows XP, the add-on will support older Windows versions until April 2018.
 
 Q. What are update channels?
 
-With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2017, there are four regular and three limited time channels:
+With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2018, there are four regular and three limited time channels:
 
 * Canary (or source code level): This includes development branches other than the ones below and is meant for add-on developers (currently one).
 * Try builds: sometimes called "offline try builds", meant to troubleshoot issues with one or more broadcasters.
@@ -866,9 +863,9 @@ Q. Can I switch between all available update channels?
 Different release types will support different update channels. The possible channels for each release type are:
 
 * Canary and offline try builds: update to respective channels only (canary is source code only). For these releases, update channel combo box will not appear. The offline try builds are testing builds meant to troubleshoot an issue with one or more broadcasters, and as such, most of these builds will disable add-on update feature altogether.
-* Snapshots (Test Drive Fast or slow): to other snapshot builds or beta builds if this is such a case. Test Drive Fast is equivalent to NVDA next snapshots (alpha-level), whereas Slow is beta quality channel, equivalent to NVDA master snapshots.
+* Snapshots (Test Drive Fast or slow): to other snapshot builds or stable builds. Test Drive Fast is equivalent to NVDA next snapshots (alpha-level), whereas Slow is beta quality channel, equivalent to NVDA master snapshots.
 * Beta (prior to 2018): Only beta builds (several snapshot updates, then to the stable build in the end). Test Drive Slow replaced this channel in 2018.
-* Stable: Stable build only, or to beta or long-term if there is an active beta testing cycle going on or if an LTS version is being maintained, respectively.
+* Stable: Stable build or a snapshot branch, or to beta or long-term if there is an active beta testing cycle going on or if an LTS version is being maintained, respectively.
 * Longterm: Stable or LTS.
 
 Q. Are there command-line switches unique to this add-on?
