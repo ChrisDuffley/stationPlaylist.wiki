@@ -218,27 +218,6 @@ In addition, you can assign a command via NVDA's Input Gestures dialog to announ
 
 Note: for current and next track commands, you can ask NVDA to announce internal player used for playback, as Studio uses multiple internal players for track playback.
 
-### Playlist snapshots
-
-While planning a show, it is sometimes helpful to get a glimpse of your currently loaded playlist to find out the current longest track, number of hour markers and so on. If you have a long playlist that spans hours, it becomes tedious to write down information for each track and calculate various statistics such as average duration of all tracks.
-
-NVDA can do this task when you tell it to do so. Pressing SPL Assistant, F8 while focused on any track in the playlist will allow NVDA to "take a snapshot" of your current playlist and present various statistics on a window. By default, the following playlist information will be shown:
-
-* Number of items (including tracks, hour markers, break notes and so on) in the playlist.
-* Total duration of the playlist.
-* Name and duration of the longest and shortest tracks.
-* Average duration of all tracks in the playlist.
-* Top categories.
-* Top artists by track count.
-* Music genres represented.)
-* Top albums in the playlist.
-* Number of tracks in the library i.e. how many tracks you can search when searching for a specific track when inserting them into a playlist.
-* How many cart slots are defined so far (in Cart Insert mode, how many carts you can insert into a playlist; in Cart Edit mode, this information may not be accurate).
-
-You can configure snapshot information from add-on settings via playlist snapshots dialog. This dialog houses checkboxes and several number edit fields to specify what information will be gathered when taking a playlist snapshot.
-
-Note: For category, artist, genre and album count, you can ask NVDA to show you up to top ten results, or show all results by setting show count setting to zero (0). After reviewing snapshot information, press escape to close the snapshots window.
-
 ### Setting options and announcing option status
 
 Besides track and time information, NVDA allows you to use native Studio commands to change various options such as microphone on or off, automation and so on. As you change these options, NvDA will announce new values either as words or beeps. To change these options, use the SPL commands as follows:
@@ -290,6 +269,47 @@ Following are SPL Assistant command assignments when Window-Eyes layout is in us
 
 Other SPL Assistant commands described in this guide are same across all layouts.
 
+### Playlist Analyzer
+
+These allow you to obtain information about a loaded playlist, including total running time, top genre, storing playlist data to a file and others. You can perform these functions on an entire playlist or a portion of it.
+
+The Playlist Analyzer feature include:
+
+* Track time analysis: announce total duration of part of a playlist.
+* Playlist snapshots: present information about the playlist or a part of it, including top artist, total and average duration of tracks loaded and others.
+* Playlist transcripts: copy playlist data to the clipboard or to a file in a number of formats.
+
+Note: playlist analysis range is defined by presence of playlist analysis marker (if not defined, the entire playlist will be analyzed, otherwise a partial analysis will take place). To limit analysis scope, move to the starting track and press SPL Assistant, F9. Then move around the playlist until you come across another item, then perform an analysis command (see below). To analyze an entire playlist, clear playlist analysis marker by entering SPL Assistant, then press F9 twice quickly.
+
+#### Track time analysis
+
+If you are unsure as to length of time required to play selected tracks, you can ask NVDA to perform track time analysis. First, move to the starting track, then press SPL Assistant, F9 to mark the track as start analysis marker. Then move to the last track and press SPL Assistant, F10. NVDA will announce number of tracks followed by total length of the selected tracks. Analysis can be performed even if you select tracks backwards (that is, if you wish to count total length of the tracks prior to the marked track).
+
+Note: You can assign a custom command for time analysis (SPL Assistant, F10). Track time analysis will not work properly outside of playlist viewer.
+
+#### Playlist snapshots
+
+While planning a show, it is sometimes helpful to get a glimpse of your currently loaded playlist to find out the current longest track, number of hour markers and so on. If you have a long playlist that spans hours, it becomes tedious to write down information for each track and calculate various statistics such as average duration of all tracks.
+
+NVDA can do this task when you tell it to do so. Pressing SPL Assistant, F8 while focused on any track in the playlist will allow NVDA to "take a snapshot" of your current playlist and present various statistics on a window. Alternatively, if you wish to take a partial playlist snapshot, move to the starting track and mark it as analysis marker, then move to the last track and the press SPL Assistant, F8.
+
+By default, the following playlist information will be shown:
+
+* Number of items (including tracks, hour markers, break notes and so on) in the playlist.
+* Total duration of the playlist.
+* Name and duration of the longest and shortest tracks.
+* Average duration of all tracks in the playlist.
+* Top categories.
+* Top artists by track count.
+* Music genres represented.)
+* Top albums in the playlist.
+* Number of tracks in the library i.e. how many tracks you can search when searching for a specific track when inserting them into a playlist.
+* How many cart slots are defined so far (in Cart Insert mode, how many carts you can insert into a playlist; in Cart Edit mode, this information may not be accurate).
+
+You can configure snapshot information from add-on settings via playlist snapshots dialog. This dialog houses checkboxes and several number edit fields to specify what information will be gathered when taking a playlist snapshot.
+
+Note: For category, artist, genre and album count, you can ask NVDA to show you up to top ten results, or show all results by setting show count setting to zero (0). After reviewing snapshot information, press escape to close the snapshots window.
+
 ### Status announcements
 
 Sometimes, you might find that NVDA might be too verbose when announcing status information such as toggling automation from the main playlist window. You can ask NVDA to play beeps instead of announcing status for these options while toggling them.
@@ -321,12 +341,6 @@ Note: these options can be found in add-on settings dialog under Alarms Center. 
 ### Braille Timer
 
 If you are using a braille display, you can ask NVDA to display remaining time for the track and/or its intro on a braille display. Press Control+Shift+X to step through braille timer options. Alternatively, select the desired option from the add-on configuration's braille timer combo box. You can choose from braille timer off (default), braille track endings, braille intro times or braille both track endings and intro times. Note that you need to be in Studio window in order to see time on a braille display, and NVDA will remember this setting even when it restarts.
-
-### Track time analysis
-
-If you are unsure as to length of time required to play selected tracks, you can ask NVDA to perform track time analysis. First, move to the starting track, then press SPL Assistant, F9. Then move to the last track and press SPL Assistant, F10. NVDA will announce number of tracks followed by total length of the selected tracks. Analysis can be performed even if you select tracks backwards (that is, if you wish to count total length of the tracks prior to the marked track).
-
-Note: You can assign a custom command for time analysis (SPL Assistant, F10). Track time analysis will not work properly outside of playlist viewer.
 
 ### Time range finder
 
@@ -402,6 +416,41 @@ Hint: If you set status announcement to beeps, NVDA will play a high and low ton
 
 Note: to monitor the progress of a library scan from insert tracks window, do not move away from Insert Tracks dialog until the scan is complete. This does not apply if you start library scan monitoring via Studio Options dialog method, as NVDA will announce scan progress from any program including from within Studio. Also, if library scan progress is set to scan count, you may hear repeats. Don't worry - this is the case when it takes a long time to perform library scans.
 
+### Microphone alarm
+
+When you are interviewing someone or talk during your show, you may forget that you have your microphone turned on and find out that you are speaking while the next song is playing. Just in case you forget to turn off your microphone, NVDA will let you know via a sound that your microphone has been active for a while. To configure the microphone alarm (often shortened to mic alarm), press Alt+NVDA+4, then type how many seconds should NVDA wait before alerting you about your microphone status. To turn this off, enter value of zero (0). This setting is permanent and is turned off by default.
+
+You can also ask NVDA to give you periodic notifications about microphone being on. This can be configured from microphone alarm dialog (between 0 and 60 seconds, with 0 being announce once). See add-on settings section for details.
+
+### Weather and temperature
+
+You can ask Studio to show you temperature and weather information for your local area. Once this is configured, from SPL Assistant, press W. Alternatively, assign a command to announce weather and temperature without invoking SPL Assistant.
+
+### Metadata streaming
+
+You can ask Studio to use up to five streams to stream track metadata. These include the DSP encoder address and up to four additional URL's, and NvDA can be told to announce if metadata streaming is enabled and connect to predefined servers if any.
+
+To configure when NVDA should announce metadata streaming status and connect to these servers, open add-on settings and select an option from metadata streaming notification and connection combo box. You can choose between off (not announced and connected), startup (connected and announced when Studio starts) and when switching to an instant switch profile (see instant switch profile section for more details).
+
+To configure which streams should be enabled, go to manage metadata streaming, then check the boxes for streams you wish to connect.
+
+To quickly enable or disable metadata streaming on the fly, press the command you assigned to open metadata streaming options dialog. Check the stream box to enable or uncheck to disable metadata streaming and click OK.
+
+Note: When toggling metadata streaming on the fly, you can check "Apply to selected profile" checkbox to let NVDA store toggle values to the selected profile to be used next time Studio starts.
+
+### Using touchscreen commands
+
+If you have NVDA 2012.3 or later and add-on 5.0 or later installed on a touchscreen computer, you can use touchscreen gestures to perform some add-on commands. These commands are grouped under a touch mode called "SPL mode". While Studio is focused, perform three finger single tap until you switch to SPL mode.
+
+The commands in SPL mode are as follows:
+
+* Two finger flick right: open end of track alarm dialog.
+* Two finger flick left: open intro alarm dialog.
+* Two finger flick up: announces broadcaster time.
+* Two finger flick down: announces remaining time for the currently playing track.
+
+Note: When you switch away from Studio, you'll be placed in object touch mode.
+
 ## Track Tool
 
 You can use Track Tool to set intros, define cue positions and so on. NVDA allows you to find out if intro position is set on a particular track.
@@ -422,41 +471,6 @@ Following are the information you can query regarding a track in Track Tool:
 * Control+NVDA+8: Path to the file.
 * Control+NVDA+9: Album
 * Control+NVDA+0: CD code for this track.
-
-## Microphone alarm
-
-When you are interviewing someone or talk during your show, you may forget that you have your microphone turned on and find out that you are speaking while the next song is playing. Just in case you forget to turn off your microphone, NVDA will let you know via a sound that your microphone has been active for a while. To configure the microphone alarm (often shortened to mic alarm), press Alt+NVDA+4, then type how many seconds should NVDA wait before alerting you about your microphone status. To turn this off, enter value of zero (0). This setting is permanent and is turned off by default.
-
-You can also ask NVDA to give you periodic notifications about microphone being on. This can be configured from microphone alarm dialog (between 0 and 60 seconds, with 0 being announce once). See add-on settings section for details.
-
-## Weather and temperature
-
-You can ask Studio to show you temperature and weather information for your local area. Once this is configured, from SPL Assistant, press W. Alternatively, assign a command to announce weather and temperature without invoking SPL Assistant.
-
-## Metadata streaming
-
-You can ask Studio to use up to five streams to stream track metadata. These include the DSP encoder address and up to four additional URL's, and NvDA can be told to announce if metadata streaming is enabled and connect to predefined servers if any.
-
-To configure when NVDA should announce metadata streaming status and connect to these servers, open add-on settings and select an option from metadata streaming notification and connection combo box. You can choose between off (not announced and connected), startup (connected and announced when Studio starts) and when switching to an instant switch profile (see instant switch profile section for more details).
-
-To configure which streams should be enabled, go to manage metadata streaming, then check the boxes for streams you wish to connect.
-
-To quickly enable or disable metadata streaming on the fly, press the command you assigned to open metadata streaming options dialog. Check the stream box to enable or uncheck to disable metadata streaming and click OK.
-
-Note: When toggling metadata streaming on the fly, you can check "Apply to selected profile" checkbox to let NVDA store toggle values to the selected profile to be used next time Studio starts.
-
-## Using touchscreen commands
-
-If you have NVDA 2012.3 or later and add-on 5.0 or later installed on a touchscreen computer, you can use touchscreen gestures to perform some add-on commands. These commands are grouped under a touch mode called "SPL mode". While Studio is focused, perform three finger single tap until you switch to SPL mode.
-
-The commands in SPL mode are as follows:
-
-* Two finger flick right: open end of track alarm dialog.
-* Two finger flick left: open intro alarm dialog.
-* Two finger flick up: announces broadcaster time.
-* Two finger flick down: announces remaining time for the currently playing track.
-
-Note: When you switch away from Studio, you'll be placed in object touch mode.
 
 ## Studio add-on preferences
 
