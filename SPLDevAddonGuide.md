@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: April 2018 for SPL Studio add-on 18.04
+Revision: April 2018 for SPL Studio add-on 18.05
 
 Author: Joseph Lee
 
@@ -273,13 +273,13 @@ Other SPL Assistant commands described in this guide are same across all layouts
 
 These allow you to obtain information about a loaded playlist, including total running time, top genre, storing playlist data to a file and others. You can perform these functions on an entire playlist or a portion of it.
 
-The Playlist Analyzer feature include:
+The Playlist Analyzer features include:
 
 * Track time analysis: announce total duration of part of a playlist.
 * Playlist snapshots: present information about the playlist or a part of it, including top artist, total and average duration of tracks loaded and others.
-* Playlist transcripts: copy playlist data to the clipboard or to a file in a number of formats.
+* Playlist transcripts: view, copy, or store playlist data in a variety of formats to the clipboard or files.
 
-Note: playlist analysis range is defined by presence of playlist analysis marker (if not defined, the entire playlist will be analyzed, otherwise a partial analysis will take place). To limit analysis scope, move to the starting track and press SPL Assistant, F9. Then move around the playlist until you come across another item, then perform an analysis command (see below). To analyze an entire playlist, clear playlist analysis marker by entering SPL Assistant, then press F9 twice quickly.
+Note: playlist analysis range is defined by presence of playlist analysis marker (if not defined, the entire playlist will be analyzed, otherwise a partial analysis will take place). To limit analysis scope, move to the starting track and press SPL Assistant, F9. Then move around the playlist until you come across another item, then perform an analysis command (see below). To analyze an entire playlist, clear playlist analysis marker by entering SPL Assistant, then press F9 twice quickly, or for playlist transcripts, select "entire playlist" when asked to define transcript range.
 
 #### Track time analysis
 
@@ -303,12 +303,27 @@ By default, the following playlist information will be shown:
 * Top artists by track count.
 * Music genres represented.)
 * Top albums in the playlist.
-* Number of tracks in the library i.e. how many tracks you can search when searching for a specific track when inserting them into a playlist.
-* How many cart slots are defined so far (in Cart Insert mode, how many carts you can insert into a playlist; in Cart Edit mode, this information may not be accurate).
 
 You can configure snapshot information from add-on settings via playlist snapshots dialog. This dialog houses checkboxes and several number edit fields to specify what information will be gathered when taking a playlist snapshot.
 
 Note: For category, artist, genre and album count, you can ask NVDA to show you up to top ten results, or show all results by setting show count setting to zero (0). After reviewing snapshot information, press escape to close the snapshots window.
+
+#### Playlist transcripts
+
+If you wish to view playlist data in a variety of formats (such as an HTML table) or store this information to a file, you can do so with playlist transcripts. In this context, a "transcript" is record of the loaded playlist - either a part of it or the entire playlist.
+
+To request a playlist transcript, press SPL Assistant, Shift+F8. NVDA will then ask for playlist range, transcript format, as well as other options for specific formats, including copying data to the clipboard or reordering column order. After selecting a transcript range and format, select OK, and NVDA will generate a playlist transcript so you can either view it (on a separate screen), paste it somewhere (if copied to the clipboard), or open the transcript file.
+
+The available transcript ranges include:
+
+* Entire playlist.
+* To and from current track: from start of the playlist to the current track, or from current track to the end.
+
+The available transcript formats include:
+
+* Plain text: a record of the playlist in a form announced by NVDA.
+* HTML table: the playlist is shown as a table.
+* HTML list: similar to plain text option except each track is a list item.
 
 ### Status announcements
 
