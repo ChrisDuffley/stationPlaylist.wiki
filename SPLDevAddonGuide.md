@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: April 2018 for SPL Studio add-on 18.05
+Revision: June 2018 for SPL Studio add-on 18.06
 
 Author: Joseph Lee
 
@@ -324,6 +324,7 @@ The available transcript formats include:
 * Plain text: a record of the playlist in a form announced by NVDA.
 * HTML table: the playlist is shown as a table.
 * HTML list: similar to plain text option except each track is a list item.
+* Markdown table: each column data is surrounded by vertical bars (|) and is formatted for viewing or converting to other formats.
 
 ### Status announcements
 
@@ -520,9 +521,12 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 	* Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
 	* Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
 
-After configuring the above settings, select OK from main settings dialog to save your changes or Cancel to discard them.
+After configuring the above settings, select OK from main settings dialog to save your changes, Cancel to discard them, or Apply to apply changes without closing the settings dialog.
 
-Note: you can use this dialog to reset add-on settings and other data to default values (applied to all profiles). To do this, select Reset settings button, check the checkboxes for various data items (instant switch flag, time-based profiles, encoder settings and track comments), then answer yes when prompted. If no checkboxes are checked, only add-on settings will be returned to defaults. The add-on configuration dialog will close automatically once default settings are applied.
+Notes:
+
+* You can use this dialog to reset add-on settings and other data to default values (applied to all profiles). To do this, select Reset settings button, check the checkboxes for various data items (instant switch flag, time-based profiles, encoder settings and track comments), then answer yes when prompted. If no checkboxes are checked, only add-on settings will be returned to defaults. The add-on configuration dialog will close automatically once default settings are applied.
+* If you select Apply and NVDA notices that the selected broadcast profile is not the active one, NVDA will ask if you wish to apply current settings to the profile currently selected from broadcast profiles list.
 
 ## Broadcast profiles
 
