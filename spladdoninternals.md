@@ -37,6 +37,7 @@ Highlights of past major releases and subsequent maintenance releases include:
 * 17.04 (formerly 9.0: vertical column navigation, playlist snapshots, support for Studio 5.20.
 * 17.08 (10.0: listener request notification, column header announcement suppression. This is the last major version, with subsequent versions using continuous delivery.
 * 17.12: end of support for old Windows releases, add-on settings reorganization, extension points.
+* 18.06: responding to recent NVDA features, playlist transcripts, wxPython 4 support, partial playlist snapshots.
 
 Throughout this article, you'll get a chance to see how the add-on works, design philosophy and how the add-on is being developed, with glimpses into the past and future. My hope is that this add-on internals article would be a valuable reference for users and developers - for users to see the inner workings of this add-on, and for developers to use this add-on as an example of how an add-on is planned, implemented, tested, released and maintained.
 
@@ -1162,7 +1163,7 @@ All encoder classes provide the following common services:
 * Define and remove stream labels. This is done via stream labels dialog (F12) that'll make sure you entered a label (if not, the encoder position is removed from the encoder-specific stream labels dictionary).
 * Updates stream label position when told to do so (via a dialog, activated by pressing Control+F12). This is needed if encoders were removed, as you may hear stream label for an encoder that no longer exists. This is implemented as a variation of find predecessor algorithm.
 * Announces encoder columns. The base class can announce encoder position (Control+NVDA+1) and stream label (Control+NVDA+2), while SAM can announce encoder format, status and description and SPL allows one to hear encoder format and transfer rate/connection status.
-* In add-on 7.0, a central configuration dialog for configuring encoder settings for the selected encoder (include stream labels and the four settings described above) has been added. Press Control+NVDA+0 to open this dialog.
+* In add-on 7.0, a central configuration dialog for configuring encoder settings for the selected encoder (include stream labels and the four settings described above) has been added. Press Alt+NVDA+0 to open this dialog.
 
 ### Encoder ID's
 
