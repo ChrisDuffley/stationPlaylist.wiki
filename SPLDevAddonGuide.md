@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: June 2018 for SPL Studio add-on 18.06
+Revision: July 2018 for SPL Studio add-on 18.08
 
 Author: Joseph Lee
 
@@ -40,13 +40,26 @@ The SPL Studio add-on for NvDA contains following features:
 * Ability to switch to SPL Studio from any program.
 * Assisting with broadcasting via support for Spatial Audio's SAM encoder and StationPlaylist's own SPL encoder.
 
-And so much more (some features are under development).
+And so much more.
+
+### The SPL suite
+
+In addition to StationPlaylist Studio, this add-on comes with support for the following:
+
+* StationPlaylist Creator
+* Track Tool
+* SAM Encoders
+* SPL Encoders
+
+Certain commands will work across Studio and apps listed above, while others are specific to Studio, Track Tool, or encoders. See the sections below for details.
 
 ## Add-on requirements and versions
 
-The SPL Studio add-on 18.04 requires the following:
+The SPL Studio add-on 18.07 requires the following:
 
-* An evaluation or a registered copy of Station Playlist Studio version 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
+* An evaluation or a registered copy of Station Playlist Studio 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
+* Optional: an evaluation or registered copy of StationPlaylist Creator 5.10 or later.
+* Optional: an evaluation or registered copy of SAM Encoders.
 * NVDA 2017.4 or later. Certain functionality will require recent versions of NVDA.
 
 ### About version numbers
@@ -55,7 +68,7 @@ Until 2016, add-on versions were identified by major.minor. This has changed in 
 
 ### Support for old Windows releases
 
-In August 2017, NV Access announced end of support for Windows XP, Vista and 7 without Service Pack 1. Consequently, support for these Windows releases from this add-on will end in April 2018. After November 2017, old Windows releases will not be supported on stable versions of the add-on, with only 15.x-LTS supporting these releases.
+In August 2017, NV Access announced end of support for Windows XP, Vista and 7 without Service Pack 1. Consequently, support for these Windows releases from this add-on ended on April 30, 2018. For people who needs to use Studio on old Windows releases, please use add-on 15.x.
 
 ## Obtaining, installing and updating the add-on
 
@@ -99,15 +112,17 @@ Notes:
 
 When you start Studio after installing the add-on, a welcome dialog will be presented, giving you essential information about the add-on and basic concepts. After dismissing this dialog, from Studio window, press Alt+NVDA+F1 to reopen this dialog.
 
-## Using SPl Studio with NVDA
+## Using SPl suite with NVDA
 
-This section describes features available when using SPL Studio with the included add-on.
+This section describes features available when using SPL suite of applications with the included add-on.
 
-### About add-on commands
+### StationPlaylist Studio
+
+#### About add-on commands
 
 You can use many of the native SPL Studio commands to control the program. In addition, NVDA provides additional commands (including layer commands) to read status information and to control SPL Studio from anywhere. In addition, a dedicated touchscreen mode for Studio called "SPL mode" is available on touchscreen computers to perform touch gestures.
 
-### The layer commands
+#### The layer commands
 
 NVDA provides two layer command sets when using Studio for various tasks and to announce status information:
 
@@ -118,7 +133,7 @@ We'll meet these layer commands and how to use them throughout this guide.
 
 Note: Starting with add-on version 2.0, the layer commands are not assigned so you can assign your own commands. So whenever you see SPL Assistant or SPL Controller, substitute your command (e.g. if you have assigned NVDA+grave accent for SPL Controller, press NvDA+Grave to access SPL Controller layer).
 
-### Track playlist
+#### Track playlist
 
 When you start or switch to SPL Studio, you'll be placed in the track playlist. This is a list of tracks you have added to be played via Studio. On top of the track listings is an hour marker to tell you the tracks you have added for this hour.
 
@@ -128,7 +143,7 @@ If you press NvDA+Up Arrow (not the numpad up arrow) or NvDA+Tab, NVDA will tell
 
 Note: for best experience, tell Studio to use accessibility mode from options dialog.
 
-### Track playback controlls within Studio window
+#### Track playback controlls within Studio window
 
 You can use native SPL Studio commands to control track playback. Here is a list of the commands:
 
@@ -140,13 +155,13 @@ You can use native SPL Studio commands to control track playback. Here is a list
 
 From Studio window, to see if a track is playing, press the SPL Assistant command. NvDA will play a beep. Then press P, and NVDA will announce if the track is playing or stopped.
 
-### Reviewing information about a track
+#### Reviewing information about a track
 
 Visually, the playlist viewer is shown as a table. Each row corresponds to track entries and various information about a track (called tags) is spread across 18 columns. On the far left is a check mark that denotes whether the track is selected for playback, and one can use the mouse to reorder other columns.
 
-You can use NvDA's table navigation commands to move between columns such as artist, duration, category and so on (termed Column Navigator). That is, you can press Control+Alt+left or right arrows to move through columns, and press Control+Alt+up or down arrows to move vertically (next or previous row while staying at the column of your choosing, either the column you are reviewing or a specific column). You can also press Control+Alt+Home or End to review leftmost or rightmost column. A beep will be heard when you reach the edge of the track item row or the first or last trakc on the playlist viewer (the latter if you enabled top and bottom notifications).
+You can use NvDA's table navigation commands to move between columns such as artist, duration, category and so on (termed Column Navigator). That is, you can press Control+Alt+left or right arrows to move through columns, and Control+Alt+up or down arrows to move vertically (next or previous row while staying at the column of your choosing, either the column you are reviewing or a specific column). You can also press Control+Alt+Home or End to review leftmost or rightmost column. A beep will be heard when you reach the edge of the track item row or the first or last trakc on the playlist viewer (the latter if you enabled top and bottom notifications).
 
-### Columns Explorer
+#### Columns Explorer
 
 Another way to review track columns is telling NVDA which columns you'd like to obtain information from. This is called Columns Explorer and is activated when you press SPL Assistant, followed by a key from the number row (more on SPL Assistant layer below). Alternatively, press Control+NVDA+number row commands to review data for individual columns.
 
@@ -167,7 +182,7 @@ Note: Position 10 is 0 (zero) key.
 
 To configure column slots, open add-on settings, then select Columns Explorer. You'll be greeted with ten combo boxes (one per column slot) where you can select columns you'd like to explore when SPL Assistant, number keys are pressed.
 
-### Customizing column announcements
+#### Customizing column announcements
 
 By default, NVDA will announce all available information about a track. However, you can ask NVDA to not announce certain columns, change column announcement order, or prevent announcement of column header text such as Artist, Genre and so on.
 
@@ -182,7 +197,7 @@ To let NVDA only announce column content, from add-on settings, uncheck "Include
 
 Note: To return to default behavior of announcing columns in screen order and/or announce all columns, from add-on settings, check "Use screen order". Artist and title are always announced.
 
-### Track comments
+#### Track comments
 
 In case you receive a request from someone and need to write it down, you can use track comments feature to add, change, review or remove comments (notes) for tracks. As you move through tracks, you may hear NvDA say, "has comment" or play a beep to indicate existence of a track comment for the selected track. Press Alt+NVDA+C to let NVDA announce track comments if any, or press it twice to copy track comment to clipboard so you can review it from somewhere.
 
@@ -190,13 +205,13 @@ To add a track comment, press Alt+NVDA+C three times. Type your comment and pres
 
 Note: You cannot add track comments to hour markers, break notes and other such tracks.
 
-### Listener requests
+#### Listener requests
 
 From time to time, listeners may chime in and request a track or two to be played. Provided that you are using the StationPlaylist request scripts on your website, you can be notified of request arrival. When this happens, NVDA will play a beep to notify you of this. Once requests arrive, press Control+Q from StationPlaylist to open requests window.
 
 Note: in order to use this, StationPlaylist must be set to pop up requests window when requests arrive.
 
-### Playlist and time information
+#### Playlist and time information
 
 As you work with SPL Studio, the following commands are available to obtain various information about current playlist and the currently playing track:
 
@@ -213,12 +228,13 @@ As you work with SPL Studio, the following commands are available to obtain vari
 * SPL Assistant, D: Announces duration of the remaining tracks in the playlist (may become inaccurate (up to several seconds) for very long playlists).
 * SPL Assistant, Y: Announces whether the currently loaded playlist has been modified.
 * SPL Assistant, F8: Takes a snapshot of the current playlist and presents information about the playlist on a window. These include total duration of the playlist (from start to finish), name of the longest track, number of categories and so on.
+* SPL Assistant, Shift+F8: transcribes playlist data in a number of formats. See Playlist Transcripts section for details.
 
 In addition, you can assign a command via NVDA's Input Gestures dialog to announce time in hours, minutes and seconds as reported by Studio.
 
 Note: for current and next track commands, you can ask NVDA to announce internal player used for playback, as Studio uses multiple internal players for track playback.
 
-### Setting options and announcing option status
+#### Setting options and announcing option status
 
 Besides track and time information, NVDA allows you to use native Studio commands to change various options such as microphone on or off, automation and so on. As you change these options, NvDA will announce new values either as words or beeps. To change these options, use the SPL commands as follows:
 
@@ -249,7 +265,7 @@ Additional commands and exceptions for SPL Assistant layer include:
 
 Note: When the microphone is turned on with or without fade, pressing M from SPL Assistant will tell you the current microphone status.
 
-### SPL Assistant command layout
+#### SPL Assistant command layout
 
 NVDA isn't the only screen reader with scripts for Studio. There are scripts for JAWS for Windows and Window-Eyes that provides similar functionality to NVDA add-on.
 
@@ -269,7 +285,7 @@ Following are SPL Assistant command assignments when Window-Eyes layout is in us
 
 Other SPL Assistant commands described in this guide are same across all layouts.
 
-### Playlist Analyzer
+#### Playlist Analyzer
 
 These allow you to obtain information about a loaded playlist, including total running time, top genre, storing playlist data to a file and others. You can perform these functions on an entire playlist or a portion of it.
 
@@ -281,13 +297,13 @@ The Playlist Analyzer features include:
 
 Note: playlist analysis range is defined by presence of playlist analysis marker (if not defined, the entire playlist will be analyzed, otherwise a partial analysis will take place). To limit analysis scope, move to the starting track and press SPL Assistant, F9. Then move around the playlist until you come across another item, then perform an analysis command (see below). To analyze an entire playlist, clear playlist analysis marker by entering SPL Assistant, then press F9 twice quickly, or for playlist transcripts, select "entire playlist" when asked to define transcript range.
 
-#### Track time analysis
+##### Track time analysis
 
 If you are unsure as to length of time required to play selected tracks, you can ask NVDA to perform track time analysis. First, move to the starting track, then press SPL Assistant, F9 to mark the track as start analysis marker. Then move to the last track and press SPL Assistant, F10. NVDA will announce number of tracks followed by total length of the selected tracks. Analysis can be performed even if you select tracks backwards (that is, if you wish to count total length of the tracks prior to the marked track).
 
 Note: You can assign a custom command for time analysis (SPL Assistant, F10). Track time analysis will not work properly outside of playlist viewer.
 
-#### Playlist snapshots
+##### Playlist snapshots
 
 While planning a show, it is sometimes helpful to get a glimpse of your currently loaded playlist to find out the current longest track, number of hour markers and so on. If you have a long playlist that spans hours, it becomes tedious to write down information for each track and calculate various statistics such as average duration of all tracks.
 
@@ -308,16 +324,17 @@ You can configure snapshot information from add-on settings via playlist snapsho
 
 Note: For category, artist, genre and album count, you can ask NVDA to show you up to top ten results, or show all results by setting show count setting to zero (0). After reviewing snapshot information, press escape to close the snapshots window.
 
-#### Playlist transcripts
+##### Playlist transcripts
 
 If you wish to view playlist data in a variety of formats (such as an HTML table) or store this information to a file, you can do so with playlist transcripts. In this context, a "transcript" is record of the loaded playlist - either a part of it or the entire playlist.
 
-To request a playlist transcript, press SPL Assistant, Shift+F8. NVDA will then ask for playlist range, transcript format, as well as other options for specific formats, including copying data to the clipboard or reordering column order. After selecting a transcript range and format, select OK, and NVDA will generate a playlist transcript so you can either view it (on a separate screen), paste it somewhere (if copied to the clipboard), or open the transcript file.
+To request a playlist transcript, press SPL Assistant, Shift+F8. NVDA will then ask for playlist range, transcript format, as well as other options for specific formats, including copying data to the clipboard. After selecting a transcript range and format, select OK, and NVDA will generate a playlist transcript so you can either view it (on a separate screen), paste it somewhere (if copied to the clipboard), or open the transcript file.
 
 The available transcript ranges include:
 
 * Entire playlist.
 * To and from current track: from start of the playlist to the current track, or from current track to the end.
+* Current hour.
 
 The available transcript formats include:
 
@@ -326,13 +343,17 @@ The available transcript formats include:
 * HTML list: similar to plain text option except each track is a list item.
 * Markdown table: each column data is surrounded by vertical bars (|) and is formatted for viewing or converting to other formats.
 
-### Status announcements
+All formats listed above will let you view transcripts in a browse mode window or save it to a file. In addition, transcripts in plain text and Markdown table formats can be copied to the clipboard.
+
+In addition to viewing transcripts in a variety of formats, you can customize which columns are included and in which order. This can be done via Playlist Transcripts item found in add-on settings. From there, select "manage columns", and then select columns to be included by checking vairous checkbox and/or rearrange the presentation order. By default, all columns are included (except status column) and is shown according to default column presentation order as seen by NVDA.
+
+#### Status announcements
 
 Sometimes, you might find that NVDA might be too verbose when announcing status information such as toggling automation from the main playlist window. You can ask NVDA to play beeps instead of announcing status for these options while toggling them.
 
 To change this (which will become permanent), open SPL add-on settings, go to General Add-on Settings dialog, then select Beep for status announcements checkbox. When you change status announcements to beeps, NvDA will play beeps to indicate events such as toggling microphone, end of track announcements and so on. These settings will also work if you are using SPL Controller to toggle Studio options (see below).
 
-### Message verbosity
+#### Message verbosity
 
 When status such as automation changes, you may not wish to hear the complete announcement. If you would like to hear just enough information, you can change message verbosity from add-on settings dialog under General Add-on Settings.
 
@@ -343,7 +364,7 @@ There are two verbosity levels to choose from:
 
 Note: If you set status announcement to beeps, you'll hear a longer tone when verbosity is set to beginner, and a short tone will be played otherwise (exceptions include microphone alarm). Also, cart edit/insert mode toggle isn't affected.
 
-### Track time alarms
+#### Track time alarms
 
 You can ask NVDA to either play a beep, announce a warning or do both when end of track (outro) or intro is approaching. By default, NVDA will play a beep when five seconds are left on the outro and intro.
 
@@ -354,15 +375,15 @@ To adjust the alarm value or to disable them, press Alt+NVDA+1 or Alt+NVDA+2 to 
 
 Note: these options can be found in add-on settings dialog under Alarms Center. Values entered into the alarm dialogs and/or add-on settings dialog/Alarms Center will be saved to the currently active broadcast profile (see broadcast profiles section for more details about this).
 
-### Braille Timer
+#### Braille Timer
 
 If you are using a braille display, you can ask NVDA to display remaining time for the track and/or its intro on a braille display. Press Control+Shift+X to step through braille timer options. Alternatively, select the desired option from the add-on configuration's braille timer combo box. You can choose from braille timer off (default), braille track endings, braille intro times or braille both track endings and intro times. Note that you need to be in Studio window in order to see time on a braille display, and NVDA will remember this setting even when it restarts.
 
-### Time range finder
+#### Time range finder
 
 If you need to fill an hour slot with a track, you can find one by using time range finder. To use this, first assign a command to open this dialog, which consists of two groups of edit spin boxes (minimum and maximum duration, respectively), with each group composed of two spin controls for minute and second. Once you define the duration range, press ENTER and NVDA will either place you on a track or tell you if there aren't any tracks with duration within the just defined range.
 
-### Track finder
+#### Track finder
 
 If you are focused on the track list and wish to find a track (by artist name or by song title), you can use track finder to locate the desired track. To find tracks, press Control+NVDA+F (or SPL Assistant, F), then type the part of the name of the track into the editable combo box that appears. NvDA will locate the track with the given name, or if it cannot find it, will alert you that it cannot do so.
 
@@ -370,7 +391,7 @@ If you have searched for a track before, press NvDA+F3 to find forward or NVDA+S
 
 Note: Track search terms are case-sensitive.
 
-### Column Search
+#### Column Search
 
 Track Finder is not limited to searching for artist or title. You can ask NVDA to find certain information from columns. To activate this, first assign a command to open column search, then press the newly assigned command to open Column Search dialog.
 
@@ -381,7 +402,7 @@ This dialog includes the following:
 
 Note: Pressing NVDA+F3 or NVDA+Shift+F3 will continue to search artist and title.
 
-### Place marker track
+#### Place marker track
 
 There are times when you need to mark a track to return to after editing a playlist. NVDA allows you to define a track as a place marker track so you can return to it later.
 
@@ -389,7 +410,7 @@ To define a place marker track, press SPL Assistant, Control+K. NVDA will say, "
 
 Note: You cannot set a breaknote or hour marker as place marker track, and if you delete the place marker track, place marker will be gone. Place marker commands will not work outside of playlist viewer.
 
-### Cart Explorer
+#### Cart Explorer
 
 SPL Studio allows you to assign up to 96 carts, or jingle machines. When the cart command is pressed, Studio plays the assigned jingle. You can also edit jingle assignments while cart edit mode is active.
 
@@ -411,7 +432,7 @@ Note: Cart explorer will not operate properly if:
 1. Either you have custom names for your carts or saved your cart with a different name, or loaded other cart banks besides your own. Cart explorer will not pick up cart names for additional cart banks you insert into a cart bank (main, shift, control, alt). For example, if you have cart assignments for main cart bank and add cart entries from another user's main cart bank, cart explorer will not announce cart assignments from the added cart bank. For best results, do not load another cart bank apart from your own, or if you are the only user, do not add any other banks besides default user's cart banks.
 2. If one or more cart banks doesn't exist or your user name starts or ends with whitespace (" "). If this is the case, NvDA will report that some cart banks were not found and will not enter cart explorer.
 
-### Music Library scan
+#### Music Library scan
 
 As your music collection grows, you might wish to teach Studio where it can find tracks for your shows. To help you with this, Studio has an option to remember where you've stored your music files. This can be access from Studio's options dialog under folder name section. Then, you can start a library scan right away or open insert tracks dialog to start a scan.
 
@@ -432,17 +453,17 @@ Hint: If you set status announcement to beeps, NVDA will play a high and low ton
 
 Note: to monitor the progress of a library scan from insert tracks window, do not move away from Insert Tracks dialog until the scan is complete. This does not apply if you start library scan monitoring via Studio Options dialog method, as NVDA will announce scan progress from any program including from within Studio. Also, if library scan progress is set to scan count, you may hear repeats. Don't worry - this is the case when it takes a long time to perform library scans.
 
-### Microphone alarm
+#### Microphone alarm
 
 When you are interviewing someone or talk during your show, you may forget that you have your microphone turned on and find out that you are speaking while the next song is playing. Just in case you forget to turn off your microphone, NVDA will let you know via a sound that your microphone has been active for a while. To configure the microphone alarm (often shortened to mic alarm), press Alt+NVDA+4, then type how many seconds should NVDA wait before alerting you about your microphone status. To turn this off, enter value of zero (0). This setting is permanent and is turned off by default.
 
 You can also ask NVDA to give you periodic notifications about microphone being on. This can be configured from microphone alarm dialog (between 0 and 60 seconds, with 0 being announce once). See add-on settings section for details.
 
-### Weather and temperature
+#### Weather and temperature
 
 You can ask Studio to show you temperature and weather information for your local area. Once this is configured, from SPL Assistant, press W. Alternatively, assign a command to announce weather and temperature without invoking SPL Assistant.
 
-### Metadata streaming
+#### Metadata streaming
 
 You can ask Studio to use up to five streams to stream track metadata. These include the DSP encoder address and up to four additional URL's, and NvDA can be told to announce if metadata streaming is enabled and connect to predefined servers if any.
 
@@ -454,7 +475,7 @@ To quickly enable or disable metadata streaming on the fly, press the command yo
 
 Note: When toggling metadata streaming on the fly, you can check "Apply to selected profile" checkbox to let NVDA store toggle values to the selected profile to be used next time Studio starts.
 
-### Using touchscreen commands
+#### Using touchscreen commands
 
 If you have NVDA 2012.3 or later and add-on 5.0 or later installed on a touchscreen computer, you can use touchscreen gestures to perform some add-on commands. These commands are grouped under a touch mode called "SPL mode". While Studio is focused, perform three finger single tap until you switch to SPL mode.
 
@@ -467,13 +488,15 @@ The commands in SPL mode are as follows:
 
 Note: When you switch away from Studio, you'll be placed in object touch mode.
 
-## Track Tool
+### Track Tool and StationPlaylist Creator
 
-You can use Track Tool to set intros, define cue positions and so on. NVDA allows you to find out if intro position is set on a particular track.
+In addition to StationPlaylist Studio, SPL suite includes Track Tool and Creator. Track Tool is typically used to set intros, define cue positions and so on for a track. Creator is useful if you wish to create advanced playlists such as rotations and more interesting track categories.
+
+#### Track Tool
 
 To use Track Tool, highlight a track from within Studio's track list, then press Control+K. Alternatively, press Control+K without selecting any track, then from within Track Tool window, press Control+O to load a track into Track Tool. As you move through the tracks list, you'll hear a beep if intro has been set on a track. NVDA will also tell you the values for cue, overlap and so on if they are set.
 
-From within Track Tool, press Control+NVDA+number to hear various information about the selected track. For example, press Control+NVDA+3 to obtain track duration.
+From within Track Tool, press Control+NVDA+number to hear various information about the selected track. For example, press Control+NVDA+3 to obtain track duration. Alternatively, press Control+Alt+left or right arrow keys to review various columns, and Control+Alt+Home and End keys to announce first and last columns.
 
 Following are the information you can query regarding a track in Track Tool:
 
@@ -488,9 +511,26 @@ Following are the information you can query regarding a track in Track Tool:
 * Control+NVDA+9: Album
 * Control+NVDA+0: CD code for this track.
 
+#### StationPlaylist Creator
+
+Similar to Track Tool, after loading a playlist or tracks with a given category, you can use table navigation commands (Control+Alt+left/right arrow/Home/End keys) to review items in a track, or use Columns Explorer to review data from a specific column.
+
+Following are the information you can query regarding a track in SPL Creator:
+
+* Control+NVDA+1: Artist.
+* Control+NVDA+2: Track title.
+* Control+NVDA+3: Track position.
+* Control+NVDA+4: Cue time.
+* Control+NVDA+5: Length of the intro.
+* Control+NVDA+6: Segue.
+* Control+NVDA+7: Duration of the selected track.
+* Control+NVDA+8: Last scheduled date and time.
+* Control+NVDA+9: How many times the track was played in the last 7 days.
+* Control+NVDA+0: Date restriction.
+
 ## Studio add-on preferences
 
-One of the strengths of NVDA is that it contains dedicated dialogs for various settings, such as voice, browse mode and so on, all housed in preferences menu. Just like any other settings, SPL add-on comes with its own settings dialog. As long as you are running Studio, you can open this dialog by going to NVDA's preferences menu and selecting "SPL Studio Settings" item or pressing Alt+NVDA+0 (zero) from Studio window.
+One of the strengths of NVDA is that it contains gateways for configuring various settings, such as voice, browse mode and so on, all housed in preferences menu, or in NVDA 2018.2, the multi-page Settings screen. Just like any other settings, SPL add-on comes with its own settings dialog. As long as you are running Studio, you can open this dialog by going to NVDA's preferences menu and selecting "SPL Studio Settings" item or pressing Alt+NVDA+0 (zero) from Studio window.
 
 Most of the settings in this dialog were discussed throughout the add-on guide. Here is a complete list of available settings and their options:
 
@@ -512,7 +552,8 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Metadata streaming: The metadata streaming combo box and manage metadata streaming button and the subsequent dialog controls when Studio will connect to metadata streams and to announce streaming status. See metadata streaming section for details.
 * Column order controls: The next two controls (Use screen order checkbox and Manage column announcements button) controls column announcement order. See column announcement section for details.
 * Include column headers when announcing track information (enabled by default): if turned on, column header text will be announced along with column content. see column announcement section for details.
-* Columns explorer: The next two buttons opens dialogs where you can configure columns explorer slots when you use Studio and/or Track Tool, respectively. See Columns Explorer section for details.
+* Columns explorer: The next three buttons opens dialogs where you can configure columns explorer slots when you use Studio, Track Tool, or SPL Creator. See Columns Explorer section for details.
+* Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including default format, which columns to include and column order. See Playlist Transcripts section for details.
 * Announcing various status messages: Select "status announcement" button to open a dialog containing four checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track. It also includes a combo box to configure announcement of name of the playing track (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
 * Advanced settings: This dialog allows you to configure various advanced options. These include:
 	* Automatically check for add-on updates (enabled by default): Check this box if you'd like NVDA to check for updated version of the Studio add-on (requires you to use Studio while checking for updates).
@@ -664,7 +705,7 @@ When you use SAM or SPL Encoder with NVDA, the following commands can be used fr
 
 Note: there might be a delay when a connection is established; during this time, NVDA may appear to freeze (but it isn't; NVDA is keeping an eye on status changes). During this time, you can still perform NVDA commands such as announcing current time; if you are using add-on version prior to 3.3, do not move away from the encoder window until connection is established. Also, settings such as focusing to Studio is saved across sessions.
 
-## Encoder status columns
+### Encoder status columns
 
 You can use Control+NVDA+number commands to review encoder status. The following columns can be reviewed:
 
@@ -682,7 +723,7 @@ For SPL Encoders:
 * Control+NVDA+3: Encoder settings.
 * Control+NVDA+4: Connection status/transfer rate.
 
-## Encoder settings
+### Encoder settings
 
 The encoder settings dialog is used to centralize various commands used to configure encoder preferences. The available settings are as follows:
 
@@ -871,7 +912,7 @@ Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.0 to 15.14 (January 2014-April 2018).
-* Studio 5.10: Add-on 3.2 to next LTS (November 2014-June 2020).
+* Studio 5.10: Add-on 3.2 to next LTS (November 2014-December 2019.
 * Studio 5.11 and 5.20: Add-on 16.11 to a future LTS (November 2016-December 2020 at the earliest).
 * Studio 5.30: Add-on 17.11 to a future LTS (November 2017 to December 2022 at the earliest).
 
@@ -879,7 +920,7 @@ Note: the schedule above is subject to change.
 
 Q. After 2017, can I use the add-on on Windows versions prior to Windows 7 Service Pack 1?
 
-In August 2017, NV Access announced that NVDA 2017.3 is the last version to support Windows releases prior to Windows 7 Service Pack 1. To cater to needs of broadcasters who might be using earlier Windows releases such as Windows XP, the add-on will support older Windows versions until April 2018.
+In August 2017, NV Access announced that NVDA 2017.3 is the last version to support Windows releases prior to Windows 7 Service Pack 1. To cater to needs of broadcasters who might be using earlier Windows releases such as Windows XP, add-on 15.x was maintained until April 2018.
 
 Q. What are update channels?
 
