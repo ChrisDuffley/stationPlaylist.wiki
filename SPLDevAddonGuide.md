@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: July 2018 for SPL Studio add-on 18.08
+Revision: August 2018 for SPL Studio add-on 18.08
 
 Author: Joseph Lee
 
@@ -55,12 +55,12 @@ Certain commands will work across Studio and apps listed above, while others are
 
 ## Add-on requirements and versions
 
-The SPL Studio add-on 18.07 requires the following:
+The SPL Studio add-on requires the following:
 
 * An evaluation or a registered copy of Station Playlist Studio 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
 * Optional: an evaluation or registered copy of StationPlaylist Creator 5.10 or later.
 * Optional: an evaluation or registered copy of SAM Encoders.
-* NVDA 2017.4 or later. Certain functionality will require recent versions of NVDA.
+* NVDA 2018.2 or later. Certain functionality will require recent versions of NVDA.
 
 ### About version numbers
 
@@ -68,7 +68,7 @@ Until 2016, add-on versions were identified by major.minor. This has changed in 
 
 ### Support for old Windows releases
 
-In August 2017, NV Access announced end of support for Windows XP, Vista and 7 without Service Pack 1. Consequently, support for these Windows releases from this add-on ended on April 30, 2018. For people who needs to use Studio on old Windows releases, please use add-on 15.x.
+In August 2017, NV Access announced end of support for Windows XP, Vista and 7 without Service Pack 1. Consequently, support for these Windows releases from this add-on ended on April 30, 2018. For people who need to use Studio on old Windows releases, please use add-on 15.x.
 
 ## Obtaining, installing and updating the add-on
 
@@ -345,7 +345,7 @@ The available transcript formats include:
 
 All formats listed above will let you view transcripts in a browse mode window or save it to a file. In addition, transcripts in plain text and Markdown table formats can be copied to the clipboard.
 
-In addition to viewing transcripts in a variety of formats, you can customize which columns are included and in which order. This can be done via Playlist Transcripts item found in add-on settings. From there, select "manage columns", and then select columns to be included by checking vairous checkbox and/or rearrange the presentation order. By default, all columns are included (except status column) and is shown according to default column presentation order as seen by NVDA.
+In addition to viewing transcripts in a variety of formats, you can customize which columns are included and in which order. This can be done via Playlist Transcripts item found in add-on settings. From there, select "manage columns", and then select columns to be included by checking various checkbox and/or rearrange the presentation order. By default, all columns are included (except status column) and is shown according to default column presentation order as seen by NVDA.
 
 #### Status announcements
 
@@ -568,6 +568,22 @@ Notes:
 
 * You can use this dialog to reset add-on settings and other data to default values (applied to all profiles). To do this, select Reset settings button, check the checkboxes for various data items (instant switch flag, time-based profiles, encoder settings and track comments), then answer yes when prompted. If no checkboxes are checked, only add-on settings will be returned to defaults. The add-on configuration dialog will close automatically once default settings are applied.
 * If you select Apply and NVDA notices that the selected broadcast profile is not the active one, NVDA will ask if you wish to apply current settings to the profile currently selected from broadcast profiles list.
+
+### Classic versus multi-page add-on settings
+
+NVDA 2018.2 comes with a redesigned settings screen where you can browse and change settings in one sitting. Visually, it consists of settings categories on the left, and options for the chosen category on the right. You can move between categories by selecting the category from the left-side list, or pressing Control+Tab or Control+Shift+Tab to move among categories.
+
+SPL Studio add-on 18.08 adopts the new behavior by displaying settings in a multi-page dialog. It also comes with the old add-on settings interface (called "classic") so people can switch between the old and the new interfaces. In add-on 18.09, only the new interface will be provided.
+
+Following are differences between the old and the new add-on settings interfaces:
+
+* All add-on settings are organized into categories.
+* when broadcast profiles are not shown, the new add-on interface will show a message indicating this.
+* Alarm notification settings is part of Alarms category.
+* Column announcement and order are grouped under Column Announcements category.
+* Metadata streaming notification and connection combo box is now part of Metadata Streaming category.
+
+You can use Advanced dialog/category to switch between interfaces. After changing the interface, you must restart NVDA for the chosen interface to show up.
 
 ## Broadcast profiles
 
@@ -912,7 +928,7 @@ Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.0 to 15.14 (January 2014-April 2018).
-* Studio 5.10: Add-on 3.2 to next LTS (November 2014-December 2019.
+* Studio 5.10: Add-on 3.2 to 18.09.x (November 2014-December 2019.
 * Studio 5.11 and 5.20: Add-on 16.11 to a future LTS (November 2016-December 2020 at the earliest).
 * Studio 5.30: Add-on 17.11 to a future LTS (November 2017 to December 2022 at the earliest).
 
@@ -928,7 +944,7 @@ With the introduction of Test Drive Program (see above), it became possible for 
 
 * Canary (or source code level): This includes development branches other than the ones below and is meant for add-on developers (currently one).
 * Try builds: sometimes called "offline try builds", meant to troubleshoot issues with one or more broadcasters.
-* Bleeding-edge (Test Drive Fast): This is for those who wants to test latest and greatest features and provide early feedback, or in some cases, for the add-on developer to work with one or more users in testing features and troubleshooting bugs. Prior to spring 2017, only those on Test Drive program can switch to this channel, relaxed since then to allow anyone to test builds from this channel.
+* Bleeding-edge (Test Drive Fast): This is for those who want to test latest and greatest features and provide early feedback, or in some cases, for the add-on developer to work with one or more users in testing features and troubleshooting bugs. Prior to spring 2017, only those on Test Drive program can switch to this channel, relaxed since then to allow anyone to test builds from this channel.
 * Live beta (Test Drive Slow): This designates "master" branch in the source code repository and includes features tested by Test Drive Fast channel users and will show up in the next stable version.
 * Stable: Designates stable releases ("stable" branch in the source code repository).
 
