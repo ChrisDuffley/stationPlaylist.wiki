@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: August 2018 for SPL Studio add-on 18.08
+Revision: August 2018 for SPL Studio add-on 18.09
 
 Author: Joseph Lee
 
@@ -60,11 +60,18 @@ The SPL Studio add-on requires the following:
 * An evaluation or a registered copy of Station Playlist Studio 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
 * Optional: an evaluation or registered copy of StationPlaylist Creator 5.10 or later.
 * Optional: an evaluation or registered copy of SAM Encoders.
-* NVDA 2018.2 or later. Certain functionality will require recent versions of NVDA.
+* NVDA 2018.2 or later. Certain functionality will require later versions of NVDA.
 
 ### About version numbers
 
 Until 2016, add-on versions were identified by major.minor. This has changed in late 2016 so versions are now identified by year.month.revision. For long-term support versions, year.month will correspond to the LTS release date (e.g. 16.10.4-lts).
+
+### Differences between stable and 18.09-LTS releases
+
+Most features are same across stable and 18.09-LTS releases. Some notable differences include:
+
+* 18.09-LTS supports Studio 5.10 and later, whereas stable versions support 5.11/5.20 and later.
+* 18.09-LTS is powered by Python 2, whereas stable releases will be powered by Python 3.
 
 ### Support for old Windows releases
 
@@ -532,6 +539,8 @@ Following are the information you can query regarding a track in SPL Creator:
 
 One of the strengths of NVDA is that it contains gateways for configuring various settings, such as voice, browse mode and so on, all housed in preferences menu, or in NVDA 2018.2, the multi-page Settings screen. Just like any other settings, SPL add-on comes with its own settings dialog. As long as you are running Studio, you can open this dialog by going to NVDA's preferences menu and selecting "SPL Studio Settings" item or pressing Alt+NVDA+0 (zero) from Studio window.
 
+When add-on settings opens, a list of settings categories will be shown on the left, with settings for the selected category on the right. Select a category from list of categories, or to move between categories, press Control+Tab or Control+Shift+Tab. After configuring settings, select OK to save settings and close the dialog, or select Apply button to save settings and keep the dialog open. To discard changes, select Cancel.
+
 Most of the settings in this dialog were discussed throughout the add-on guide. Here is a complete list of available settings and their options:
 
 * Broadcast profiles and associated controls (unless disabled via command-line switches): See next section on profiles.
@@ -546,16 +555,21 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 	* Track comment announcement (off by default): Select how NVDA will notify you of track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
 	* Notify when located at top or bottom of playlist viewer (enabled by default): If this is turned on, a beep will be heard when you are at the top or bottom of the playlist.
 	* Play a sound when listener requests arrive (enabled by default): if checked, NVDA will play a beep to indicate request arrival. See listener requests section for details.
-* Alarms Center: This dialog allows you to configure track outro, intro alarms and notification toggle, microphone alarm and interval. See track alarms and microphone alarm section for details.
-* Alarm notification (beep by default): Selects alarm notification type. You can select from beep only, message only or both. See alarms section for more details.
-* Playlist snapshots: use playlist snapshots dialog to configure information to be gathered when you issue playlist snapshots command. See playlist snapshots section for details.
-* Metadata streaming: The metadata streaming combo box and manage metadata streaming button and the subsequent dialog controls when Studio will connect to metadata streams and to announce streaming status. See metadata streaming section for details.
-* Column order controls: The next two controls (Use screen order checkbox and Manage column announcements button) controls column announcement order. See column announcement section for details.
-* Include column headers when announcing track information (enabled by default): if turned on, column header text will be announced along with column content. see column announcement section for details.
-* Columns explorer: The next three buttons opens dialogs where you can configure columns explorer slots when you use Studio, Track Tool, or SPL Creator. See Columns Explorer section for details.
-* Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including default format, which columns to include and column order. See Playlist Transcripts section for details.
-* Announcing various status messages: Select "status announcement" button to open a dialog containing four checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track. It also includes a combo box to configure announcement of name of the playing track (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
-* Advanced settings: This dialog allows you to configure various advanced options. These include:
+* Alarms Center: This category allows you to configure various alarm options, including:
+	* Track outro, intro alarms and notification toggle, microphone alarm and interval. See track alarms and microphone alarm section for details.
+	* Alarm notification (beep by default): Selects alarm notification type. You can select from beep only, message only or both. See alarms section for more details.
+* Playlist snapshots: select this category to configure information to be gathered when you issue playlist snapshots command. See playlist snapshots section for details.
+* Metadata streaming: includes options for metadata streaming such as:
+	* Metadata streaming notification and connection (off by default): controls when Studio will connect to and announce metadata streaming status. You can silence this (off), have Studio connect to streams and announce this when it starts, or whenever you switch to and from instant switch profiles.
+	* Metadata streams list: a list of five checkboxes used to toggle metadata streaming for DSP encoder and up to four additional streams. See metadata streaming section for details.
+* Column announcement: handles column announcements such as column order. Settings in this category include:
+	* Use screen order when announcing columns (enabled by default): if checked, NVDA will use column order as shown on screen. To use custom column order and/or exclude certain columns from being announced, uncheck this checkbox.
+	* Manage column announcements button: opens a dialog to configure columns to be included and/or column announcement order. See column announcement section for details.
+	* Include column headers when announcing track information (enabled by default): if turned on, column header text will be announced along with column content. see column announcement section for details.
+* Columns explorer: The three buttons in this category opens dialogs where you can configure columns explorer slots when you use Studio, Track Tool, or SPL Creator. See Columns Explorer section for details.
+* Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including which columns to include and column order. See Playlist Transcripts section for details.
+* Status announcement: this category contains four checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track. It also includes a combo box to configure announcement of name of the playing track (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
+* Advanced settings: This category allows you to configure various advanced options. These include:
 	* Automatically check for add-on updates (enabled by default): Check this box if you'd like NVDA to check for updated version of the Studio add-on (requires you to use Studio while checking for updates).
 	* Update check interval (monthly or 30 days by default): If automatic update check is turned on, this option will let you choose the update check frequency between 0 days and six months (180 days). If set to 0 (zero) days, NVDA will check for add-on updates when Studio starts.
 	* Update channel (channel list varies): This combo box allows you to select the update channel. See update channel entry in FAQ's below for details.
@@ -566,24 +580,8 @@ After configuring the above settings, select OK from main settings dialog to sav
 
 Notes:
 
-* You can use this dialog to reset add-on settings and other data to default values (applied to all profiles). To do this, select Reset settings button, check the checkboxes for various data items (instant switch flag, time-based profiles, encoder settings and track comments), then answer yes when prompted. If no checkboxes are checked, only add-on settings will be returned to defaults. The add-on configuration dialog will close automatically once default settings are applied.
+* You can use this dialog to reset add-on settings and other data to default values (applied to all profiles). To do this, ggo to Reset category, select Reset settings button, check the checkboxes for various data items (instant switch flag, time-based profiles, encoder settings and track comments), then answer yes when prompted. If no checkboxes are checked, only add-on settings will be returned to defaults. The add-on configuration dialog will close automatically once default settings are applied.
 * If you select Apply and NVDA notices that the selected broadcast profile is not the active one, NVDA will ask if you wish to apply current settings to the profile currently selected from broadcast profiles list.
-
-### Classic versus multi-page add-on settings
-
-NVDA 2018.2 comes with a redesigned settings screen where you can browse and change settings in one sitting. Visually, it consists of settings categories on the left, and options for the chosen category on the right. You can move between categories by selecting the category from the left-side list, or pressing Control+Tab or Control+Shift+Tab to move among categories.
-
-SPL Studio add-on 18.08 adopts the new behavior by displaying settings in a multi-page dialog. It also comes with the old add-on settings interface (called "classic") so people can switch between the old and the new interfaces. In add-on 18.09, only the new interface will be provided.
-
-Following are differences between the old and the new add-on settings interfaces:
-
-* All add-on settings are organized into categories.
-* when broadcast profiles are not shown, the new add-on interface will show a message indicating this.
-* Alarm notification settings is part of Alarms category.
-* Column announcement and order are grouped under Column Announcements category.
-* Metadata streaming notification and connection combo box is now part of Metadata Streaming category.
-
-You can use Advanced dialog/category to switch between interfaces. After changing the interface, you must restart NVDA for the chosen interface to show up.
 
 ## Broadcast profiles
 
@@ -595,7 +593,7 @@ StationPlaylist add-on takes this one step further. If you host multiple shows, 
 
 So far, we've dealt with only one profile: normal profile. By default, NVDA uses default broadcast profile when adjusting settings. You can then use this profile to create new profiles based on this profile, or create a new profile with default settings applied.
 
-As of add-on 18.04, the following settings can be stored in profiles:
+As of add-on 18.09, the following settings can be stored in profiles:
 
 * End of track notification toggle.
 * End of track alarm.
