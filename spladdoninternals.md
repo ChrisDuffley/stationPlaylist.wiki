@@ -2,7 +2,7 @@
 
 Author: Joseph Lee
 
-Based on StationPlaylist Studio Add-on for NvDA 18.08
+Based on StationPlaylist Studio Add-on for NvDA 18.09
 
 ## 2018 Preface and notes
 
@@ -50,6 +50,7 @@ Highlights of past major releases and subsequent maintenance releases include:
 * 17.08 (10.0: listener request notification, column header announcement suppression. This is the last major version, with subsequent versions using continuous delivery.
 * 17.12: end of support for old Windows releases, add-on settings reorganization, extension points.
 * 18.06: responding to recent NVDA features, playlist transcripts, wxPython 4 support, partial playlist snapshots, expanding the scope of the add-on.
+* 18.09: third LTS release, add-on settings panels, checkable list, wxPython 4.
 
 Throughout this article, you'll get a chance to see how the add-on works, design philosophy and how the add-on is being developed, with glimpses into the past and future. My hope is that this add-on internals article would be a valuable reference for users and developers - for users to see the inner workings of this add-on, and for developers to use this add-on as an example of how an add-on is planned, implemented, tested, released and maintained.
 
@@ -463,22 +464,24 @@ In essence, overlay classes are subclasses of stable API classes (subclasses are
 
 ### Why do objects and overlay classes matter in Studio app module?
 
-Some readers might ask this question after reading the above section on overlay classes. I had to introduce overlay classes because they are important in Studio app module: track items in playlist Viewer are overlay classes. In fact, there are two of them: track items for studio 5.0x (appModules.splstudio.SPLTrackItem) and 5.10 (appModules.splstudio.SPL510TrackItem; in case of 5.10, it derives its power from track item class for Studio 5.0x, which in turn is powered by IAccessible).
+Some readers might ask this question after reading the above section on overlay classes. I had to introduce overlay classes because they are important in Studio app module: track items in playlist Viewer are overlay classes. In fact, there are at least three of them: a base object representing track items for studio and other apps (appModules.splstudio.SPLTrackItem), a generic representation of Studio track item (appModules.splstudio.SPLStudioTrackItem), and Studio 5.10 track item (appModules.splstudio.SPLStudio510TrackItem; in case of 5.10, it derives its power from track item class for Studio 5.0x, which in turn is powered by Studio track item powered by IAccessible).
 
 These classes were born when I started working on Studio 5.10 support in 2014. Because Studio 5.10 uses a different way of showing track properties, I had to come up with a way to take care of them. Adding to the urgency was the fact that Studio 5.10 uses check marks to indicate whether a track is selected for playback (Studio 5.0x and earlier uses check boxes), and when check marks are checked in Studio 5.10, NVDA would not announce newly checked state, fixed by defining a routine to be used when SPACE is pressed (via an overlay class). In addition, initial version of Track Finder (see below) was sensitive to object description changes, I modified it to account for differences between Studio versions.
 
 Then in 2015, when I was designing Track Dial (next section), I thought about scope of this feature. I thought, "if I let this be invoked from everywhere, it could lead to issues such as errors and attempting to use Track Dial from somewhere other than track items". Then I thought, "perhaps I should limit this feature to main playlist viewer at the cost of making sure I identify track items correctly". Given that I had experience with overlay classes and since there was already an overlay class for Studio 5.10 track items, I decided to go with the latter option, which led to defining a new overlay class for Studio 5.0x track items and letting 5.10 track items inherit from this new class.
 
+In 2018, as support for Columns Explorer was being worked on for Creator and Track Tool, I decided to overhaul the entire track item class hierarchy. Since track items would use same column navigation routines, it was decided to split SPL 5.0x track item class into two classes: the old track item class, and a new abstract class providing basic services for Studio, Creator and Track Tool track items. Also, in order to support column reordering, SysListView32 class was employed, as it provides a handy routine to retrieve column content for the correct column when columns were rearranged on screen.
+
 ### Track items overview
 
-Each track item in Studio's playlist viewer consists of a row of columns (6 for Studio 5.0x and earlier, 18 for 5.10 and later). As far as NVDA is concerned, it is an overlay class that provides a number of services, including:
+Each track item in Studio's playlist viewer (and in extension, tracks list in Creator and Track Tool) consists of a row of columns (6 for Studio 5.0x and earlier, 18 for 5.10 and later). As far as NVDA is concerned, it is an overlay class that provides a number of services, including:
 
 * Routines for navigating and announcing various columns.
 * Announcing columns in specific order (see the next chapter on importance of column navigation).
-* Obtaining track comments if defined (see track comments section below).
+* For Studio, obtaining track comments if defined (see track comments section below).
 * For studio 5.10 and later, a routine to handle when check marks are checked (when you check a track by pressing SPACE, NVDA will announce the newly checked state and will update the braille display accordingly).
 
-We'll come back to track items when talking about columns in the next article. For now, let's move onto two related features in Studio app module that works with track items: Track Finder and track comments. There is a second feature that deals with Track Finder, and we'll meet this feature in the next section.
+We'll come back to track items when talking about columns later. For now, let's move onto two related features in Studio app module that works with track items: Track Finder and track comments. There is a second feature that deals with Track Finder, and we'll meet this feature in the next section.
 
 ### Track Finder: Locating tracks given a search string
 
@@ -527,16 +530,19 @@ In terms of NVDA, method resolution order comes in handy when dealing with overl
 
 ### Finishing the puzzle: MRO and Studio's track items
 
-As described in the previous section, Studio app module defines two classes for track items: one for Studio 5.0x and another for 5.1x. In reality, all that matters is the former, with the 5.10 class providing custom routines on top of the 5.0x track item class. In case of MRO, Studio 5.10 will be consulted if 5.10 is in use, then NVDA will consult Studio track item. For 5.0x, only original track item class will be consulted.
+As described in the previous section, Studio app module defines three classes for track items: base class for tracks found in Studio and other apps, a class representing Studio 5.0x items, and another for 5.1x. In reality, all that matters is the first two, with the 5.10 class providing custom routines on top of the 5.0x track item class. In case of MRO, Studio 5.10 will be consulted if 5.10 is in use, then NVDA will consult Studio track item. For 5.0x, only original track item class will be consulted.
 
-The contents of the track item class (appModules.splstudio.SPLTrackItem) are as follows:
+The contents of the base track item class (appModules.splstudio.SPLTrackItem) are as follows:
 
 * initOverlayClass: This is run when the track item is first encountered. This method checks if Track Dial (see below) is active, and if so, assigns left and right arrow keys to Track Dial functions.
-* reportFocus: This is called when reporting track items to you (broadcaster). It's main job is to see if custom column order is defined (see below) and builds needed pieces if column order is specified.
 * Track column navigation: Various methods and scripts used by Track Dial and friends are defined, including announcing column information, handling leftmost column and so on. Add-on 8.0 adds Columns Explorer routines, and 17.04 adds vertical column navigation support.
+
+Studio track item class for 5.0x (appModules.splstudio.SPLStudioTrackItem) adds:
+
+* reportFocus: This is called when reporting track items to you (broadcaster). It's main job is to see if custom column order is defined (see below) and builds needed pieces if column order is specified.
 * Track comments: Routines related to working with comments for traks (see the previous section for details).
 
-In addition, Studio 5.10 track item (appModules.splstudio.SPL510TrackItem) includes a script to announce changed state when SPACE is pressed (this is done by speaking and/or brailling track name (obj.name)).
+In addition, Studio 5.10 track item (appModules.splstudio.SPLStudio510TrackItem) includes a script to announce changed state when SPACE is pressed (this is done by speaking and/or brailling track name (obj.name)).
 
 ### Birth of Track Dial: from hesitation to possibilities
 
@@ -552,9 +558,9 @@ I started by looking for patterns in description text that could be used to give
 
 SysListView32 controls are lists with items organized into columns. For example, certain apps use these controls to arrange entries into columns, such as in certain table-based apps, and in case of studio, displaying various status about encoders.
 
-When these controls are encountered, NVDA allows you to use table navigation commands (Control+Alt+arrows) to navigate between columns, provided that there are child objects (columns) exposed by the accessibility API implementation in use. Table navigation commands are supplied by another class (behaviors.RowWithFakeNavigation; the behaviors mix-in includes things NVDA should perform in various scenarios, including terminal input and output, editable text handling (via a dedicated module) and so on). This is all possible thanks to a method in SysListView32 class (NVDA Core) that allows one to retrieve column text, and this became the engine for Track Dial, Columns Explorer and other column navigation facilities in the Studio add-on (I say "add-on" because column navigation is used by both Studio and Track Tool).
+When these controls are encountered, NVDA allows you to use table navigation commands (Control+Alt+arrows) to navigate between columns, provided that there are child objects (columns) exposed by the accessibility API implementation in use. Table navigation commands are supplied by another class (behaviors.RowWithFakeNavigation; the behaviors mix-in includes things NVDA should perform in various scenarios, including terminal input and output, editable text handling (via a dedicated module) and so on). This is all possible thanks to a method in SysListView32 class (NVDA Core) that allows one to retrieve column text, and this became the engine for Track Dial, Columns Explorer and other column navigation facilities in the Studio add-on (I say "add-on" because column navigation is used by both Studio and Track Tool). This was further solidified in 2018 when all track item classes were repowered by SysListView32.ListItem class.
 
-The column text retrieval routine (which lives in SysListView32 and a copy lives in splstudio.splmisc module) is as follows:
+Until 2018, the column text retrieval routine (which lives in SysListView32 and a copy lives in splstudio.splmisc module) was as follows:
 
 1. Features requiring text from a specific column will call a private function in splstudio.splmisc module, which will take the current object and the column index as parameters.
 2. The column retriever first looks up the handle for the process where the control lives, then creates a place holder for the buffer to hold the column content.
@@ -562,9 +568,11 @@ The column text retrieval routine (which lives in SysListView32 and a copy lives
 4. The retriever then creates an internal SysListView32 control used as a place holder to store column text, then asks Windows to tell the process where the column text lives to reveal the column text for the specified column (first calls WriteProcessMemory, sens a message via user32.dll's SendMessage to retrieve text length, then uses ReadProcessMemory to retrieve the actual column text if there is something to read). Once the column text is revealed, the retriever stores the text inside the text buffer (ctypes.create_unicode_buffer, allocated to store the resulting text).
 5. Lastly, the retriever frees resources (VirtualFreeEx) and returns the just retrieved column text, which can be used by routines requesting this.
 
+In 2018, this was simplified by use of SysListView32 routines directly.
+
 ### Column retrieval and navigation routines: from hesitation to a cornerstone
 
-Column content retrieval routine has become one of the cornerstones of the Studio add-on. In addition to Track Dial, seven other routines uses it: Column Search, track place marker, column announcement order, Track Columns Explorer, vertical column navigation, playlist snapshots and Track Tool app module. Let's find out how seven of these work in more detail (playlist snapshots is described under SPL Assistant section, as it deserves a section of its own).
+Column content retrieval routine has become one of the cornerstones of the Studio add-on. In addition to Track Dial, nine other routines uses it: Column Search, track place marker, column announcement order, Track Columns Explorer, vertical column navigation, playlist snapshots, playlist transcripts, Creator and Track Tool app modules. Let's find out how seven of these work in more detail (playlist snapshots and transcripts are described under SPL Assistant section, as they deserve sections of their own).
 
 #### Track Dial: Navigating columns in track items
 
@@ -996,6 +1004,8 @@ Studio app module allows you to configure various settings in two ways: via a sh
 
 Alternatively, you can configure settings via the add-on settings dialog (Alt+NVDA+0). As it is a settings dialog (powered by gui.SettingsDialog), it will look just like any NVDA preferences dialog. For some advanced options, this dialog is the only gateway to access them (covered below).
 
+Until 2018, add-on settings were divided into various dialogs. With the release of NVDA 2018.2, it became possible to house all settings under one roof, divided into various settings panels. Visually, it resembles a two-column layout, with the left column showing a list of settings categories, and the right column displaying settings for the chosen category. See below for notes on multi-category settings.
+
 The add-on settings dialog (splconfui.SPLConfigDialog) contains following options:
 
 * Broadcast profile controls (add-on 6.0 and later): inspired by NVDA screen reader's configuration profiles dialog, this group of controls shows a list of profiles loaded and buttons to create a brand new profile or a copy of an existing profile, rename and delete profiles. It also contains a button (really a toggle button) that tells NVDA to switch to the selected profile upon request (more on this in a second).
@@ -1016,13 +1026,13 @@ In case you discard new settings (clicking Cancel), NVDA will check to see if an
 
 #### Multi-category settings
 
-The description above refers to the current add-on settings interface, which was based on old NVDA settings routines. In the past, there were discussions between add-on users regarding changing the current add-on interface to that of a multi-category settings interface so all add-on settings can be found under one roof.
+The description above refers to the old add-on settings interface, which was based on old NVDA settings routines. In the past, there were discussions between add-on users regarding changing the current add-on interface to that of a multi-category settings interface so all add-on settings can be found under one roof.
 
 In the old days, if one wanted to change settings in NVDA, one would open NVDA's preferences menu and hunt for correct dialog. For instance, when changing browse mode related settings, the place to go was NVDA menu/Preferences/Browse Mode. This meant settings were scattered throughout different dialogs.
 
 In 2018, a major paradigm shift occurred in NVDA's own user interface: multi-category settings screen. In NVDA 2018.2, a new settings screen, combining various dialogs into a panel, launched. For many settings, one can now open NVDA Menu/Preferences/Settings, select the desired settings category, then change settings. This also had the benefit of moving many settings under one roof.
 
-As a follow-up to this development, Studio add-on settings is undergoing a major facelift. As noted throughout this article, add-on settings are housed under various dialogs, with the main add-on settings dialog serving as a gateway to these dialogs. In the fall of 2018, this will change into a multi-category settings screen, and this work is housed in splstudio.splconfui2, located in a discrete branch of the add-on source code. As this is under development, this article focused on old-style configuration interface.
+As a follow-up to this development, Studio add-on settings has undergone a major facelift. As noted throughout this article, add-on settings are housed under various dialogs, with the main add-on settings dialog serving as a gateway to these dialogs. In 2018, this has changed into a multi-category settings screen.
 
 ### All about broadcast profiles
 
@@ -1303,7 +1313,7 @@ A LTS version is a major version or a major periodic release of the SPL add-on w
 * Support duration: A LTS version is supported for at least twelve months.
 * Features: A LTS version may contain some features from future add-on releases provided that they can be safely backported.
 * Studio version supported: A LTS version is the last version to support the oldest supported Studio version. This is designed to give people plenty of time to upgrade to newer Studio releases.
-* Last version with old NVDA technology in use: in some cases, LTS releases are made to support users of old NVDA releases. After the LTS release is created, add-on source code will shift to using newer code from NVDA. This criteria will first be applied to an LTS release scheduled for 2018 as a result of NVDA's end of support for Windows XP, Vista and 7 without Service Pack 1.
+* Last version with old NVDA technology in use: in some cases, LTS releases are made to support users of old NVDA releases. After the LTS release is created, add-on source code will shift to using newer code from NVDA. This criteria will first be applied to an LTS release scheduled for 2018 as a result of NVDA's end of support for Windows XP, Vista and 7 without Service Pack 1, as well as planned transition to Python 3.
 
 As of June 2018, the most recent LTS version is add-on 15.x, formerly 7.x until October 2016 (October 2016 to April 2018). Previous LTS release (and so far the only unsupported LTS by far) was 3.x (September 2014 to June 2015). For example, add-on 3.x was maintained thus:
 
