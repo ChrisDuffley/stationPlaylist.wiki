@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: August 2018 for SPL Studio add-on 18.09
+Revision: September 2018 for SPL Studio add-on 18.09
 
 Author: Joseph Lee
 
@@ -70,7 +70,7 @@ Until 2016, add-on versions were identified by major.minor. This has changed in 
 
 Most features are same across stable and 18.09-LTS releases. Some notable differences include:
 
-* 18.09-LTS supports Studio 5.10 and later, whereas stable versions support 5.11/5.20 and later.
+* 18.09-LTS supports Studio 5.10 and later, whereas stable versions support 5.11/5.20 and later. Support duration for Studio 5.11 depends on community feedback.
 * 18.09-LTS is powered by Python 2, whereas stable releases will be powered by Python 3.
 
 ### Support for old Windows releases
@@ -114,6 +114,7 @@ Notes:
 	* You are using Windows Store edition of NVDA.
 	* You are using a build of the add-on that does not support updates (for example, if using a custom build supplied by the developer).
 	* NVDA itself checks for add-on updates, in which case the add-on itself will not check for updates.
+	* If Add-on Updater (proof of concept) add-on is installed and enabled, in which case Add-on Updater will check for Studio add-on updates.
 
 ### Welcome dialog
 
@@ -575,6 +576,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 	* Update channel (channel list varies): This combo box allows you to select the update channel. See update channel entry in FAQ's below for details.
 	* Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
 	* Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
+	* Pilot features (only on development builds and turned off by default): if enabled, features under development may show up. These features are alpha qulaity and meant to gather feedback from testers.
 
 After configuring the above settings, select OK from main settings dialog to save your changes, Cancel to discard them, or Apply to apply changes without closing the settings dialog.
 
@@ -912,15 +914,15 @@ There is a dedicated mailing list for users of NVDA and SPL, which can be found 
 
 Q. Can I test the absolute latest version of the add-on for testing purposes?
 
-Yes (called Studio Add-on Test Drive program). Anyone can test latest version for free. First, subscribe to NvDA SPL list, then look for messages regarding Test Drive builds (sometimes called development snapshots). Note that some snapshots (particularly ones designated as Test Drive Fast) are bleeding-edge code (equivalent to NVDA's next snapshots), so don't try them in a production environment.
+Yes (called Studio Add-on Test Drive program). Anyone can test latest version for free. First, subscribe to NvDA SPL list, then look for messages regarding Test Drive builds (sometimes called development snapshots). Note that some snapshots (particularly ones designated as "pilot features") are bleeding-edge code (equivalent to NVDA's alpha snapshots), so don't try them in a production environment.
 
 Q. I keep hearing about LTS releases. What are they?
 
 LTS stands for long-term support. This is a special version of a software that will be supported for a very long time for stability reasons.
 
-Usually a version of the StationPlaylist Studio add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version.
+Usually a version of the StationPlaylist Studio add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
 
-As of 2018, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016- April 2018; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for mid-2018 or when the next major version of Studio is released, whichever happens later.
+As of 2018, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016- April 2018; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The next LTS release is scheduled for September 2018.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
@@ -938,25 +940,31 @@ In August 2017, NV Access announced that NVDA 2017.3 is the last version to supp
 
 Q. What are update channels?
 
-With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2018, there are four regular and three limited time channels:
+With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2018, there are three regular and three limited time channels:
 
 * Canary (or source code level): This includes development branches other than the ones below and is meant for add-on developers (currently one).
 * Try builds: sometimes called "offline try builds", meant to troubleshoot issues with one or more broadcasters.
-* Bleeding-edge (Test Drive Fast): This is for those who want to test latest and greatest features and provide early feedback, or in some cases, for the add-on developer to work with one or more users in testing features and troubleshooting bugs. Prior to spring 2017, only those on Test Drive program can switch to this channel, relaxed since then to allow anyone to test builds from this channel.
-* Live beta (Test Drive Slow): This designates "master" branch in the source code repository and includes features tested by Test Drive Fast channel users and will show up in the next stable version.
+* Development (formerly Test Drive Slow): This designates "master" branch in the source code repository.
+* Pilot (formerly Test Drive Fast): this is not a separate channel, but rather development channel with pilot features turned on, used to gather early feedback from users.
 * Stable: Designates stable releases ("stable" branch in the source code repository).
 
-In addition, prior to and during LTS maintenance, "LTS Prep" and "Longterm" channels are created.
+In addition, during LTS maintenance, "Longterm" channel becomes active. This is a separate release that receives updates from a separate branch.
 
 Q. Can I switch between all available update channels?
 
-Different release types will support different update channels. The possible channels for each release type are:
+Prior to September 2018: different release types will support different update channels. The possible channels for each release type are:
 
 * Canary and offline try builds: update to respective channels only (canary is source code only). For these releases, update channel combo box will not appear. The offline try builds are testing builds meant to troubleshoot an issue with one or more broadcasters, and as such, most of these builds will disable add-on update feature altogether.
 * Snapshots (Test Drive Fast or slow): to other snapshot builds or stable builds. Test Drive Fast is equivalent to NVDA next snapshots (alpha-level), whereas Slow is beta quality channel, equivalent to NVDA master snapshots.
 * Beta (prior to 2018): Only beta builds (several snapshot updates, then to the stable build in the end). Test Drive Slow replaced this channel in 2018.
 * Stable: Stable build or a snapshot branch, or to beta or long-term if there is an active beta testing cycle going on or if an LTS version is being maintained, respectively.
 * Longterm: Stable or LTS.
+
+September 2018 onwards: channel switching from the add-on itself is impossible; you need to visit NVDA Community Add-ons website (addons.nvda-project.org) and download appropriate version. For users of development builds, one can enable or disable pilot features.
+
+Q. I have Add-on Updater (proof of concept) add-on installed. Can I use this add-on to check for SPL add-on updates?
+
+Yes, provided that Studio add-on 18.08.2 or later is installed.
 
 Q. Are there command-line switches unique to this add-on?
 
