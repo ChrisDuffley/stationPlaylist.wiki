@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: September 2018 for SPL Studio add-on 18.09
+Revision: September 2018 for SPL Studio add-on 18.10
 
 Author: Joseph Lee
 
@@ -58,7 +58,7 @@ The SPL Studio add-on requires the following:
 * An evaluation or a registered copy of Station Playlist Studio 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
 * Optional: an evaluation or registered copy of StationPlaylist Creator 5.10 or later.
 * Optional: an evaluation or registered copy of SAM Encoders.
-* NVDA 2018.2 or later. Certain functionality will require later versions of NVDA.
+* NVDA 2018.3 or later. Certain functionality will require later versions of NVDA.
 
 ### About version numbers
 
