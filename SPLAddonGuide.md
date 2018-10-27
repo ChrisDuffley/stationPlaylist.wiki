@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: September 2018 for SPL Studio add-on 18.10
+Revision: November 2018 for SPL Studio add-on 18.11
 
 Author: Joseph Lee
 
@@ -105,7 +105,7 @@ From time to time, the add-on receives updates that include new and changed feat
 
 Notes:
 
-1. You cannot use this feature to update between add-on branches. If you wish to do this (say, going from stable version to a development version), you need to check for updates after selecting the desired update channel and restarting NVDA, or you need to install the desired version manually. Also, if using development snapshots, one way to tell add-on revision is the date when the add-on was released, which is displayed alongside the version text (e.g. 20180315-dev.
+1. You cannot use this feature to update between add-on branches. If you wish to do this (say, going from stable version to a development version), you need to install the desired version manually. Also, if using development snapshots, one way to tell add-on revision is the date when the add-on was released, which is displayed alongside the version text (e.g. 20180315-dev.
 2. NVDA and/or the add-on will refuse to check for updates if at least one of the following conditions are true:
 	* NVDA is running in secure mode.
 	* You are running NVDA from source code.
