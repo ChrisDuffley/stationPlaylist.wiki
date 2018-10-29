@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: November 2018 for SPL Studio add-on 18.11
+Revision: November 2018 for SPL Studio add-on 18.11.1
 
 Author: Joseph Lee
 
@@ -931,6 +931,7 @@ Q. Which versions of Studio are supported by which add-on releases?
 * Studio 5.10: Add-on 3.2 to 18.09.x (November 2014-December 2019.
 * Studio 5.11 and 5.20: Add-on 16.11 to a future LTS (November 2016-December 2020 at the earliest).
 * Studio 5.30: Add-on 17.11 to a future LTS (November 2017 to December 2022 at the earliest).
+* Studio 5.31: Add-on 18.11 to a future LTS (November 2018 to December 2023 at the earliest).
 
 Note: the schedule above is subject to change.
 
