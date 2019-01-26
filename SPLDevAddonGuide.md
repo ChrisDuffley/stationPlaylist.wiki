@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: January 2019 for SPL Studio add-on 19.02
+Revision: January 2019 for SPL Studio add-on 19.03
 
 Author: Joseph Lee
 
@@ -839,6 +839,24 @@ If NVDA determines that there were serious problems with your configuration file
 Q. When I start Studio, NVDA says, "cannot find instant switch profile".
 
 You might have deleted or renamed the file associated with a previously defined instant switch profile. Please assign another profile as an instant switch profile.
+
+Q. Can I save or reset Studio add-on settings using commands used to save or reset NVDA settings?
+
+Yes. You can perform the following commands or select the appropriate item from NVDA menu while Studio is running:
+
+* Save settings: press Control+NVDA+C to save Studio add-on settings along with NVDA settings.
+* Reload saved settings from disk: press Control+NVDA+R once to reload saved settings, including Studio add-on settings.
+* Reset settings to defaults: press Control+NVDA+R three times quickly to reset settings to defaults.
+
+Q. Besides reloading saved settings versus resetting settings to defaults, what are some things to be aware of when pressing Control+NVDA+R once or three times?
+
+1. If you are using a broadcast profile other than normal profile, reloading saved settings won't change the active profile, whereas resetting settings will switch you to normal profile.
+2. Metadata streaming settings won't be affected, but the settings applied may show different values as opposed to what is happening on air.
+3. If you are using a different sound card via a manually activated NVDA configuration profile, the default sound card you've configured from normal configuration will become active.
+
+Q. Are there times when I should not press Control+NVDA+R three times to reset Studio settings?
+
+You should not reset Studio add-on settings (and in some cases, NVDA settings to defaults along with add-on settings when pressing Control+NVDA+R three times quickly) while broadcasting. If you switch to an instant switch profile, a time-based profile is in use, or in situations where you are on air, NVDA will ask you if you really wish to reset settings to defaults.
 
 Q. When announcing tracks, which columns can NVDA suppress and reorder?
 
