@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: January 2019 for SPL Studio add-on 19.01
+Revision: January 2019 for SPL Studio add-on 19.02
 
 Author: Joseph Lee
 
@@ -70,7 +70,6 @@ Most features are same across stable and 18.09-LTS releases. Some notable differ
 
 * 18.09-LTS supports Studio 5.10 and later, whereas stable versions support 5.11/5.20 and later. Support duration for Studio 5.11 depends on community feedback.
 * 18.09-LTS is powered by a hybrid of Python 2 and 3, whereas stable releases will be powered strictly by Python 3.
-* Standalone update feature is supported in 18.09-LTS until further notice, where stable version removes it in favor of Add-on Updater add-on.
 
 ### Support for old Windows releases
 
@@ -104,21 +103,7 @@ Notes:
 
 Note: the following information is considered deprecated and is included for historical reasons.
 
-From time to time, the add-on receives updates that include new and changed features, bug fixes and so on. Provided that NVDA lets you update add-ons, you can easily update to new releases in two ways:
-
-1. Standalone update (prior to 2019): pressing SPL Assistant, Control+Shift+U (first assign a command to enter SPL Assistant layer), or configure the add-on to check for updates on its own. In both cases, when the add-on tells you that an update is available, say yes. Once the update downloads, NVDA will ask if you'd like to install the add-on and restart afterwards.
-2. Add-on Updater (19.01 and later): after installing Add-on Updater add-on, go to NVDA menu, select Tools, and select "check for add-on updates". If there are add-on updates availible and one of them happens to be StationPlaylist, select the entry for StationPlaylist and select "update". Add-on Updater will then download and install add-on updates and ask you to restart once finished.
-
-Notes on standalone update:
-
-1. You cannot use this feature to update between add-on branches. If you wish to do this (say, going from stable version to a development version), you need to install the desired version manually. Also, if using development snapshots, one way to tell add-on revision is the date when the add-on was released, which is displayed alongside the version text (e.g. 20180315-dev.
-2. NVDA and/or the add-on will refuse to check for updates if at least one of the following conditions are true:
-	* NVDA is running in secure mode.
-	* You are running NVDA from source code.
-	* You are using Windows Store edition of NVDA.
-	* You are using a build of the add-on that does not support updates (for example, if using a custom build supplied by the developer).
-	* NVDA itself checks for add-on updates, in which case the add-on itself will not check for updates.
-	* If Add-on Updater add-on is installed and enabled, in which case Add-on Updater will check for Studio add-on updates (see above for details).
+From time to time, the add-on receives updates that include new and changed features, bug fixes and so on. Provided that NVDA lets you update add-ons, you can easily update to new releases by installing Add-on Updater add-on. after installing it, go to NVDA menu, select Tools, and select "check for add-on updates". If there are add-on updates availible and one of them happens to be StationPlaylist, select the entry for StationPlaylist and select "update". Add-on Updater will then download and install add-on updates and ask you to restart once finished.
 
 ### Welcome dialog
 
@@ -575,18 +560,16 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including which columns to include and column order. See Playlist Transcripts section for details.
 * Status announcement: this category contains four checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track. It also includes a combo box to configure announcement of name of the playing track (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
 * Advanced settings: This category allows you to configure various advanced options. These include:
-	* Automatically check for add-on updates (enabled by default, removed in 19.01): Check this box if you'd like NVDA to check for updated version of the Studio add-on (requires you to use Studio while checking for updates).
-	* Update check interval (monthly or 30 days by default, removed in 19.01): If automatic update check is turned on, this option will let you choose the update check frequency between 0 days and six months (180 days). If set to 0 (zero) days, NVDA will check for add-on updates when Studio starts.
-	* Update channel (channel list varies, removed in 19.01): This combo box allows you to select the update channel. See update channel entry in FAQ's below for details.
 	* Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
 	* Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
-	* Pilot features (only on development builds and turned off by default): if enabled, features under development may show up. These features are alpha qulaity and meant to gather feedback from testers.
+	* Pilot features (only on development builds and turned off by default): if enabled, features in early stages of development or experimental settings may show up. These features are alpha quality and meant to gather feedback from testers.
 
 After configuring the above settings, select OK from main settings dialog to save your changes, Cancel to discard them, or Apply to apply changes without closing the settings dialog.
 
 Notes:
 
 * You can use this dialog to reset add-on settings and other data to default values (applied to all profiles). To do this, ggo to Reset category, select Reset settings button, check the checkboxes for various data items (instant switch flag, time-based profiles, encoder settings and track comments), then answer yes when prompted. If no checkboxes are checked, only add-on settings will be returned to defaults. The add-on configuration dialog will close automatically once default settings are applied.
+* If you attempt to reset settings while an instant switch profile or a time-based profile is active, you'll be asked to confirm once more. If you say "no", settings won't return to defaults.
 * If you select Apply and NVDA notices that the selected broadcast profile is not the active one, NVDA will ask if you wish to apply current settings to the profile currently selected from broadcast profiles list.
 
 ## Broadcast profiles
@@ -886,6 +869,10 @@ This could be due to following issues:
 1. You are using Studio 4.33 with add-on 4.0 or later. Add-on 4.0 does not support Studio versions earlier than 5.00.
 2. Certain commands, especially time commands require that you're focused on the main playlist window. If you open another window such as Options dialog and try to perform some time-related commands, NVDA will announce the message above. This is the case for add-on versions prior to 7.0.
 
+Q. NVDA says "failed to locate Studio window" when trying to perform commands with a playlist loaded.
+
+This is usually caused by a Studio plugin (not the add-on) changing the window class name used to communicate between Studio and external code (including this add-on). To check this, from Studio, open Options/Plugins and see the content of window class name edit field. If it is something other than "SPLStudio", this may indicate that a plugin did change the window class name. To restore various Studio add-on functionality, you need to restore window class name to default (SPLStudio).
+
 Q. When trying to switch profiles by pressing SPL Assistant, F12, NVDA says, "no instant switch profile is defined".
 
 Before switching profiles instantly, you need to define an instant profile. See instant switch profile section for more details.
@@ -942,8 +929,7 @@ Q. Which versions of Studio are supported by which add-on releases?
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.0 to 15.14 (January 2014-April 2018).
 * Studio 5.1x: Add-on 3.2 to 18.09.x (November 2014-December 2019 at the earliest).
 * Studio 5.20: Add-on 16.11 to a future LTS (November 2016-December 2020 at the earliest).
-* Studio 5.30: Add-on 17.11 to a future LTS (November 2017 to December 2022 at the earliest).
-* Studio 5.31: Add-on 18.11 to a future LTS (November 2018 to December 2023 at the earliest).
+* Studio 5.3x: Add-on 17.11 to a future LTS (November 2017 to December 2022 at the earliest).
 
 Note: the schedule above is subject to change.
 
@@ -953,7 +939,7 @@ In August 2017, NV Access announced that NVDA 2017.3 is the last version to supp
 
 Q. Is Studio add-on compatible with Python 3 version of NVDA?
 
-Yes.
+Yes from 2019 onwards.
 
 Q. What are update channels?
 
