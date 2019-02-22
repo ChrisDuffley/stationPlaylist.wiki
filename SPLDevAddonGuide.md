@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: January 2019 for SPL Studio add-on 19.03
+Revision: March 2019 for SPL Studio add-on 19.04
 
 Author: Joseph Lee
 
@@ -60,7 +60,7 @@ The SPL Studio add-on requires the following:
 * An evaluation or a registered copy of Station Playlist Studio 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
 * Optional: an evaluation or registered copy of StationPlaylist Creator 5.10 or later.
 * Optional: an evaluation or registered copy of SAM Encoders.
-* NVDA 2018.3 or later. Certain functionality will require later versions of NVDA.
+* NVDA 2018.4 or later. Certain functionality will require later versions of NVDA.
 
 ### About version numbers
 
@@ -72,10 +72,7 @@ Most features are same across stable and 18.09-LTS releases. Some notable differ
 
 * 18.09-LTS supports Studio 5.10 and later, whereas stable versions support 5.11/5.20 and later. Support duration for Studio 5.11 depends on community feedback.
 * 18.09-LTS is powered by a hybrid of Python 2 and 3, whereas stable releases will be powered strictly by Python 3.
-
-### Support for old Windows releases
-
-In August 2017, NV Access announced end of support for Windows XP, Vista and 7 without Service Pack 1. Consequently, support for these Windows releases from this add-on ended on April 30, 2018. For people who need to use Studio on old Windows releases, please use add-on 15.x.
+* Some settings in add-on settings dialog are shown differently depending on version in use.
 
 ## Obtaining, installing and updating the add-on
 
@@ -547,7 +544,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 	* Track comment announcement (off by default): Select how NVDA will notify you of track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
 	* Notify when located at top or bottom of playlist viewer (enabled by default): If this is turned on, a beep will be heard when you are at the top or bottom of the playlist.
 	* Play a sound when listener requests arrive (enabled by default): if checked, NVDA will play a beep to indicate request arrival. See listener requests section for details.
-* Alarms Center: This category allows you to configure various alarm options, including:
+* Alarms: This category allows you to configure various alarm options, including:
 	* Track outro, intro alarms and notification toggle, microphone alarm and interval. See track alarms and microphone alarm section for details.
 	* Alarm notification (beep by default): Selects alarm notification type. You can select from beep only, message only or both. See alarms section for more details.
 * Playlist snapshots: select this category to configure information to be gathered when you issue playlist snapshots command. See playlist snapshots section for details.
@@ -561,7 +558,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Columns explorer: The three buttons in this category opens dialogs where you can configure columns explorer slots when you use Studio, Track Tool, or SPL Creator. See Columns Explorer section for details.
 * Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including which columns to include and column order. See Playlist Transcripts section for details.
 * Status announcement: this category contains four checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track. It also includes a combo box to configure announcement of name of the playing track (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
-* Advanced settings: This category allows you to configure various advanced options. These include:
+* Advanced: This category allows you to configure various advanced options. These include:
 	* Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
 	* Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
 	* Pilot features (only on development builds and turned off by default): if enabled, features in early stages of development or experimental settings may show up. These features are alpha quality and meant to gather feedback from testers.
