@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: January 2019 for SPL Studio add-on 19.02
+Revision: March 2019 for SPL Studio add-on 19.03
 
 Author: Joseph Lee
 
@@ -545,7 +545,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 	* Track comment announcement (off by default): Select how NVDA will notify you of track comments if it exists. You can choose from off, message, beep or both. See track comments section for details.
 	* Notify when located at top or bottom of playlist viewer (enabled by default): If this is turned on, a beep will be heard when you are at the top or bottom of the playlist.
 	* Play a sound when listener requests arrive (enabled by default): if checked, NVDA will play a beep to indicate request arrival. See listener requests section for details.
-* Alarms Center: This category allows you to configure various alarm options, including:
+* Alarms: This category allows you to configure various alarm options, including:
 	* Track outro, intro alarms and notification toggle, microphone alarm and interval. See track alarms and microphone alarm section for details.
 	* Alarm notification (beep by default): Selects alarm notification type. You can select from beep only, message only or both. See alarms section for more details.
 * Playlist snapshots: select this category to configure information to be gathered when you issue playlist snapshots command. See playlist snapshots section for details.
@@ -559,7 +559,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Columns explorer: The three buttons in this category opens dialogs where you can configure columns explorer slots when you use Studio, Track Tool, or SPL Creator. See Columns Explorer section for details.
 * Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including which columns to include and column order. See Playlist Transcripts section for details.
 * Status announcement: this category contains four checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track. It also includes a combo box to configure announcement of name of the playing track (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
-* Advanced settings: This category allows you to configure various advanced options. These include:
+* Advanced: This category allows you to configure various advanced options. These include:
 	* Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
 	* Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
 	* Pilot features (only on development builds and turned off by default): if enabled, features in early stages of development or experimental settings may show up. These features are alpha quality and meant to gather feedback from testers.
@@ -837,6 +837,24 @@ If NVDA determines that there were serious problems with your configuration file
 Q. When I start Studio, NVDA says, "cannot find instant switch profile".
 
 You might have deleted or renamed the file associated with a previously defined instant switch profile. Please assign another profile as an instant switch profile.
+
+Q. Can I save or reset Studio add-on settings using commands used to save or reset NVDA settings?
+
+Yes. You can perform the following commands or select the appropriate item from NVDA menu while Studio is running:
+
+* Save settings: press Control+NVDA+C to save Studio add-on settings along with NVDA settings.
+* Reload saved settings from disk: press Control+NVDA+R once to reload saved settings, including Studio add-on settings.
+* Reset settings to defaults: press Control+NVDA+R three times quickly to reset settings to defaults.
+
+Q. Besides reloading saved settings versus resetting settings to defaults, what are some things to be aware of when pressing Control+NVDA+R once or three times?
+
+1. If you are using a broadcast profile other than normal profile, reloading saved settings won't change the active profile, whereas resetting settings will switch you to normal profile.
+2. Metadata streaming settings won't be affected, but the settings applied may show different values as opposed to what is happening on air.
+3. If you are using a different sound card via a manually activated NVDA configuration profile, the default sound card you've configured from normal configuration will become active.
+
+Q. Are there times when I should not press Control+NVDA+R three times to reset Studio settings?
+
+You should not reset Studio add-on settings (and in some cases, NVDA settings to defaults along with add-on settings when pressing Control+NVDA+R three times quickly) while broadcasting. If you switch to an instant switch profile, a time-based profile is in use, or in situations where you are on air, NVDA will ask you if you really wish to reset settings to defaults.
 
 Q. When announcing tracks, which columns can NVDA suppress and reorder?
 
