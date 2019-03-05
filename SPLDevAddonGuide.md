@@ -182,16 +182,14 @@ To configure column slots, open add-on settings, then select Columns Explorer. Y
 
 By default, NVDA will announce all available information about a track. However, you can ask NVDA to not announce certain columns, change column announcement order, or prevent announcement of column header text such as Artist, Genre and so on.
 
-To customize column order or exclude certain columns from being announced, open add-on settings, then uncheck "use screen order" checkbox. Then select "Manage column announcements". The controls in this dialog are:
+To customize column order or exclude certain columns from being announced, open add-on settings, then navigate to Column Announcements category. After unchecking "Use screen order" checkbox, customize custom column inclusion and/or order as follows:
 
-* Column checkboxes: Check the boxes to let NvDA announce the selected column, or uncheck them to suppress announcement of unchecked columns.
+* Column inclusion: from a list of column checkboxes, check or uncheck columns you wish NVDA to announce or suppress, respectively.
 * Column order: This list shows column announcement order. Use move up/down buttons to change column order.
 
-After configuring column order or announcement, select OK, then select OK from the main settings dialog.
+To let NVDA only announce column content, from Column Announcement category in add-on settings, uncheck "Include column headers when announcing track information". With this checkbox checked, NVDA may say things such as, "Artist: artist name", and if unchecked, NVDA will only say, "artist name".
 
-To let NVDA only announce column content, from add-on settings, uncheck "Include column headers when announcing track information". With this checkbox checked, NVDA may say things such as, "Artist: artist name", and if unchecked, NVDA will only say, "artist name".
-
-Note: To return to default behavior of announcing columns in screen order and/or announce all columns, from add-on settings, check "Use screen order". Artist and title are always announced.
+Note: To return to default behavior of announcing columns in screen order and/or announce all columns, from Column Announcements category in add-on settings, check "Use screen order". Artist and title are always announced.
 
 #### Track comments
 
@@ -341,7 +339,7 @@ The available transcript formats include:
 
 All formats listed above will let you view transcripts in a browse mode window or save it to a file. In addition, transcripts in plain text and Markdown table formats can be copied to the clipboard.
 
-In addition to viewing transcripts in a variety of formats, you can customize which columns are included and in which order. This can be done via Playlist Transcripts item found in add-on settings. From there, select "manage columns", and then select columns to be included by checking various checkbox and/or rearrange the presentation order. By default, all columns are included (except status column) and is shown according to default column presentation order as seen by NVDA.
+In addition to viewing transcripts in a variety of formats, you can customize which columns are included and in which order. This can be done via Playlist Transcripts category found in add-on settings. From there, select columns to be included by checking various checkbox and/or rearrange the presentation order. By default, all columns are included (except status column) and is shown according to default column presentation order as seen by NVDA.
 
 #### Status announcements
 
@@ -553,7 +551,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 	* Metadata streams list: a list of five checkboxes used to toggle metadata streaming for DSP encoder and up to four additional streams. See metadata streaming section for details.
 * Column announcement: handles column announcements such as column order. Settings in this category include:
 	* Use screen order when announcing columns (enabled by default): if checked, NVDA will use column order as shown on screen. To use custom column order and/or exclude certain columns from being announced, uncheck this checkbox.
-	* Manage column announcements button: opens a dialog to configure columns to be included and/or column announcement order. See column announcement section for details.
+	* Column inclusion and/or order: check or uncheck columns to be announced and/or customize the announcement order. See column announcements section for details.
 	* Include column headers when announcing track information (enabled by default): if turned on, column header text will be announced along with column content. see column announcement section for details.
 * Columns explorer: The three buttons in this category opens dialogs where you can configure columns explorer slots when you use Studio, Track Tool, or SPL Creator. See Columns Explorer section for details.
 * Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including which columns to include and column order. See Playlist Transcripts section for details.
