@@ -926,7 +926,7 @@ SPL Studio Standard will not let you assign carts to number row keys (1 through 
 
 Q. What is the best way to suggest new features, send bug reports or connect with other add-on users?
 
-There is a dedicated mailing list for users of NVDA and SPL, which can be found at https://groups.io/g/nvda-spl.
+There is a dedicated mailing list for users of NVDA and SPL, which can be found at https://nvda-spl.groups.io/g/nvda-spl.
 
 Q. Can I test the absolute latest version of the add-on for testing purposes?
 
@@ -938,7 +938,7 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a version of the StationPlaylist Studio add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
 
-As of 2018, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016- April 2018; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The latest LTS (18.09.x) was released in September 2018.
+As of 2019, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016- April 2018; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The latest LTS (18.09.x), supporting Studio 5.11, was released in September 2018.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
@@ -960,13 +960,13 @@ Yes from 2019 onwards.
 
 Q. What are update channels?
 
-With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2018, there are three regular and three limited time channels:
+With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2018, there are four regular and two limited time channels:
 
-* Canary (or source code level): This includes development branches other than the ones below and is meant for add-on developers (currently one).
-* Try builds: sometimes called "offline try builds", meant to troubleshoot issues with one or more broadcasters.
-* Development (formerly Test Drive Slow): This designates "master" branch in the source code repository.
-* Pilot (formerly Test Drive Fast): this is not a separate channel, but rather development channel with pilot features turned on, used to gather early feedback from users.
-* Stable: Designates stable releases ("stable" branch in the source code repository).
+* Canary (or source code level; regular channel): This includes development branches other than the ones below and is meant for add-on developers (currently one).
+* Try builds (limited distribution): sometimes called "offline try builds", meant to troubleshoot issues with one or more broadcasters.
+* Development (formerly Test Drive Slow; regular channel): This designates "master" branch in the source code repository.
+* Pilot (formerly Test Drive Fast; regular channel): this is not a separate channel, but rather development channel with pilot features turned on, used to gather early feedback from users.
+* Stable (regular channel): Designates stable releases ("stable" branch in the source code repository).
 
 In addition, during LTS maintenance, "Longterm" channel becomes active. This is a separate release that receives updates from a separate branch.
 
@@ -984,7 +984,9 @@ September 2018 onwards: channel switching from the add-on itself is impossible; 
 
 Q. I have Add-on Updater add-on installed. Can I use this add-on to check for SPL add-on updates?
 
-Yes, provided that Studio add-on 18.08.2 or later is installed.
+Prior to 2019: Yes, provided that Studio add-on 18.08.2 or later is installed.
+
+2019 onwards: Add-on Updater must be used to update Studio add-on.
 
 Q. Are there command-line switches unique to this add-on?
 
