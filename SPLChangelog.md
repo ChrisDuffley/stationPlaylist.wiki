@@ -1,6 +1,6 @@
 # StationPlaylist Studio Changelog #
 
-This page lists changelog for old Studio add-on releases. As of December 2017, changelog for 1.0 to 5.0 are listed. For changes for newer versions, read the add-on readme file.
+This page lists changelog for old Studio add-on releases. As of April 2019, changelog for 1.0 to 7.0 are listed. For changes for newer versions, read the add-on readme file.
 
 ## Changes for 7.0
 
@@ -242,7 +242,6 @@ Version 4.0 supports SPL Studio 5.00 and later, with 3.x designed to provide som
 * Added a command (Control+NvDA+2) to set end of track alarm time.
 * Fixed a bug in which field names for certain edit fields were not announced (particularly edit fields in Options dialog).
 * Added various translations.
-
 
 ## Changes for 1.0
 
