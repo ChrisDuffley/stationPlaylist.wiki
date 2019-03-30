@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: March 2019 for SPL Studio add-on 19.04
+Revision: April 2019 for SPL Studio add-on 19.06
 
 Author: Joseph Lee
 
@@ -57,8 +57,8 @@ Certain commands will work across Studio and apps listed above, while others are
 
 The SPL Studio add-on requires the following:
 
-* An evaluation or a registered copy of Station Playlist Studio 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
-* Optional: an evaluation or registered copy of StationPlaylist Creator 5.10 or later.
+* An evaluation or a registered copy of Station Playlist Studio 5.20 or later installed on a computer running Windows 7 Service Pack 1 or later.
+* Optional: an evaluation or registered copy of StationPlaylist Creator 5.20 or later.
 * Optional: an evaluation or registered copy of SAM Encoders.
 * NVDA 2018.4 or later. Certain functionality will require later versions of NVDA.
 
@@ -70,7 +70,7 @@ Until 2016, add-on versions were identified by major.minor. This has changed in 
 
 Most features are same across stable and 18.09-LTS releases. Some notable differences include:
 
-* 18.09-LTS supports Studio 5.10 and later, whereas stable versions support 5.11/5.20 and later. Support duration for Studio 5.11 depends on community feedback.
+* 18.09-LTS supports Studio 5.10 and later, whereas stable versions support 5.20 and later.
 * 18.09-LTS is powered by a hybrid of Python 2 and 3, whereas stable releases will be powered strictly by Python 3.
 * Some settings in add-on settings dialog are shown differently depending on version in use.
 
