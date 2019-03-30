@@ -1,6 +1,6 @@
 # StationPlaylist Studio Add-on Guide
 
-Revision: March 2019 for SPL Studio add-on 19.03
+Revision: April 2019 for SPL Studio add-on 19.04
 
 Author: Joseph Lee
 
@@ -58,7 +58,7 @@ The SPL Studio add-on requires the following:
 * An evaluation or a registered copy of Station Playlist Studio 5.10 or later installed on a computer running Windows 7 Service Pack 1 or later. If using Studio 5.10, 5.11 or 5.20, use builds 43, 13 and 48 or later, respectively.
 * Optional: an evaluation or registered copy of StationPlaylist Creator 5.10 or later.
 * Optional: an evaluation or registered copy of SAM Encoders.
-* NVDA 2018.3 or later. Certain functionality will require later versions of NVDA.
+* NVDA 2018.4 or later. Certain functionality will require later versions of NVDA.
 
 ### About version numbers
 
@@ -70,10 +70,7 @@ Most features are same across stable and 18.09-LTS releases. Some notable differ
 
 * 18.09-LTS supports Studio 5.10 and later, whereas stable versions support 5.11/5.20 and later. Support duration for Studio 5.11 depends on community feedback.
 * 18.09-LTS is powered by a hybrid of Python 2 and 3, whereas stable releases will be powered strictly by Python 3.
-
-### Support for old Windows releases
-
-In August 2017, NV Access announced end of support for Windows XP, Vista and 7 without Service Pack 1. Consequently, support for these Windows releases from this add-on ended on April 30, 2018. For people who need to use Studio on old Windows releases, please use add-on 15.x.
+* Some settings in add-on settings dialog are shown differently depending on version in use.
 
 ## Obtaining, installing and updating the add-on
 
@@ -183,16 +180,14 @@ To configure column slots, open add-on settings, then select Columns Explorer. Y
 
 By default, NVDA will announce all available information about a track. However, you can ask NVDA to not announce certain columns, change column announcement order, or prevent announcement of column header text such as Artist, Genre and so on.
 
-To customize column order or exclude certain columns from being announced, open add-on settings, then uncheck "use screen order" checkbox. Then select "Manage column announcements". The controls in this dialog are:
+To customize column order or exclude certain columns from being announced, open add-on settings, then navigate to Column Announcements category. After unchecking "Use screen order" checkbox, customize custom column inclusion and/or order as follows:
 
-* Column checkboxes: Check the boxes to let NvDA announce the selected column, or uncheck them to suppress announcement of unchecked columns.
+* Column inclusion: from a list of column checkboxes, check or uncheck columns you wish NVDA to announce or suppress, respectively.
 * Column order: This list shows column announcement order. Use move up/down buttons to change column order.
 
-After configuring column order or announcement, select OK, then select OK from the main settings dialog.
+To let NVDA only announce column content, from Column Announcement category in add-on settings, uncheck "Include column headers when announcing track information". With this checkbox checked, NVDA may say things such as, "Artist: artist name", and if unchecked, NVDA will only say, "artist name".
 
-To let NVDA only announce column content, from add-on settings, uncheck "Include column headers when announcing track information". With this checkbox checked, NVDA may say things such as, "Artist: artist name", and if unchecked, NVDA will only say, "artist name".
-
-Note: To return to default behavior of announcing columns in screen order and/or announce all columns, from add-on settings, check "Use screen order". Artist and title are always announced.
+Note: To return to default behavior of announcing columns in screen order and/or announce all columns, from Column Announcements category in add-on settings, check "Use screen order". Artist and title are always announced.
 
 #### Track comments
 
@@ -342,7 +337,7 @@ The available transcript formats include:
 
 All formats listed above will let you view transcripts in a browse mode window or save it to a file. In addition, transcripts in plain text and Markdown table formats can be copied to the clipboard.
 
-In addition to viewing transcripts in a variety of formats, you can customize which columns are included and in which order. This can be done via Playlist Transcripts item found in add-on settings. From there, select "manage columns", and then select columns to be included by checking various checkbox and/or rearrange the presentation order. By default, all columns are included (except status column) and is shown according to default column presentation order as seen by NVDA.
+In addition to viewing transcripts in a variety of formats, you can customize which columns are included and in which order. This can be done via Playlist Transcripts category found in add-on settings. From there, select columns to be included by checking various checkbox and/or rearrange the presentation order. By default, all columns are included (except status column) and is shown according to default column presentation order as seen by NVDA.
 
 #### Status announcements
 
@@ -554,7 +549,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 	* Metadata streams list: a list of five checkboxes used to toggle metadata streaming for DSP encoder and up to four additional streams. See metadata streaming section for details.
 * Column announcement: handles column announcements such as column order. Settings in this category include:
 	* Use screen order when announcing columns (enabled by default): if checked, NVDA will use column order as shown on screen. To use custom column order and/or exclude certain columns from being announced, uncheck this checkbox.
-	* Manage column announcements button: opens a dialog to configure columns to be included and/or column announcement order. See column announcement section for details.
+	* Column inclusion and/or order: check or uncheck columns to be announced and/or customize the announcement order. See column announcements section for details.
 	* Include column headers when announcing track information (enabled by default): if turned on, column header text will be announced along with column content. see column announcement section for details.
 * Columns explorer: The three buttons in this category opens dialogs where you can configure columns explorer slots when you use Studio, Track Tool, or SPL Creator. See Columns Explorer section for details.
 * Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including which columns to include and column order. See Playlist Transcripts section for details.
@@ -927,7 +922,7 @@ SPL Studio Standard will not let you assign carts to number row keys (1 through 
 
 Q. What is the best way to suggest new features, send bug reports or connect with other add-on users?
 
-There is a dedicated mailing list for users of NVDA and SPL, which can be found at https://groups.io/g/nvda-spl.
+There is a dedicated mailing list for users of NVDA and SPL, which can be found at https://nvda-spl.groups.io/g/nvda-spl.
 
 Q. Can I test the absolute latest version of the add-on for testing purposes?
 
@@ -939,7 +934,7 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a version of the StationPlaylist Studio add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
 
-As of 2018, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016- April 2018; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The latest LTS (18.09.x) was released in September 2018.
+As of 2019, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016- April 2018; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The latest LTS (18.09.x), supporting Studio 5.11, was released in September 2018.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
@@ -961,13 +956,13 @@ Yes from 2019 onwards.
 
 Q. What are update channels?
 
-With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2018, there are three regular and three limited time channels:
+With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2018, there are four regular and two limited time channels:
 
-* Canary (or source code level): This includes development branches other than the ones below and is meant for add-on developers (currently one).
-* Try builds: sometimes called "offline try builds", meant to troubleshoot issues with one or more broadcasters.
-* Development (formerly Test Drive Slow): This designates "master" branch in the source code repository.
-* Pilot (formerly Test Drive Fast): this is not a separate channel, but rather development channel with pilot features turned on, used to gather early feedback from users.
-* Stable: Designates stable releases ("stable" branch in the source code repository).
+* Canary (or source code level; regular channel): This includes development branches other than the ones below and is meant for add-on developers (currently one).
+* Try builds (limited distribution): sometimes called "offline try builds", meant to troubleshoot issues with one or more broadcasters.
+* Development (formerly Test Drive Slow; regular channel): This designates "master" branch in the source code repository.
+* Pilot (formerly Test Drive Fast; regular channel): this is not a separate channel, but rather development channel with pilot features turned on, used to gather early feedback from users.
+* Stable (regular channel): Designates stable releases ("stable" branch in the source code repository).
 
 In addition, during LTS maintenance, "Longterm" channel becomes active. This is a separate release that receives updates from a separate branch.
 
@@ -985,7 +980,9 @@ September 2018 onwards: channel switching from the add-on itself is impossible; 
 
 Q. I have Add-on Updater add-on installed. Can I use this add-on to check for SPL add-on updates?
 
-Yes, provided that Studio add-on 18.08.2 or later is installed.
+Prior to 2019: Yes, provided that Studio add-on 18.08.2 or later is installed.
+
+2019 onwards: Add-on Updater must be used to update Studio add-on.
 
 Q. Are there command-line switches unique to this add-on?
 
