@@ -1,28 +1,31 @@
-# StationPlaylist Studio Add-on Guide
+# StationPlaylist Add-on Guide
 
-Revision: June 2019 for SPL Studio add-on 19.06
+Revision: June 2019 for StationPlaylist add-on 19.06
 
 Author: Joseph Lee
 
 ## Introduction
 
-Thank you for choosing StationPlaylist Studio add-on for NVDA. This add-on guide is designed to get you started using SPL Studio with NVDA.
+Thank you for choosing StationPlaylist add-on for NVDA. This add-on guide is designed to get you started using StationPlaylist Studio and related applications with NVDA.
 
-If you are new to NVDA, consult the NVDA user guide to familiarize yourself with how NVDA works and commands. If you are new to SPL Studio, please read the SPL Studio user guide that comes with the program to get to know various operations available in SPL Studio.
+If you are new to NVDA, consult the NVDA user guide to familiarize yourself with how NVDA works and commands. If you are new to StationPlaylist (SPL) Studio or any SPL suite of applications, please read the user guides for these programs to get to know various operations available in SPL Studio and related applications.
 
 ## About the add-on and this guide
 
 The add-on and this guide is shaped by you, the NvDA users around the world. If you wish to suggest features, report bugs or want to say hi, please use the contact information at the end of this document to contact the author.
 
-Note: The features and commands described in this guide may change as new add-on versions are released.
+Notes:
+
+1. The features and commands described in this guide may change as new add-on versions are released.
+2. Formerly StationPlaylist Studio add-on, the add-on has been renamed to StationPlaylist add-on in June 2019.
 
 ## What is StationPlaylist Studio
 
 StationPlaylist Studio (oftened shortened to SPL or just Studio) is a radio broadcasting software which assists broadcasters with streaming live or recorded shows over the internet. In addition to live shows, SPL Studio assists a station with playback of songs around the clock, playing jingles at specific times and more.
 
-## What does the SPL Studio add-on do
+## What does the StationPlaylist add-on do
 
-The SPL Studio add-on for NvDA contains following features:
+StationPlaylist add-on for NvDA contains following features to support Studio and related applications:
 
 * Announcing toggle states of various controls such as automation.
 * Ability to obtain playback and other status information from within SPL Studio.
@@ -46,6 +49,7 @@ In addition to StationPlaylist Studio, this add-on comes with support for the fo
 
 * StationPlaylist Creator
 * Track Tool
+* StationPlaylist Streamer
 * SAM Encoders
 * SPL Encoders
 
@@ -53,13 +57,12 @@ Certain commands will work across Studio and apps listed above, while others are
 
 ## Add-on requirements and versions
 
-The SPL Studio add-on requires the following:
+StationPlaylist add-on requires the following:
 
 * An evaluation or a registered copy of StationPlaylist Studio 5.20 or later installed on a computer running Windows 7 Service Pack 1 or later.
-* Optional: an evaluation or registered copy of StationPlaylist Creator 5.20 or later.
-* Optional: an evaluation or registered copy of StationPlaylist Streamer 5.20 or later.
+* Optional: an evaluation or registered copy of StationPlaylist Creator and/or StationPlaylist Streamer, version 5.20 or later.
 * Optional: an evaluation or registered copy of SAM Encoders.
-* NVDA 2018.4 or later. Certain functionality will require later versions of NVDA.
+* NVDA 2018.4 or later. Certain features will require later versions of NVDA.
 
 ### About version numbers
 
@@ -78,7 +81,7 @@ Most features are same across stable and 18.09-LTS releases. Some notable differ
 To download the add-on, click the following link:
 [Download SPL Studio add-on][1]
 
-### Installing SPL Studio add-on
+### Installing StationPlaylist add-on
 
 You can install the add-on in a number of ways:
 
@@ -523,7 +526,7 @@ Following are the information you can query regarding a track in SPL Creator:
 
 ## Studio add-on preferences
 
-One of the strengths of NVDA is that it contains gateways for configuring various settings, such as voice, browse mode and so on, all housed in preferences menu, or in NVDA 2018.2, the multi-page Settings screen. Just like any other settings, SPL add-on comes with its own settings dialog. As long as you are running Studio, you can open this dialog by going to NVDA's preferences menu and selecting "SPL Studio Settings" item or pressing Alt+NVDA+0 (zero) from Studio window.
+One of the strengths of NVDA is that it contains gateways for configuring various settings, such as voice, browse mode and so on, all housed in preferences menu, or in NVDA 2018.2 and later, the multi-page Settings screen. Just like any other settings, SPL add-on comes with its own settings dialog. As long as you are running Studio, you can open this dialog by going to NVDA's preferences menu and selecting "SPL add-on settings" item or pressing Alt+NVDA+0 (zero) from Studio window.
 
 When add-on settings opens, a list of settings categories will be shown on the left, with settings for the selected category on the right. Select a category from list of categories, or to move between categories, press Control+Tab or Control+Shift+Tab. After configuring settings, select OK to save settings and close the dialog, or select Apply button to save settings and keep the dialog open. To discard changes, select Cancel.
 
@@ -688,7 +691,7 @@ There are times when you might wish to switch quickly to SPL Studio from other p
 
 Now that you know about how to use Studio, it's time to make your presence known on the internet. You can broadcast your show online using Studio, a stream encoder and a streaming server.
 
-The SPL Studio add-on supports SAM Encoder from Spatial Audio. In addition, if you are using Studio 5.00 or later, you can use SPL Encoders which ships with Studio. SAM Encoder is a Winamp plug-in that encodes your show to a format ready for broadcasting. A popular streaming protocol/server is SHOUTcast, and you can use SHOUTcast servers from various websites to stream your show (you can try it out by installing SHOUTcast server on your local computer). Consult the documentation for Studio, SAM Encoders and other websites to learn more about how to stream your show online.
+StationPlaylist add-on supports SAM Encoder from Spatial Audio and SPL Encoders which ships with Studio. SAM Encoder is a Winamp plug-in that encodes your show to a format ready for broadcasting. A popular streaming protocol/server is SHOUTcast, and you can use SHOUTcast servers from various websites to stream your show (you can try it out by installing SHOUTcast server on your local computer). Consult the documentation for Studio, SAM Encoders and other websites to learn more about how to stream your show online.
 
 When you use SAM or SPL Encoder with NVDA, the following commands can be used from the encoder window:
 
@@ -742,7 +745,7 @@ These settings will be saved across sessions.
 
 ## Frequently asked questions
 
-Here is a list of frequently asked questions when using NVDA with SPL Studio:
+Here is a list of frequently asked questions when using NVDA with SPL suite of applications:
 
 Q. Is Studio accessible without using the add-on?
 
@@ -933,7 +936,7 @@ Q. I keep hearing about LTS releases. What are they?
 
 LTS stands for long-term support. This is a special version of a software that will be supported for a very long time for stability reasons.
 
-Usually a version of the StationPlaylist Studio add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
+Usually a version of the StationPlaylist add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
 
 As of 2019, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016- April 2018; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The latest LTS (18.09.x), supporting Studio 5.11, was released in September 2018.
 
@@ -1009,7 +1012,7 @@ There is a dedicated forum for people using StationPlaylist suite, and you can s
 
 Lastly, if you'd like to take part in shaping the future of the Studio add-on and help test new features, you can join the Studio Add-on Test Drive program available to NVDA SPL list members. Whenever new features are available, you'll be a part of the first group of users to experiment with a new feature and provide feedback.
 
-Credits: I (Joseph) would like to thank the following people for giving me and others inspirations behind the SPL studio add-on for NvDA:
+Credits: I (Joseph) would like to thank the following people for giving me and others inspirations behind the StationPlaylist add-on for NvDA:
 
 * Geoff Shang: For coding the initial version of the add-on and making it available.
 * Jamie Teh from NV access: For providing a workaround for track listings.
@@ -1024,6 +1027,6 @@ Credits: I (Joseph) would like to thank the following people for giving me and o
 * Jerry Jicha: For useful feedback and feature testing.
 * And many other supporters and testers.
 
-End of SPL Studio Add-on Guide
+End of StationPlaylist Add-on Guide
 
 [1]: http://addons.nvda-project.org/files/get.php?file=spl-dev
