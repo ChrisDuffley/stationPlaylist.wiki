@@ -1,6 +1,6 @@
 # StationPlaylist Studio development version Add-on Guide
 
-Revision: May 2019 for SPL Studio add-on 19.06
+Revision: June 2019 for SPL Studio add-on 19.06
 
 Author: Joseph Lee
 
@@ -8,7 +8,7 @@ Important: this guide is for the current development version of SPL Studio add-o
 
 ## Introduction
 
-Thank you for choosing Station Playlist Studio add-on for NVDA. This add-on guide is designed to get you started using SPL Studio with NVDA.
+Thank you for choosing StationPlaylist Studio add-on for NVDA. This add-on guide is designed to get you started using SPL Studio with NVDA.
 
 If you are new to NVDA, consult the NVDA user guide to familiarize yourself with how NVDA works and commands. If you are new to SPL Studio, please read the SPL Studio user guide that comes with the program to get to know various operations available in SPL Studio.
 
@@ -57,7 +57,7 @@ Certain commands will work across Studio and apps listed above, while others are
 
 The SPL Studio add-on requires the following:
 
-* An evaluation or a registered copy of Station Playlist Studio 5.20 or later installed on a computer running Windows 7 Service Pack 1 or later.
+* An evaluation or a registered copy of StationPlaylist Studio 5.20 or later installed on a computer running Windows 7 Service Pack 1 or later.
 * Optional: an evaluation or registered copy of StationPlaylist Creator 5.20 or later.
 * Optional: an evaluation or registered copy of StationPlaylist Streamer 5.20 or later.
 * Optional: an evaluation or registered copy of SAM Encoders.
