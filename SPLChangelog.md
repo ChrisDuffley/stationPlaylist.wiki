@@ -1,6 +1,62 @@
-# StationPlaylist Studio Changelog #
+# StationPlaylist Add-on Changelog #
 
-This page lists changelog for old Studio add-on releases. As of April 2019, changelog for 1.0 to 7.0 are listed. For changes for newer versions, read the add-on readme file.
+This page lists changelog for old StationPlaylist add-on releases. As of July 2019, changelog for 1.0 to 8.0/16.10 are listed. For changes for newer versions, read the add-on readme file.
+
+## Version 8.0/16.10/15.0-LTS
+
+Version 8.0 (also known as 16.10) supports SPL Studio 5.10 and later, with 15.0-LTS (formerly 7.x) designed to provide some new features from 8.0 for users using earlier versions of Studio. Unless otherwise noted, entries below apply to both 8.0 and 7.x. A warning dialog will be shown the first time you use add-on 8.0 with Studio 5.0x installed, asking you to use 15.x LTS version.
+
+* Version scheme has changed to reflect release year.month instead of major.minor. During transition period (until mid-2017), version 8.0 is synonymous with version 16.10, with 7.x LTS being designated 15.0 due to incompatible changes.
+* Add-on source code is now hosted on GitHub (repository located at https://github.com/josephsl/stationPlaylist).
+* Added a welcome dialog that launches when Studio starts after installing the add-on. A command (Alt+NvDA+F1) has been added to reopen this dialog once dismissed.
+* Changes to various add-on commands, including removal of status announcement toggle (Control+NvDA+1), reassigned end of track alarm to Alt+NVDA+1, Cart Explorer toggle is now Alt+NvDA+3, microphone alarm dialog is Alt+NVDA+4 and add-on/encoder settings dialog is Alt+NvDA+0. This was done to allow Control+NVDA+number row to be assigned to Columns Explorer.
+* 8.0: Relaxed Columns Explorer restriction in place in 7.x so numbers 1 through 6 can be configured to announce Studio 5.1x columns.
+* 8.0: Track Dial toggle command and the corresponding setting in add-on settings are deprecated and will be removed in 9.0. This command will remain available in add-on 7.x.
+* Added Control+Alt+Home/End to move Column Navigator to first or last column in Playlist Viewer.
+* You can now add, view, change or delete track comments (notes). Press Alt+NVDA+C from a track in the playlist viewer to hear track comments if defined, press twice to copy comment to clipboard or three times to open a dialog to edit comments.
+* Added ability to notify if a track comment exists, as well as a setting in add-on settings to control how this should be done.
+* Added a setting in add-on settings dialog to let NVDA notify you if you've reached top or bottom of playlist viewer.
+* When resetting add-on settings, you can now specify what gets reset. By default, add-on settings will be reset, with checkboxes for resetting instant switch profile, time-based profile, encoder settings and erasing track comments added to reset settings dialog.
+* In Track Tool, you can obtain information on album and CD code by pressing Control+NVDA+9 and Control+NVDA+0, respectively.
+* Performance improvements when obtaining column information for the first time in Track Tool.
+* 8.0: Added a dialog in add-on settings to configure Columns Explorer slots for Track Tool.
+* You can now configure microphone alarm interval from microphone alarm dialog (Alt+NvDA+4).
+
+## Version 7.5/16.09
+
+* NVDA will no longer pop up update progress dialog if add-on update channel has just changed.
+* NVDA will honor the selected update channel when downloading updates.
+* Updated translations.
+
+## Version 7.4/16.08
+
+Version 7.4 is also known as 16.08 following the year.month version number for stable releases.
+
+* It is possible to select add-on update channel from add-on settings/advanced options, to be removed later in 2017. For 7.4, available channels are beta, stable and long-term.
+* Added a setting in add-on settings/Advanced options to configure update check interval between 1 and 30 days (default is 7 or weekly checks).
+* SPL Controller command and the command to focus to Studio will not be available from secure screens.
+* New and updated translations and added localized documentation in various languages.
+
+## Changes for 7.3
+
+* Slight performance improvements when looking up information such as automation via some SPL Assistant commands.
+* Updated translations.
+
+## Changes for 7.2
+
+* Due to removal of old-style internal configuration format, it is mandatory to install add-on 7.2. Once installed, you cannot go back to an earlier version of the add-on.
+* Added a command in SPL Controller to report listener count (I).
+* You can now open SPL add-on settings and encoder settings dialogs by pressing Alt+NVDA+0. You can still use Control+NVDA+0 to open these dialogs (to be removed in add-on 8.0).
+* In Track Tool, you can use Control+Alt+left or right arrow keys to navigate between columns.
+* Contents of various Studio dialogs such as About dialog in Studio 5.1x are now announced.
+* In SPL Encoders, NVDA will silence connection tone if auto-connect is enabled and then turned off from encoder context menu while the selected encoder is connecting.
+* Updated translations.
+
+## Changes for 7.1
+
+* Fixed erorrs encountered when upgrading from add-on 5.5 and below to 7.0.
+* When answering "no" when resetting add-on settings, you'll be returned to add-on settings dialog and NVDA will remember instant switch profile setting.
+* NVDA will ask you to reconfigure stream labels and other encoder options if encoder configuration file becomes corrupted.
 
 ## Changes for 7.0
 
