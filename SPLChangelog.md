@@ -8,8 +8,8 @@ Version 8.0 (also known as 16.10) supports SPL Studio 5.10 and later, with 15.0-
 
 * Version scheme has changed to reflect release year.month instead of major.minor. During transition period (until mid-2017), version 8.0 is synonymous with version 16.10, with 7.x LTS being designated 15.0 due to incompatible changes.
 * Add-on source code is now hosted on GitHub (repository located at https://github.com/josephsl/stationPlaylist).
-* Added a welcome dialog that launches when Studio starts after installing the add-on. A command (Alt+NvDA+F1) has been added to reopen this dialog once dismissed.
-* Changes to various add-on commands, including removal of status announcement toggle (Control+NvDA+1), reassigned end of track alarm to Alt+NVDA+1, Cart Explorer toggle is now Alt+NvDA+3, microphone alarm dialog is Alt+NVDA+4 and add-on/encoder settings dialog is Alt+NvDA+0. This was done to allow Control+NVDA+number row to be assigned to Columns Explorer.
+* Added a welcome dialog that launches when Studio starts after installing the add-on. A command (Alt+NVDA+F1) has been added to reopen this dialog once dismissed.
+* Changes to various add-on commands, including removal of status announcement toggle (Control+NVDA+1), reassigned end of track alarm to Alt+NVDA+1, Cart Explorer toggle is now Alt+NVDA+3, microphone alarm dialog is Alt+NVDA+4 and add-on/encoder settings dialog is Alt+NVDA+0. This was done to allow Control+NVDA+number row to be assigned to Columns Explorer.
 * 8.0: Relaxed Columns Explorer restriction in place in 7.x so numbers 1 through 6 can be configured to announce Studio 5.1x columns.
 * 8.0: Track Dial toggle command and the corresponding setting in add-on settings are deprecated and will be removed in 9.0. This command will remain available in add-on 7.x.
 * Added Control+Alt+Home/End to move Column Navigator to first or last column in Playlist Viewer.
@@ -20,7 +20,7 @@ Version 8.0 (also known as 16.10) supports SPL Studio 5.10 and later, with 15.0-
 * In Track Tool, you can obtain information on album and CD code by pressing Control+NVDA+9 and Control+NVDA+0, respectively.
 * Performance improvements when obtaining column information for the first time in Track Tool.
 * 8.0: Added a dialog in add-on settings to configure Columns Explorer slots for Track Tool.
-* You can now configure microphone alarm interval from microphone alarm dialog (Alt+NvDA+4).
+* You can now configure microphone alarm interval from microphone alarm dialog (Alt+NVDA+4).
 
 ## Version 7.5/16.09
 
@@ -77,7 +77,7 @@ Version 7.4 is also known as 16.08 following the year.month version number for s
 * Settings will be saved to disk if and only if you change settings. This prolongs life of SSD's (solid state drives) by preventing unnecessary saves to disk if no settings have changed.
 * In add-on settings dialog, the controls used to toggle announcement of scheduled time, listener count, cart name and track name has been moved to a dedicated status announcements dialog (select status announcement button to open this dialog).
 * Added a new setting in add-on settings dialog to let NVDA play beep for different track categories when moving between tracks in playlist viewer.
-* Attempting to open metadata configuration option in add-on settings dialog while quick metadata streaming dialog is open will no longer cause NVDA to do nothing or play an error tone. NvDA will now ask you to close metadata streaming dialog before you can open add-on settings.
+* Attempting to open metadata configuration option in add-on settings dialog while quick metadata streaming dialog is open will no longer cause NVDA to do nothing or play an error tone. NVDA will now ask you to close metadata streaming dialog before you can open add-on settings.
 * When announcing time such as remaining time for the playing track, hours are also announced. Consequently, the hour announcement setting is enabled by default.
 * Pressing SPL Controller, R now causes NVDA to announce remaining time in hours, minutes and seconds (minutes and seconds if this is such a case).
 * In encoders, pressing Control+NVDA+0 will present encoder settings dialog for configuring various options such as stream label, focusing to Studio when connected and so on.
@@ -97,7 +97,7 @@ Version 7.4 is also known as 16.08 following the year.month version number for s
 ## Changes for 6.2
 
 * Fixed an issue with playlist remainder command (SPL Assistant, D (R if compatibility mode is on)) where the duration for the current hour was announced as opposed to the entire playlist (the behavior of this command can be configured from advanced settings found in add-on settings dialog).
-* NvDA can now announce name of the currently playing track while using another program (configurable from add-on settings).
+* NVDA can now announce name of the currently playing track while using another program (configurable from add-on settings).
 * The setting used to let SPL Controller command invoke SPL Assistant is now honored (previously it was enabled at all times).
 * In SAM encoders, Control+F9 and Control+F10 commands now works correctly.
 * In encoders, when an encoder is first focused and if this encoder is configured to be monitored in the background, NVDA will now start the background monitor automatically.
@@ -130,7 +130,7 @@ Version 7.4 is also known as 16.08 following the year.month version number for s
 * Added a setting in add-on settings dialog to allow microphone active notification to be given periodically.
 * You can now use Track Dial toggle command in Studio to toggle Track Dial in Track Tool provided that you didn't assign a command to toggle Track Dial in Track Tool.
 * Added ability to use SPL Controller layer command to invoke SPL Assistant layer (configurable from advanced Settings dialog found in add-on settings dialog).
-* Added ability for NvDA to use certain SPL Assistant commands used by other screen readers. To configure this, go to add-on settings, select Advanced Settings and check screen reader compatibility mode checkbox.
+* Added ability for NVDA to use certain SPL Assistant commands used by other screen readers. To configure this, go to add-on settings, select Advanced Settings and check screen reader compatibility mode checkbox.
 * In encoders, settings such as focusing to Studio when connected are now remembered.
 * It is now possible to view various columns from encoder window (such as encoder connection status) via Control+NVDA+number command; consult the encoder commands above.
 * Fixed a rare bug where switching to Studio or closing an NVDA dialog (including Studio add-on dialogs) prevented track commands (such as toggling Track Dial) from working as expected.
@@ -167,7 +167,7 @@ Version 7.4 is also known as 16.08 following the year.month version number for s
 * It is now possible to review individual columns in Track Tool via Track Dial (toggle key unassigned). Note that Studio must be active before using this mode.
 * Added a check box in Studio add-on settings dialog to toggle announcement of name of the currently playing cart.
 * Toggling microphone on and off via SPL Controller no longer causes error tones to be played or toggle sound to not be played.
-* If a custom command is assigned for an SPL Assistant layer command and this command is pressed right after entering SPL Assistant, NvDA will now promptly exit SPL Assistant.
+* If a custom command is assigned for an SPL Assistant layer command and this command is pressed right after entering SPL Assistant, NVDA will now promptly exit SPL Assistant.
 
 ## Changes for 5.0
 
@@ -187,7 +187,7 @@ Version 7.4 is also known as 16.08 following the year.month version number for s
 * In encoder windows, NVDA's time and date announcement command (NVDA+F12 by default) will announce time including seconds.
 * You can now monitor individual encoders for connection status and for other messages by pressing Control+F11 while the encoder you wish to monitor is focused (works better when using SAM encoders).
 * Added a command in SPL Controller layer to announce status of encoders being monitored (E).
-* A workaround is now available to fix an issue where NvDA was announcing stream labels for the wrong encoders, especially after deleting an encoder (to realign stream labels, press Control+F12, then select the position of the encoder you have removed).
+* A workaround is now available to fix an issue where NVDA was announcing stream labels for the wrong encoders, especially after deleting an encoder (to realign stream labels, press Control+F12, then select the position of the encoder you have removed).
 
 ## Changes for 4.4/3.9
 
@@ -220,14 +220,14 @@ Version 4.0 supports SPL Studio 5.00 and later, with 3.x designed to provide som
 * New SPL Controller commands, including progress of library scans (Shift+R) and enabling microphone without fade (N). Also, pressing F1 pops up a dialog showing available commands.
 * When enabling or disabling microphone via SPL Controller, beeps will be played to indicate on/off status.
 * Settings such as end of track time are saved to a dedicated configuration file in your user configuration directory and are preserved during add-on upgrades (version 4.0 and later).
-* Added a command (Alt+NvDA+2) to set song intro alarm time between 1 and 9 seconds.
+* Added a command (Alt+NVDA+2) to set song intro alarm time between 1 and 9 seconds.
 * In end of track and intro alarm dialogs, you can use up and down arrows to change alarm settings. If a wrong value is entered, alarm value is set to maximum value.
 * Added a command (Control+NVDA+4) to set a time when NVDA will play a sound when microphone has been active for a while.
 * Added a feature to announce time in hours, minutes and seconds (command unassigned).
 * It is now possible to track library scans from Insert Tracks dialog or from anywhere, and a dedicated command (Alt+NVDA+R) to toggle library scan announcement options.
 * Support for Track Tool, including playing a beep if a track has intro defined and commands to announce information on a track such as duration and cue position.
 * Support for StationPlaylist Encoder (Studio 5.00 and later), providing same level of support as found in SAM Encoder support.
-* In encoder windows, NvDA no longer plays error tones when NVDA is told to switch to Studio upon connecting to a streaming server while Studio window is minimized.
+* In encoder windows, NVDA no longer plays error tones when NVDA is told to switch to Studio upon connecting to a streaming server while Studio window is minimized.
 * Errors are no longer heard after deleting a stream with a stream label set on it.
 * It is now possible to monitor introduction and end of track via braille using the braille timer options (Control+Shift+X).
 * Fixed an issue where attempting to switch to Studio window from any program after all windows were minimized caused something else to appear.
@@ -284,7 +284,7 @@ Version 4.0 supports SPL Studio 5.00 and later, with 3.x designed to provide som
 * Added more SPL Assistant commands such as cart edit mode status.
 * You can now switch to SPL Studio even with all windows minimized (may not work in some cases).
 * Increased the end of track alarm range to 59 seconds.
-* You can now search for a track in a playlist (Control+NVDA+F to find, NvDA+F3 or NvDA+Shift+F3 to find forward or backward, respectively).
+* You can now search for a track in a playlist (Control+NVDA+F to find, NVDA+F3 or NVDA+Shift+F3 to find forward or backward, respectively).
 * Correct names of combo boxes are now announced by NVDA (e.g. Options dialog and initial SPL setup screens).
 * Fixed an issue where NVDA was announcing wrong information when trying to get remaining time for a track in SPL Studio 5.
 
@@ -295,7 +295,7 @@ Version 4.0 supports SPL Studio 5.00 and later, with 3.x designed to provide som
 
 ## Changes for 1.1
 
-* Added a command (Control+NvDA+2) to set end of track alarm time.
+* Added a command (Control+NVDA+2) to set end of track alarm time.
 * Fixed a bug in which field names for certain edit fields were not announced (particularly edit fields in Options dialog).
 * Added various translations.
 
