@@ -1,6 +1,6 @@
 # StationPlaylist development version Add-on Guide
 
-Revision: July 2019 for StationPlaylist add-on 19.07
+Revision: August 2019 for StationPlaylist add-on 19.08
 
 Author: Joseph Lee
 
@@ -64,7 +64,7 @@ StationPlaylist add-on requires the following:
 * An evaluation or a registered copy of StationPlaylist Studio 5.20 or later installed on a computer running Windows 7 Service Pack 1 or later.
 * Optional: an evaluation or registered copy of StationPlaylist Creator and/or StationPlaylist Streamer, version 5.20 or later.
 * Optional: an evaluation or registered copy of SAM Encoders.
-* NVDA 2018.4 or later. Certain features will require later versions of NVDA.
+* NVDA 2019.1 or later. Certain features will require later versions of NVDA.
 
 ### About version numbers
 
