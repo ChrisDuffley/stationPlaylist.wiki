@@ -1,6 +1,6 @@
 # StationPlaylist Add-on Guide
 
-Revision: August 2019 for StationPlaylist add-on 19.08
+Revision: October 2019 for StationPlaylist add-on 19.10
 
 Author: Joseph Lee
 
@@ -39,7 +39,7 @@ StationPlaylist add-on for NvDA contains following features to support Studio an
 * Customize NVDA's behavior on a per show basis via broadcast profiles.
 * Switch between broadcast profiles instantly or let NvDA activate a specific profile before a show begins.
 * Ability to switch to SPL Studio from any program.
-* Assisting with broadcasting via support for Spatial Audio's SAM encoder and StationPlaylist's own SPL encoder.
+* Assisting with broadcasting via support for Spatial Audio's SAM encoder and StationPlaylist's own SPL encoder and others.
 
 And so much more.
 
@@ -52,6 +52,7 @@ In addition to StationPlaylist Studio, this add-on comes with support for the fo
 * StationPlaylist Streamer
 * SAM Encoders
 * SPL Encoders
+* AltaCast encoders
 
 Certain commands will work across Studio and apps listed above, while others are specific to Studio, Track Tool, or encoders. See the sections below for details.
 
@@ -62,6 +63,7 @@ StationPlaylist add-on requires the following:
 * An evaluation or a registered copy of StationPlaylist Studio 5.20 or later installed on a computer running Windows 7 Service Pack 1 or later.
 * Optional: an evaluation or registered copy of StationPlaylist Creator and/or StationPlaylist Streamer, version 5.20 or later.
 * Optional: an evaluation or registered copy of SAM Encoders.
+* Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
 * NVDA 2019.1 or later. Certain features will require later versions of NVDA.
 
 ### About version numbers
@@ -671,13 +673,13 @@ Additional SPL Controller commands include:
 * Shift+R: announce number of tracks in the library or library scan progress (if this is happening) along with number of items scanned.)
 * E: Announce number of encoders being monitored along with stream labels for them if defined.
 * I: Announce listener count.
-* Q: Announce various Studio status info. These include track playback status, automation, microphone, line-in, record to file, and cart edit/insert mode toggle. The first two items are announced for Studio 5.10 and later, with 5.20 and later adding other items.
+* Q: Announce various Studio status info. These include track playback status, automation, microphone, line-in, record to file, and cart edit/insert mode toggle.
 * C: Name and duration of the currently playing track (if any).
 * Shift+C: Name and duration of the upcoming track (if any).
 * Cart keys (function keys and number row keys with or without modifiers): carts without borders.
 * H: Shows a dialog listing available Controller commands.
 
-Note: SPL Controller, Q can be assigned to a different command from Input Gestures dialog.
+Note: SPL Controller, E and Q can be assigned to a different command from Input Gestures dialog.
 
 ###Carts without borders
 
@@ -687,16 +689,16 @@ In addition to playing carts when focused on Studio and learning about their ass
 
 There are times when you might wish to switch quickly to SPL Studio from other programs (for example, if you wish to search a song from the playlist). To switch to SPL Studio from another program, press the command you assigned for this command (for 2.0 and above; for 1.2 and earlier, press NvDA+Shift+grave accent).
 
-## Broadcasting with SAM and StationPlaylist Encoders
+## Broadcasting with stream encoders
 
 Now that you know about how to use Studio, it's time to make your presence known on the internet. You can broadcast your show online using Studio, a stream encoder and a streaming server.
 
-StationPlaylist add-on supports SAM Encoder from Spatial Audio and SPL Encoders which ships with Studio. SAM Encoder is a Winamp plug-in that encodes your show to a format ready for broadcasting. A popular streaming protocol/server is SHOUTcast, and you can use SHOUTcast servers from various websites to stream your show (you can try it out by installing SHOUTcast server on your local computer). Consult the documentation for Studio, SAM Encoders and other websites to learn more about how to stream your show online.
+StationPlaylist add-on supports various stream encoders, including SAM Encoder from Spatial Audio, SPL Encoders which ships with Studio, and AltaCast, a free stream encoder. SAM and AltaCast Encoders are Winamp plug-ins that encodes your show to a format ready for broadcasting. A popular streaming protocol/server is SHOUTcast, and you can use SHOUTcast servers from various websites to stream your show (you can try it out by installing SHOUTcast server on your local computer). Consult the documentation for Studio, SAM Encoders, AltaCast and other websites to learn more about how to stream your show online.
 
-When you use SAM or SPL Encoder with NVDA, the following commands can be used from the encoder window:
+When you use stream encoders with NVDA, the following commands can be used from the encoder window:
 
 * F9: Connect to a streaming server (for example, SHOUTcast). NVDA announces "connecting", followed by either a beep when connected or error messages (if any). If you tell NvDA to switch to Studio or play the first selected track after connecting, NvDA will switch to Studio window or play the first track when connected to the streaming server, respectively.
-* F10 from SAM encoder, not available in SPL encoder: Disconnect from a streaming server (NVDA will announce, "disconnecting"). If you are using SPL encoder, from the encoders list, press Shift+TAB until you reach "disconnect" button and press ENTER.
+* F10 (SAM encoder only): Disconnect from a streaming server (NVDA will announce, "disconnecting"). If you are using SPL encoder, from the encoders list, press Shift+TAB until you reach "disconnect" button and press ENTER.
 * Control+F9/Control+F10 (SAM encoder only): Connect or disconnect all encoders, respectively.
 * F11: Sets whether NVDA will switch to Studio window when the selected encoder is connected.
 * Shift+F11: Sets whether Studio will play the first selected track when the selected encoder is connected.
@@ -726,7 +728,7 @@ For SAM Encoders:
 * Control+NVDA+4: Encoder status.
 * Control+NVDA+5: Status description.
 
-For SPL Encoders:
+For SPL and AltaCast Encoders:
 
 * Control+NVDA+3: Encoder settings.
 * Control+NVDA+4: Connection status/transfer rate.
