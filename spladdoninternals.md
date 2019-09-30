@@ -405,7 +405,7 @@ When this event is fired by Studio, NVDA performs following operations:
 
 1. Various checks are performed. These include, but are not limited to:
 	1. Make sure there is something to announce.
-	2. If using another app, NVDA will ensure that background monitor flag is set (see the discussion on app module constructor in previous articles for more details).
+	2. If using another app, NVDA will ensure that background monitor flag is set (see the discussion on app module constructor in previous sections for more details).
 	3. If the status to be announced is a common one such as listener count, schedule and cart playback status, NVDA will check if it is permited to announce them.
 2. Depending on the type of control (mostly window class name), NVDA performs different operations (see below).
 3. Lastly, NVDA calls nextHandler() to let other controls respond to name change event.
@@ -506,7 +506,7 @@ In reality, Track Finder and Column Search are a single dialog (splmisc.SPLFindD
 
 #### Original track Finder: commands, routines and controls
 
-To use Track Finder, press Control+NVDA+F (wait, I saw this command before). For anyone who are accustomed to NVDA's browse mode, this command would be familiar: find text in webpages. This command performs activities similar to alarm dialogs (see previous articles): after conditions are checked (making sure you are in playlist viewer and you have added at least one track) and setting required flags, NVDA opens Track Finder dialog where you can enter a search term and press ENTER. NVDA will call track finder function (trackFinder) to locate the track with the given search term, and depending on search results, NVDA will move focus to the track or open a dialog saying results were not found.
+To use Track Finder, press Control+NVDA+F (wait, I saw this command before). For anyone who are accustomed to NVDA's browse mode, this command would be familiar: find text in webpages. This command performs activities similar to alarm dialogs (see sections above): after conditions are checked (making sure you are in playlist viewer and you have added at least one track) and setting required flags, NVDA opens Track Finder dialog where you can enter a search term and press ENTER. NVDA will call track finder function (trackFinder) to locate the track with the given search term, and depending on search results, NVDA will move focus to the track or open a dialog saying results were not found.
 
 Two other commands are used as part of Track Finder: Find next and previous, assigned to NVDA+F3 and NVDA+Shift+F3, respectively (they also come from browse mode). When these commands are invoked, it'll check if you have searched for a term before, and if not, it'll open Track Finder dialog. If you have searched for a term before, NVDA will perform linear search with search direction specified (trackFinder method in the app module takes various parameters, and one of them is search direction).
 
@@ -809,7 +809,7 @@ This ends our detailed tour of internals of major features in Studio app module.
 
 ## All about StationPlaylist Assistant layer
 
-You may recall visiting two layer command sets in a previous article: SPL Controller and SPL Assistant, the former used to perform Studio functions from any program and the latter for status announcements. I mentioned throughout this series that we'll tour these layer sets, and we'll start with SPL Assistant layer.
+You may recall visiting two layer command sets in an earlier section: SPL Controller and SPL Assistant, the former used to perform Studio functions from any program and the latter for status announcements. I mentioned throughout this series that we'll tour these layer sets, and we'll start with SPL Assistant layer.
 
 ### Talk about layer commands
 
@@ -835,7 +835,7 @@ Once you invoke SPL Assistant layer (a beep will be heard), you can perform one 
 * Ask for help (opening SPL Assistant help dialog or the online user guide).
 * Until 18.12, checking for add-on updates (manually).
 
-For the first two categories, they can be divided further into commands which uses studio API (via statusAPI function discussed in a previous article), ones using Windows API (Columns explorer) and those relying on object navigation (multiple components are involved and is sensitive to user interface changes). We'll go through each of these categories in turn.
+For the first two categories, they can be divided further into commands which uses studio API (via statusAPI function discussed in a previous section), ones using Windows API (Columns explorer) and those relying on object navigation (multiple components are involved and is sensitive to user interface changes). We'll go through each of these categories in turn.
 
 #### SPL Assistant 1: status announcements
 
@@ -919,7 +919,7 @@ These are miscellaneous commands in SPL Assistant, and three of them use Studio 
 * D: Remaining time for the opened playlist.
 * K: Moves to a marked track. This was discussed in column routines and place marker sections.
 * Control+K: Sets track place marker. Consult the place marker section to learn how it works.
-* Shift+R: Library scan. This is a convenience function to start library scan in the background, useful if you have added new tracks from a number of folders via Studio Options dialog. Consult a previous article on library scan for details on library scan internals.
+* Shift+R: Library scan. This is a convenience function to start library scan in the background, useful if you have added new tracks from a number of folders via Studio Options dialog. Consult library scan section for details on library scan internals.
 * 1 through 0 (6 for studio 5.0x): Columns Explorer (discussed earlier). Unlike other commands in this set, this routine uses Windows API only.
 * F8: Obtains playlist snapshot information for the currently loaded track, including track count, shortest and longest tracks and top artists. This feature uses a combination of Windows and Studio API's.
 * Shift+F8: requests a playlist transcript (data about loaded playlist). Just like playlist snapshots, it uses a combination of object navigation and Windows API.
@@ -1129,9 +1129,9 @@ The SPL Utilities global plugin consists of the following modules:
 The SPL Controller layer (entry command unassigned, same reason as the Assistant layer entry command) is used to invoke Studio functions from anywhere. The entry routine is similar to the app module counterpart (SPL Assistant) except for the following:
 
 * NVDA will make sure Studio is running (if so, it'll cache the window handle value just as in the Studio app module), otherwise it cannot enter SPL Controller layer.
-* All commands (except two) use Studio API (Studio API and use of user32.dll's SendMessage was described in a previous article).
+* All commands (except two) use Studio API (Studio API and use of user32.dll's SendMessage was described in a previous section).
 
-For mechanics of layer commands, see a previous article on add-on design where layer commands were discussed.
+For mechanics of layer commands, see section on add-on design where layer commands were discussed.
 
 The following commands utilize Studio API:
 
