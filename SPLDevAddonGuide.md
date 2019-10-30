@@ -1,6 +1,6 @@
 # StationPlaylist development version Add-on Guide
 
-Revision: October 2019 for StationPlaylist add-on 19.10
+Revision: November 2019 for StationPlaylist add-on 19.11
 
 Author: Joseph Lee
 
@@ -673,7 +673,7 @@ Additional SPL Controller commands include:
 
 * R: Announce remaining time for the currently playing track in seconds.
 * Shift+R: announce number of tracks in the library or library scan progress (if this is happening) along with number of items scanned.)
-* E: Announce number of encoders being monitored along with stream labels for them if defined.
+* E: Announce connection status for active encoders if any.
 * I: Announce listener count.
 * Q: Announce various Studio status info. These include track playback status, automation, microphone, line-in, record to file, and cart edit/insert mode toggle.
 * C: Name and duration of the currently playing track (if any).
