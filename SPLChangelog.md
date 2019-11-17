@@ -1,6 +1,95 @@
 # StationPlaylist Add-on Changelog #
 
-This page lists changelog for old StationPlaylist add-on releases. As of July 2019, changelog for 1.0 to 8.0/16.10 are listed. For changes for newer versions, read the add-on readme file.
+This page lists changelog for old StationPlaylist add-on releases. As of January 2020, changelog for 1.0 to 17.08 are listed. For changes for newer versions, read the add-on readme file.
+
+## Version 17.08
+
+* Changes to update channel labels: try build is now Test Drive Fast, development channel is Test Drive Slow. The true "try" builds will be reserved for actual try builds that require users to manually install a test version.
+* Update interval can now be set to 0 (zero) days. This allows the add-on to check for updates when NVDA and/or SPL Studio starts. A confirmation will be required to change update interval to zero days.
+* NVDA will no longer fail to check for add-on updates if update interval is set to 25 days or longer.
+* In add-on settings, added a checkbox to let NVDA play a sound when listener requests arrive. To use this fully, requests window must pop up when requests arrive.
+* Pressing broadcaster time command (NVDA+Shift+F12) twice will now cause NVDA to announce minutes and seconds remaining in the current hour.
+* It is now possible to use Track Finder (Control+NVDA+F) to search for names of tracks you've searched before by selecting a search term from a history of terms.
+* When announcing title of current and next track via SPL Assistant, it is now possible to include information about which Studio internal player will play the track (e.g. player 1).
+* Added a setting in add-on settings under status announcements to include player information when announcing title of the current and the next track.
+* Fixed an issue in temporary cue and other dialogs where NVDA would not announce new values when manipulating time pickers.
+* NVDA can suppress announcement of column headers such as Artist and Category when reviewing tracks in playlist viewer. This is a broadcast profile specific setting.
+* Added a checkbox in add-on settings dialog to suppress announcement of column headers when reviewing tracks in playlist viewer.
+* Added a command in SPL Controller layer to announce name and duration of the currently playing track from anywhere (C).
+* When obtaining status information via SPL Controller (Q) while using Studio 5.1x, information such as microphone status, cart edit mode and others will also be announced in addition to playback and automation.
+
+## Version 17.06
+
+* You can now perform Track Finder command (Control+NVDA+F) while a playlist is loaded but the first track isn't focused.
+* NVDA will no longer play error tones or do nothing when searching for a track forward from the last track or backward from the first track, respectively.
+* Pressing NVDA+Numpad Delete (NVDA+Delete in laptop layout) will now announce track position followed by number of items in a playlist.
+
+## Version 17.05.1
+
+* NVDA will no longer fail to save changes to alarm settings from various alarm dialogs (for example, Alt+NVDA+1 for end of track alarm).
+
+## Version 17.05/15.7-LTS
+
+* Update interval can now be set up to 180 days. For default installations, update check interval will be 30 days.
+* Fixed an issue where NVDA may play error tone if Studio exits while a time-based profile is active.
+
+## Version 17.04
+
+* Added a basic add-on debugging support by logging various information while the add-on is active with NVDA set to debug logging (requires NVDA 2017.1 and later). To use this, after installing NVDA 2017.1, from Exit NVDA dialog, choose "restart with debug logging enabled" option.
+* Improvements to presentation of various add-on dialogs thanks to NVDA 2016.4 features.
+* NVDA will download add-on updates in the background if you say "yes" when asked to update the add-on. Consequently, file download notifications from web browsers will no longer be shown.
+* NVDA will no longer appear to freeze when checking for update at startup due to add-on update channel change.
+* Added ability to press Control+Alt+up or down arrow keys to move between tracks (specifically, track columns) vertically just as one is moving to next or previous row in a table.
+* Added a combo box in add-on settings dialog to set which column should be announced when moving through columns vertically.
+* Moved end of track , intro and microphone alarm controls from add-on settings to the new Alarms Center.
+* In Alarms Center, end of track and track intro edit fields are always shown regardless of state of alarm notification checkboxes.
+* Added a command in SPL Assistant to obtain playlist snapshots such as number of tracks, longest track, top artists and so on (F8). You can also add a custom command for this feature.
+* Pressing the custom gesture for playlist snapshots command once will let NVDA speak and braile a short snapshot information. Pressing the command twice will cause NVDA to open a webpage containing a fuller playlist snapshot information. Press escape to close this webpage.
+* Removed Track Dial (NVDA's version of enhanced arrow keys), replaced by Columns explorer and Column Navigator/table navigation commands). This affects Studio and Track Tool.
+* After closing Insert Tracks dialog while a library scan is in progress, it is no longer required to press SPL Assistant, Shift+R to monitor scan progress.
+* Improved accuracy of detecting and reporting completion of library scans in Studio 5.10 and later. This fixes a problem where library scan monitor will end prematurely when there are more tracks to be scanned, necessitating restarting library scan monitor.
+* Improved library scan status reporting via SPL Controller (Shift+R) by announcing scan count if scan is indeed happening.
+* In studio Demo, when registration screen appears when starting Studio, commands such as remaining time for a track will no longer cause NVDA to do nothing, play error tones, or give wrong information. An error message will be announced instead. Commands such as these will require Studio's main window handle to be present.
+* Initial support for StationPlaylist Creator.
+* Added a new command in SPL Controller layer to announce Studio status such as track playback and microphone status (Q).
+
+## Version 17.03
+
+* NVDA will no longer appear to do anything or play an error tone when switching to a time-based broadcast profile.
+* Updated translations.
+
+## Version 17.01/15.5-LTS
+
+Note: 17.01.1/15.5A-LTS replaces 17.01 due to changes to location of new add-on files.
+
+* 17.01.1/15.5A-LTS: Changed where updates are downloaded from for long-term support releases. Installing this version is mandatory.
+* Improved responsiveness and reliability when using the add-on to switch to Studio, either using focus to Studio command from other programs or when an encoder is connected and NVDA is told to switch to Studio when this happens. If Studio is minimized, Studio window will be shown as unavailable. If so, restore Studio window from system tray.
+* If editing carts while Cart Explorer is active, it is no longer necessary to reenter Cart Explorer to view updated cart assignments when Cart Edit mode is turned off. Consequently, Cart Explorer reentry message is no longer announced.
+* In add-on 15.5-LTS, corrected user interface presentation for SPL add-on settings dialog.
+
+## Version 16.12.1
+
+* Corrected user interface presentation for SPL add-on settings dialog.
+* Updated translations.
+
+## Version 16.12/15.4-LTS
+
+* More work on supporting Studio 5.20, including announcing cart insert mode status (if turned on) from SPL Assistant layer (T).
+* Cart edit/insert mode toggle is no longer affected by message verbosity nor status announcement type settings (this status will always be announced via speech and/or braille).
+* It is no longer possible to add comments to timed break notes.
+* Support for Track Tool 5.20, including fixed an issue where wrong information is announced when using Columns Explorer commands to announce column information.
+
+## Version 16.11/15.3-LTS
+
+* Initial support for StationPlaylist Studio 5.20, including improved responsiveness when obtaining status information such as automation status via SPL Assistant layer.
+* Fixed issues related to searching for tracks and interacting with them, including inability to check or uncheck place marker track or a track found via time range finder dialog.
+* Column announcement order will no longer revert to default order after changing it.
+* 16.11: If broadcast profiles have errors, error dialog will no longer fail to show up.
+
+## Version 16.10.1/15.2-LTS
+
+* You can now interact with the track that was found via Track Finder (Control+NVDA+F) such as checking it for playback.
+* Updated translations.
 
 ## Version 8.0/16.10/15.0-LTS
 
