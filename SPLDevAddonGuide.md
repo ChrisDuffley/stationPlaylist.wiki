@@ -955,9 +955,10 @@ Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.0 to 15.14 (January 2014-April 2018).
-* Studio 5.1x: Add-on 3.2 to 18.09.x (November 2014-December 2019 at the earliest).
+* Studio 5.1x: Add-on 3.2 to 18.09.13 (November 2014-December 2019).
 * Studio 5.20: Add-on 16.11 to a future LTS (November 2016-December 2020 at the earliest).
 * Studio 5.3x: Add-on 17.11 to a future LTS (November 2017 to December 2022 at the earliest).
+* Studio 5.4x: Add-on 19.11 to a future LTS (November 2019 to December 2022 at the earliest).
 
 Note: the schedule above is subject to change.
 
