@@ -1,6 +1,6 @@
 # StationPlaylist Add-on Guide
 
-Revision: November 2019 for StationPlaylist add-on 19.11
+Revision: January 2020 for StationPlaylist add-on 20.01
 
 Author: Joseph Lee
 
@@ -64,19 +64,11 @@ StationPlaylist add-on requires the following:
 * Optional: an evaluation or registered copy of StationPlaylist Creator and/or StationPlaylist Streamer, version 5.20 or later.
 * Optional: an evaluation or registered copy of SAM Encoders.
 * Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
-* NVDA 2019.1 or later. Certain features will require later versions of NVDA.
+* NVDA 2019.3 or later. Certain features will require later versions of NVDA.
 
 ### About version numbers
 
 Until 2016, add-on versions were identified by major.minor. This has changed in late 2016 so versions are now identified by year.month.revision. For long-term support versions, year.month will correspond to the LTS release date (e.g. 16.10.4-lts).
-
-### Differences between stable and 18.09-LTS releases
-
-Most features are same across stable and 18.09-LTS releases. Some notable differences include:
-
-* 18.09-LTS supports Studio 5.10 and later, whereas stable versions support 5.20 and later.
-* 18.09-LTS is powered by a hybrid of Python 2 and 3, whereas stable releases will be powered strictly by Python 3.
-* Some settings in add-on settings dialog are shown differently depending on version in use.
 
 ## Obtaining, installing and updating the add-on
 
@@ -100,7 +92,8 @@ Notes:
 6. Downgrading from add-on 6.0 or later to an earlier version will cause broadcast profiles to be lost.
 7. You cannot go back to an earlier version of an add-on after installing add-on 7.0 or later due to configuration format change.
 8. If using NvDA 2016.1 or later, you need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks. A reminder dialog will be shown after installing add-on 6.3 or later (you can tell NVDA to suppress this reminder dialog).
-9. Installing the add-on on a computer running an unsupported version of Studio is not supported.
+9. After installing NVDA 2019.3 and add-on 20.01, you cannot go back to an earlier NvDA and add-on releases due to vast differences between Python 2 and 3 sufficient enough to cause the add-on to no longer work.
+10. Installing the add-on on a computer running an unsupported version of Studio is not supported.
 
 ### Updating Studio add-on
 
@@ -774,6 +767,20 @@ In version 2.0 and later, some commands were removed. You can get them back by a
 * Announcing metadata streaming status.
 * Opening a dialog to quickly toggle metadata streaming.
 * Obtaining playlist snapshots.
+
+Q. Is Studio add-on compatible with Python 3?
+
+Yes since 2018.
+
+Q. I installed NVDA 2019.3 and Studio add-on 20.01. Can I downgrade to an earlier release?
+
+No. NVDA 2019.3 and Studio add-on 20.01 are strictly Python 3 releases. There are vast differences between Python 2 (earlier) and Python 3 (later) releases of NVDA and this add-on that will cause various add-on features to not work correctly after downgrading.
+
+The affected features are:
+
+* Add-on settings and broadcast profile management.
+* Track comments.
+* Support for Track Tool and Creator.
 
 Q. Can I use SPL Assistant commands from Studio windows other than playlist viewer?
 
