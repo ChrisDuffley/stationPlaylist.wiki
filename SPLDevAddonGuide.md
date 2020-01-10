@@ -1,6 +1,6 @@
 # StationPlaylist development version Add-on Guide
 
-Revision: January 2020 for StationPlaylist add-on 20.01
+Revision: January 2020 for StationPlaylist add-on 20.02
 
 Author: Joseph Lee
 
@@ -49,7 +49,7 @@ And so much more.
 
 In addition to StationPlaylist Studio, this add-on comes with support for the following:
 
-* StationPlaylist Creator
+* StationPlaylist Creator (including Playlist Editor)
 * Track Tool
 * StationPlaylist Streamer
 * SAM Encoders
@@ -504,7 +504,7 @@ Following are the information you can query regarding a track in Track Tool:
 * Control+NVDA+9: Album
 * Control+NVDA+0: CD code for this track.
 
-#### StationPlaylist Creator
+#### StationPlaylist Creator and Playlist Editor
 
 Similar to Track Tool, after loading a playlist or tracks with a given category, you can use table navigation commands (Control+Alt+left/right arrow/Home/End keys) to review items in a track, or use Columns Explorer to review data from a specific column.
 
@@ -520,6 +520,25 @@ Following are the information you can query regarding a track in SPL Creator:
 * Control+NVDA+8: Last scheduled date and time.
 * Control+NVDA+9: How many times the track was played in the last 7 days.
 * Control+NVDA+0: Date restriction.
+
+Following are the information you can query regarding a track in SPL Creator's Playlist Editor:
+
+* Control+NVDA+1: Artist.
+* Control+NVDA+2: Track title.
+* Control+NVDA+3: Duration of the selected track.
+* Control+NVDA+4: Length of the intro.
+* Control+NVDA+5: Length of the outro.
+* Control+NVDA+6: Segue.
+* Control+NVDA+7: Category.
+* Control+NVDA+8: Filename (unavailable in Creator 5.31 and earlier).
+* Control+NVDA+9 and Control+NVDA+0: unavailable.
+
+In addition, Playlist Editor includes the following commands:
+
+* Alt+NVDA+1: Date and time for the playlist.
+* Alt+NVDA+2: Duration of the playlist.
+* Alt+NVDA+3: Date and time for when the selected track is scheduled to play.
+]* Alt+NVDA+4: Playlist category and rotation.
 
 ## Studio add-on preferences
 
