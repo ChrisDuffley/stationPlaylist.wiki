@@ -613,9 +613,11 @@ For example, if NVDA is told to announce title and artist (in that specific orde
 
 #### Track Columns Explorer: Retrieve information from specific columns
 
-In add-on 7.0, it became possible to let NVDA announce information from specific columns. This is done by letting NVDA assign SPL Assistant, 1 through 0 (6 for Studio 5.0x) to a function to obtain information from specific column (slot); add-on 8.0 changes these commands to use Control+NVDA+number row. This is called Track Columns Explorer (usually termed Coloumns Explorer).
+In add-on 7.0, it became possible to let NVDA announce information from specific columns. This is done by letting NVDA assign SPL Assistant, 1 through 0 (6 for Studio 5.0x) to a function to obtain information from specific column (slot); add-on 8.0 changed these commands to use Control+NVDA+number row. This is called Track Columns Explorer (usually termed Coloumns Explorer).
 
-In addition to using column retriever routine in Track Dial, Columns Explorer needs to know Studio version in use, as Studio 5.1x shows columns not found in Studio 5.0x (this is checked when entering SPL Assistant as discussed later). Once column slots are defined, Columns Explorer performs the following:
+In addition to using column retriever routine in Track Dial, Columns Explorer needs to know Studio version in use, as Studio 5.1x shows columns not found in Studio 5.0x (this is checked when entering SPL Assistant as discussed later). In addition, since not all track items expose more than ten columns or column slots cannot be configured for some items (notably Creator's Playlist Editor), Columns Exploer needs to know how many columns can be retrieved and take action if no column slot can be defined.
+
+Once column slots are defined (for items allowing configuring column slots, which are Studio's Playlist Viewer, Track Tool, and Creator's main tracks list, Columns Explorer performs the following:
 
 1. Checks if you are indeed focused on a track item, and if not, it'll say "not a track".
 2. Consults a list of column slots and locates corresponding column index for the slot in question.
@@ -624,6 +626,10 @@ In addition to using column retriever routine in Track Dial, Columns Explorer ne
 ##### Optimization bonus: I've rearranged columns in studio 5.10...
 
 Due to different control data structure in use, one can rearrange columns in Studio 5.10 and later. But how does NVDA know exactly which column is which? This is thanks to the fact that internal column position doesn't change. When you rearrange columns, you are changing the way columns are presented on screen. When column retriever function (described above) is invoked, Studio returns column content for a column index regardless of where this column is located on screen. Not only this makes Columns Explorer simpler to implement, it allows Track Dial to track (after manual intervention) column presentation changes on screen.
+
+##### What about items where column slots cannot be configured?
+
+For items other than Studio's Playlist Viewer, Track Tool, and Creator's main tracks list, Columns Explorer slots cannot be configured (hence absence of "exploreColumns" property, notably in Creator's Playlist Editor in add-on 20.02). If so, Columns Explorer will resort to displaying data for columns shown in display order (as it appears on screen). As a bonus, if a track item does not show more than ten columns, Columns Explorer will announce an error message if current column position is out of bounds (beyond column count for the track item). These were done in order to support Playlsit Editor properly as track items in there only shows eight columns.
 
 #### Column Search: Finding text in specific columns
 
