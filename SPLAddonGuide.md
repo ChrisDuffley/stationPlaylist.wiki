@@ -1,6 +1,6 @@
 # StationPlaylist Add-on Guide
 
-Revision: February 2020 for StationPlaylist add-on 20.02
+Revision: February 2020 for StationPlaylist add-on 20.03
 
 Author: Joseph Lee
 
@@ -571,7 +571,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 	* Include column headers when announcing track information (enabled by default): if turned on, column header text will be announced along with column content. see column announcement section for details.
 * Columns explorer: The three buttons in this category opens dialogs where you can configure columns explorer slots when you use Studio, Track Tool, or SPL Creator. See Columns Explorer section for details.
 * Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including which columns to include and column order. See Playlist Transcripts section for details.
-* Status announcement: this category contains four checkboxes and a combo box to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track. It also includes a combo box to configure announcement of name of the playing track (default is automatic; select between automatic (announced at all times), while using other programs and off (not announced)).
+* Status announcement: this category contains four checkboxes to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track.
 * Advanced: This category allows you to configure various advanced options. These include:
 	* Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
 	* Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
@@ -710,7 +710,7 @@ StationPlaylist add-on supports various stream encoders, including SAM Encoder f
 When you use stream encoders with NVDA, the following commands can be used from the encoder window:
 
 * F9: Connect to a streaming server (for example, SHOUTcast). NVDA announces "connecting", followed by either a beep when connected or error messages (if any). If you tell NvDA to switch to Studio or play the first selected track after connecting, NvDA will switch to Studio window or play the first track when connected to the streaming server, respectively.
-* F10 (SAM encoder only): Disconnect from a streaming server (NVDA will announce, "disconnecting"). If you are using SPL encoder, from the encoders list, press Shift+TAB until you reach "disconnect" button and press ENTER.
+* F10 (SAM encoder only): Disconnect from a streaming server (NVDA will announce, "disconnecting"). If you are using SPL or AltaCast encoders, from the encoders list, press Shift+TAB until you reach "disconnect" button and press ENTER.
 * Control+F9/Control+F10 (SAM encoder only): Connect or disconnect all encoders, respectively.
 * F11: Sets whether NVDA will switch to Studio window when the selected encoder is connected.
 * Shift+F11: Sets whether Studio will play the first selected track when the selected encoder is connected.
@@ -754,6 +754,7 @@ The encoder settings dialog is used to centralize various commands used to confi
 * Play first track when connected (off by default).
 * Background monitor (off by default).
 * Play connection tone (on by default).
+* Announce connection status until encoder connects (on by default).
 
 These settings will be saved across sessions.
 

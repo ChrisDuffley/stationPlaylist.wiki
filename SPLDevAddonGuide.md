@@ -712,7 +712,7 @@ StationPlaylist add-on supports various stream encoders, including SAM Encoder f
 When you use stream encoders with NVDA, the following commands can be used from the encoder window:
 
 * F9: Connect to a streaming server (for example, SHOUTcast). NVDA announces "connecting", followed by either a beep when connected or error messages (if any). If you tell NvDA to switch to Studio or play the first selected track after connecting, NvDA will switch to Studio window or play the first track when connected to the streaming server, respectively.
-* F10 (SAM encoder only): Disconnect from a streaming server (NVDA will announce, "disconnecting"). If you are using SPL encoder, from the encoders list, press Shift+TAB until you reach "disconnect" button and press ENTER.
+* F10 (SAM encoder only): Disconnect from a streaming server (NVDA will announce, "disconnecting"). If you are using SPL or AltaCast encoders, from the encoders list, press Shift+TAB until you reach "disconnect" button and press ENTER.
 * Control+F9/Control+F10 (SAM encoder only): Connect or disconnect all encoders, respectively.
 * F11: Sets whether NVDA will switch to Studio window when the selected encoder is connected.
 * Shift+F11: Sets whether Studio will play the first selected track when the selected encoder is connected.
@@ -756,6 +756,7 @@ The encoder settings dialog is used to centralize various commands used to confi
 * Play first track when connected (off by default).
 * Background monitor (off by default).
 * Play connection tone (on by default).
+* Announce connection status until encoder connects (on by default).
 
 These settings will be saved across sessions.
 
