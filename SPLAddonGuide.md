@@ -747,14 +747,14 @@ For SPL and AltaCast Encoders:
 
 ### Encoder settings
 
-The encoder settings dialog is used to centralize various commands used to configure encoder preferences. The available settings are as follows:
+The encoder settings dialog is used to bring together various commands used to configure encoder preferences. The available settings are as follows:
 
-* Stream label: Enter the label for this encoder.
-* Focus to Studio when connected (off by default).
-* Play first track when connected (off by default).
-* Background monitor (off by default).
-* Play connection tone (on by default).
-* Announce connection status until encoder connects (on by default).
+* Stream label: Enter the label for this encoder. If blank, stream label associated with the encoder will be removed.
+* Focus to Studio when connected (off by default): if enabled, Studio window will be focused when the selected encoder is connected.
+* Play first track when connected (off by default): if enabled, NVDA will play the first selected track from Studio when the selected encoder connects.
+* Background monitor (off by default): if enabled, NVDA will monitor connection status changes for the selected encoder from anywhere.
+* Play connection tone (on by default): if enabled, NVDA will play connection tone until the selected encoder connects.
+* Announce connection status until encoder connects (on by default): if enabled, NVDA will announce connection attempt messages until the selected encoder actually connects. If disabled, NVDA will stop when an error is encountered while connecting to a streaming server.
 
 These settings will be saved across sessions.
 
