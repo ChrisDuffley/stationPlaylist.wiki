@@ -39,7 +39,7 @@ StationPlaylist add-on for NvDA contains following features to support Studio an
 * A handy alarm to let you know your microphone has been turned on for a while.
 * A central configuration dialog to configure various add-on settings.
 * Customize NVDA's behavior on a per show basis via broadcast profiles.
-* Switch between broadcast profiles instantly or let NvDA activate a specific profile before a show begins.
+* Switch between broadcast profiles instantly.
 * Ability to switch to SPL Studio from any program.
 * Assisting with broadcasting via support for Spatial Audio's SAM encoder and StationPlaylist's own SPL encoder and others.
 
@@ -158,7 +158,7 @@ You can use NvDA's table navigation commands to move between columns such as art
 
 #### Columns Explorer
 
-Another way to review track columns is telling NVDA which columns you'd like to obtain information from. This is called Columns Explorer and is activated when you press SPL Assistant, followed by a key from the number row (more on SPL Assistant layer below). Alternatively, press Control+NVDA+number row commands to review data for individual columns.
+Another way to review track columns is telling NVDA which columns you'd like to obtain information from. This is called Columns Explorer and is activated when you press Control+NVDA+number row when focused on a track.
 
 By default, the following columns or slots are defined:
 
@@ -548,7 +548,6 @@ When add-on settings opens, a list of settings categories will be shown on the l
 
 Most of the settings in this dialog were discussed throughout the add-on guide. Here is a complete list of available settings and their options:
 
-* Broadcast profiles and associated controls (unless disabled via command-line switches): See next section on profiles.
 * General add-on settings: home to a number of general options, including:
 	* Beep for status announcements (unchecked by default): See status announcement section. Status messages can be announced as beeps or words when this option is checked or unchecked, respectively.
 	* Message verbosity (beginner by default): See message verbosity section for more details and an entry in frequently asked questions for a complete list of messages that'll be affected by this setting.
@@ -585,11 +584,10 @@ Notes:
 
 * You can use this dialog to reset add-on settings and other data to default values (applied to all profiles). To do this, ggo to Reset category, select Reset settings button, check the checkboxes for various data items (instant switch flag, time-based profiles, encoder settings and track comments), then answer yes when prompted. If no checkboxes are checked, only add-on settings will be returned to defaults. The add-on configuration dialog will close automatically once default settings are applied.
 * If you attempt to reset settings while an instant switch profile or a time-based profile is active, you'll be asked to confirm once more. If you say "no", settings won't return to defaults.
-* If you select Apply and NVDA notices that the selected broadcast profile is not the active one, NVDA will ask if you wish to apply current settings to the profile currently selected from broadcast profiles list.
 
 ## Broadcast profiles
 
-Note: the following section isn't applicable if broadcast profiles are disabled via command-line switches (see FAQ's).
+Note: the following section isn't applicable if broadcast profiles are disabled via command-line switches (see FAQ's), and time-based broadcast profile feature is deprecated and will be removed in a future release.
 
 In a recent version of NVDA, a feature was added to let you customize NvDA settings to be applied while using a program or during say all. This is called "configuration profiles". By default, you would use normal configuration, and you can create new profiles to be used anywhere or when using an app. Consult NVDA's user guide on configuration profiles.
 
@@ -610,9 +608,10 @@ As of add-on 18.09, the following settings can be stored in profiles:
 * Include column headers when announcing track information.
 * Metadata streaming URL's.
 
-Broadcast profiles are managed from Studio add-on settings dialog. Profile-related controls are as follows:
+Broadcast profiles are managed from SPL broadcast profiles dialog, accessed by pressing Alt+NVDA+P. Profile-related controls are as follows:
 
 * Broadcast profile: Lists currently loaded profiles. By default, normal profile is in use (top of the list), with the active profile selected by default. For each profile, a flag will be shown alongside the profile name denoting current profile status, such as whether this profile is the currently active profile. See the next list for more information.
+* Activate: activates the selected profile. Alternatively, pressing Enter from broadcast profile list will activate this button. This button will show up if the selected profile is different from the active profile.
 * New: Allows you to create a brand new broadcast profile with default profile-specific settings applied. Profiles are saved into a folder in the add-on folder.
 * Copy: Allows you to create a new profile using settings from an existing profile.
 * Rename: Lets you rename a profile (not availible for normal profile).
@@ -648,7 +647,7 @@ Note: You cannot rename or delete the normal profile.
 The triggers dialog is used to configure profile switching settings. The following controls are available:
 
 * This is an instant switch profile (checked if this is the case): If you need to use a profile during a show (especially when you don't know the duration of this show), it is best to define the show profile as instant switch profile. Once defined, you can press SPL Assistant, F12 to switch between current and show profile.
-* This is a time-based switch profile (checked if this is the case): If you would like a profile to become active at a certain date and time, you can define a profile as a time-based profile. After checking this box, select the switch day(s) and specify when this profile should become active with an optional duration in minutes.
+* This is a time-based switch profile (checked if this is the case, deprecated): If you would like a profile to become active at a certain date and time, you can define a profile as a time-based profile. After checking this box, select the switch day(s) and specify when this profile should become active with an optional duration in minutes.
 
 Notes:
 
