@@ -874,11 +874,16 @@ Yes. You can perform the following commands or select the appropriate item from 
 * Reload saved settings from disk: press Control+NVDA+R once to reload saved settings, including Studio add-on settings.
 * Reset settings to defaults: press Control+NVDA+R three times quickly to reset settings to defaults.
 
+Q. Can I save and reset encoder settings by pressing save and reset commands?
+
+Yes as long as an encoder is in use. You can save and reset encoder settings - no reload. Note that when resetting settings, any background monitoring announcements will be stopped.
+
 Q. Besides reloading saved settings versus resetting settings to defaults, what are some things to be aware of when pressing Control+NVDA+R once or three times?
 
 1. If you are using a broadcast profile other than normal profile, reloading saved settings won't change the active profile, whereas resetting settings will switch you to normal profile.
 2. Metadata streaming settings won't be affected, but the settings applied may show different values as opposed to what is happening on air.
 3. If you are using a different sound card via a manually activated NVDA configuration profile, the default sound card you've configured from normal configuration will become active.
+4. If you ask NVDA to monitor connection status for an encoder in the background, pressing Control+NVDA+R three times will stop this process.
 
 Q. Are there times when I should not press Control+NVDA+R three times to reset Studio settings?
 
@@ -940,6 +945,17 @@ Q. How can I monitor all encoders when connecting all of them at once by pressin
 Prior to 2016: move through the encoders and press F9. Note that you should not set any encoder to trigger NVDA to focus to Studio when connected. Instead, please set one of the encoders to trigger Studio to play the first track when connected.
 
 2016 and later: press Control+F9. Note that one of the streams should be set so Studio can start playback once connected.
+
+Q. I wish to designate an encoder as an archive encoder. What encoder settings should I use?
+
+For best experience, configure archiver encoder from NVDA side (via encoder settings dialog or Alt+NVDA+number row 0) as follows:
+
+* Stream label: it should be memorable that allows you to identify it as an archive encoder.
+* Focus to Studio when connected: no
+* Play first track when connected: no
+* Monitor connection status in the background: no
+* Play connection tone: no
+* Announce connection status until connected: no
 
 Q. Playback volume is lowered in Studio whenever NVDA speaks.
 
