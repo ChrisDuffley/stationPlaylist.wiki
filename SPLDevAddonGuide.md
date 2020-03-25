@@ -1,6 +1,6 @@
 # StationPlaylist development version Add-on Guide
 
-Revision: March 2020 for StationPlaylist add-on 20.04
+Revision: April 2020 for StationPlaylist add-on 20.05
 
 Author: Joseph Lee
 
@@ -357,16 +357,21 @@ There are two verbosity levels to choose from:
 
 Note: If you set status announcement to beeps, you'll hear a longer tone when verbosity is set to beginner, and a short tone will be played otherwise (exceptions include microphone alarm). Also, cart edit/insert mode toggle isn't affected.
 
-#### Track time alarms
+#### Track and microphone alarms
 
-You can ask NVDA to either play a beep, announce a warning or do both when end of track (outro) or intro is approaching. By default, NVDA will play a beep when five seconds are left on the outro and intro.
+You can ask NvDA to alert you when a track is ending, end of track intro is approaching, or when microphone is on. The first two are collectively known as "track alarms" and the third is microphone alarm.
 
-To adjust the alarm value or to disable them, press Alt+NVDA+1 or Alt+NVDA+2 to open end of track or song intro alarm dialogs, respectively. From here you can adjust:
+You can ask NVDA to either play a beep, announce a warning or do both when end of track (outro) or intro is approaching. By default, NVDA will play a beep when five seconds are left on the outro and intro. In contrast, microphone alarm is useful when you wish to know if a microphone is active. you can ask NVDA to play a beep once when the microphone is turned on, or play a periodic reminder as long as microphone is active, with NvDA set to never do this by default.
 
-* Alarm value: adjust the alarm value by using the arrow keys or entering the new value. Depending on the alarm type, you can adjust the value between 1 and maximum (59 for end of track, 9 for song intro).
-* Enable/disable alarms: check the box to have NVDA notify you when end of track or song intro are approaching (check to enable).
+To configure these three alarms, press Alt+NVDA+1 to open Alarms settings category in SPL add-on settings screen. From here you can configure:
 
-Note: these options can be found in add-on settings dialog under Alarms Center. Values entered into the alarm dialogs and/or add-on settings dialog/Alarms Center will be saved to the currently active broadcast profile (see broadcast profiles section for more details about this).
+* Track outro alarm toggle and alarm value in seconds: by default NVDA will notify you five seconds prior to end of a track. You can configure this value between 1 and 59 seconds, or turn this off by unchecking "notify end of track alarm" checkbox.
+* Track intro alarm toggle and alarm value in seconds: by default, five seconds before end of track intros, NvDA will play a beep to let you know of this fact. You can configure this value between 1 and 9 seconds, or turn this off by unchecking "notify song ramp alarm" checkbox.
+* Microphone alarm: this option will let NVDA play a beep when microphone is turned on. By default, NVDA will not do this (value is 0). You can configure this between 0 (off) and 60 seconds.
+* Microphone alarm inverval: in addition to playing microphone alarm, NVDA can notify you periodically if microphone is active. You can configure this between 0 (off by default) and 7200 seconds (two hours). If microphone alarm is off, alarm interval will be disabled.
+* Alarm notification (beep by default): NVDA can announce end of track and song intro alarms using beeps, a message, or both.
+
+Note: alarm settings are saved to the active broadcast profile. See broadcast profiles section for details.
 
 #### Braille Timer
 
@@ -446,12 +451,6 @@ Hint: If you set status announcement to beeps, NVDA will play a high and low ton
 
 Note: to monitor the progress of a library scan from insert tracks window, do not move away from Insert Tracks dialog until the scan is complete. This does not apply if you start library scan monitoring via Studio Options dialog method, as NVDA will announce scan progress from any program including from within Studio. Also, if library scan progress is set to scan count, you may hear repeats. Don't worry - this is the case when it takes a long time to perform library scans.
 
-#### Microphone alarm
-
-When you are interviewing someone or talk during your show, you may forget that you have your microphone turned on and find out that you are speaking while the next song is playing. Just in case you forget to turn off your microphone, NVDA will let you know via a sound that your microphone has been active for a while. To configure the microphone alarm (often shortened to mic alarm), press Alt+NVDA+4, then type how many seconds should NVDA wait before alerting you about your microphone status. To turn this off, enter value of zero (0). This setting is permanent and is turned off by default.
-
-You can also ask NVDA to give you periodic notifications about microphone being on. This can be configured from microphone alarm dialog (between 0 and 60 seconds, with 0 being announce once). See add-on settings section for details.
-
 #### Weather and temperature
 
 You can ask Studio to show you temperature and weather information for your local area. Once this is configured, from SPL Assistant, press W. Alternatively, assign a command to announce weather and temperature without invoking SPL Assistant.
@@ -474,8 +473,7 @@ If you have NVDA 2012.3 or later and add-on 5.0 or later installed on a touchscr
 
 The commands in SPL mode are as follows:
 
-* Two finger flick right: open end of track alarm dialog.
-* Two finger flick left: open intro alarm dialog.
+* Two finger flick left: open alarms settings.
 * Two finger flick up: announces broadcaster time.
 * Two finger flick down: announces remaining time for the currently playing track.
 
@@ -560,7 +558,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 	* Notify when located at top or bottom of playlist viewer (enabled by default): If this is turned on, a beep will be heard when you are at the top or bottom of the playlist.
 	* Play a sound when listener requests arrive (enabled by default): if checked, NVDA will play a beep to indicate request arrival. See listener requests section for details.
 * Alarms: This category allows you to configure various alarm options, including:
-	* Track outro, intro alarms and notification toggle, microphone alarm and interval. See track alarms and microphone alarm section for details.
+	* Track outro, intro alarms and notification toggle, microphone alarm and interval. See track and microphone alarms section for details.
 	* Alarm notification (beep by default): Selects alarm notification type. You can select from beep only, message only or both. See alarms section for more details.
 * Playlist snapshots: select this category to configure information to be gathered when you issue playlist snapshots command. See playlist snapshots section for details.
 * Metadata streaming: includes options for metadata streaming such as:
