@@ -1,6 +1,6 @@
 # StationPlaylist Add-on Guide
 
-Revision: March 2020 for StationPlaylist add-on 20.04
+Revision: April 2020 for StationPlaylist add-on 20.04
 
 Author: Joseph Lee
 
@@ -364,7 +364,7 @@ To adjust the alarm value or to disable them, press Alt+NVDA+1 or Alt+NVDA+2 to 
 * Alarm value: adjust the alarm value by using the arrow keys or entering the new value. Depending on the alarm type, you can adjust the value between 1 and maximum (59 for end of track, 9 for song intro).
 * Enable/disable alarms: check the box to have NVDA notify you when end of track or song intro are approaching (check to enable).
 
-Note: these options can be found in add-on settings dialog under Alarms Center. Values entered into the alarm dialogs and/or add-on settings dialog/Alarms Center will be saved to the currently active broadcast profile (see broadcast profiles section for more details about this).
+Note: these options can be found in add-on settings dialog under Alarms panel. Values entered into the alarm dialogs and/or add-on settings dialog/Alarms panel will be saved to the currently active broadcast profile (see broadcast profiles section for more details about this).
 
 #### Braille Timer
 
