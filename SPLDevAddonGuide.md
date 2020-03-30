@@ -459,7 +459,7 @@ You can ask Studio to show you temperature and weather information for your loca
 
 You can ask Studio to use up to five streams to stream track metadata. These include the DSP encoder address and up to four additional URL's, and NvDA can be told to announce if metadata streaming is enabled and connect to predefined servers if any.
 
-To configure when NVDA should announce metadata streaming status and connect to these servers, open add-on settings and select an option from metadata streaming notification and connection combo box. You can choose between off (not announced and connected), startup (connected and announced when Studio starts) and when switching to an instant switch profile (see instant switch profile section for more details).
+# To configure when NVDA should announce metadata streaming status and connect to these servers, open add-on settings, select metadata streaming category, and select an option from metadata streaming notification and connection combo box. You can choose between off (not announced and connected), startup (connected and announced when Studio starts) and when switching to an instant switch profile (see instant switch profile section for more details).
 
 To configure which streams should be enabled, go to manage metadata streaming, then check the boxes for streams you wish to connect.
 
