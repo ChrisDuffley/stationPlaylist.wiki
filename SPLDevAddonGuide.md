@@ -459,7 +459,7 @@ You can ask Studio to show you temperature and weather information for your loca
 
 You can ask Studio to use up to five streams to stream track metadata. These include the DSP encoder address and up to four additional URL's, and NvDA can be told to announce if metadata streaming is enabled and connect to predefined servers if any.
 
-# To configure when NVDA should announce metadata streaming status and connect to these servers, open add-on settings, select metadata streaming category, and select an option from metadata streaming notification and connection combo box. You can choose between off (not announced and connected), startup (connected and announced when Studio starts) and when switching to an instant switch profile (see instant switch profile section for more details).
+To configure when NVDA should announce metadata streaming status and connect to these servers, open add-on settings, select metadata streaming category, and select an option from metadata streaming notification and connection combo box. You can choose between off (not announced and connected), startup (connected and announced when Studio starts) and when switching to an instant switch profile (see instant switch profile section for more details).
 
 To configure which streams should be enabled, go to manage metadata streaming, then check the boxes for streams you wish to connect.
 
@@ -589,11 +589,11 @@ Note: the following section isn't applicable if broadcast profiles are disabled 
 
 In a recent version of NVDA, a feature was added to let you customize NvDA settings to be applied while using a program or during say all. This is called "configuration profiles". By default, you would use normal configuration, and you can create new profiles to be used anywhere or when using an app. Consult NVDA's user guide on configuration profiles.
 
-StationPlaylist add-on takes this one step further. If you host multiple shows, you can ask NVDA to honor your Studio add-on preferences for the duration of a particular show. This is achieved via broadcast profiles, a collection of settings to be applied in a given moment upon request.
+StationPlaylist add-on takes this one step further. If you host multiple shows, you can ask NVDA to honor your Studio add-on preferences while broadcasting a particular show. This is achieved via broadcast profiles, a collection of settings to be applied in a given moment upon request.
 
 So far, we've dealt with only one profile: normal profile. By default, NVDA uses default broadcast profile when adjusting settings. You can then use this profile to create new profiles based on this profile, or create a new profile with default settings applied.
 
-As of add-on 18.09, the following settings can be stored in profiles:
+As of add-on 20.04, the following settings can be stored in profiles:
 
 * End of track notification toggle.
 * End of track alarm.
@@ -615,13 +615,13 @@ Broadcast profiles are managed from SPL broadcast profiles dialog, accessed by p
 * Rename: Lets you rename a profile (not availible for normal profile).
 * Delete: Deletes a profile (say "yes" when prompted; you cannot delete the normal profile).
 * Triggers: Configure profile activation and other settings. See the triggers dialog section for details.
-* Countdown timer until switching profiles (15 seconds by default): This is used to let NVDA announce seconds until a time-based profile is activated (see time-based profile switching section for more information).
+* Countdown timer until switching profiles (15 seconds by default, deprecated): This is used to let NVDA announce seconds until a time-based profile is activated (see time-based profile switching section for more information).
 
 The possible profile flags are:
 
 * Active: The selected profile is the active profile. This is set regardless of whether this profile became active when instant profile switching was invoked (see below).
 * Instant switch: The selected profile is set as the instant switch profile (see instant switch profile for details).
-* Time-based: At a specific date and time, NVDA will switch to the selected profile automatically. Just before this happens, NVDA will run a countdown timer to let you know that profile switching will take place.
+* Time-based (deprecated): At a specific date and time, NVDA will switch to the selected profile automatically. Just before this happens, NVDA will run a countdown timer to let you know that profile switching will take place.
 
 Note: Multiple flags can be set on certain profiles.
 
