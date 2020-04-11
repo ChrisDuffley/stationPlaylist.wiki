@@ -372,7 +372,7 @@ To configure these three alarms, press Alt+NVDA+1 to open Alarms settings catego
 * Track outro alarm toggle and alarm value in seconds: by default NVDA will notify you five seconds prior to end of a track. You can configure this value between 1 and 59 seconds, or turn this off by unchecking "notify end of track alarm" checkbox.
 * Track intro alarm toggle and alarm value in seconds: by default, five seconds before end of track intros, NvDA will play a beep to let you know of this fact. You can configure this value between 1 and 9 seconds, or turn this off by unchecking "notify song ramp alarm" checkbox.
 * Microphone alarm: this option will let NVDA play a beep when microphone is turned on. By default, NVDA will not do this (value is 0). You can configure this between 0 (off) and 60 seconds.
-* Microphone alarm inverval: in addition to playing microphone alarm, NVDA can notify you periodically if microphone is active. You can configure this between 0 (off by default) and 7200 seconds (two hours). If microphone alarm is off, alarm interval will be disabled.
+* Microphone alarm interval: in addition to playing microphone alarm, NVDA can notify you periodically if microphone is active. You can configure this between 0 (off by default) and 7200 seconds (two hours). If microphone alarm is off, alarm interval will be disabled.
 * Alarm notification (beep by default): NVDA can announce end of track and song intro alarms using beeps, a message, or both.
 
 Note: alarm settings are saved to the active broadcast profile. See broadcast profiles section for details.
