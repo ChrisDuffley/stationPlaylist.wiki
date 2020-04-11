@@ -1,6 +1,6 @@
 # StationPlaylist Add-on Guide
 
-Revision: April 2020 for StationPlaylist add-on 20.04
+Revision: April 2020 for StationPlaylist add-on 20.04.1
 
 Author: Joseph Lee
 
@@ -49,6 +49,7 @@ In addition to StationPlaylist Studio, this add-on comes with support for the fo
 
 * StationPlaylist Creator (including Playlist Editor)
 * Track Tool
+* Remote VT client
 * StationPlaylist Streamer
 * SAM Encoders
 * SPL Encoders
@@ -62,6 +63,7 @@ StationPlaylist add-on requires the following:
 
 * An evaluation or a registered copy of StationPlaylist Studio 5.20 or later installed on a computer running Windows 7 Service Pack 1 or later.
 * Optional: an evaluation or registered copy of StationPlaylist Creator and/or StationPlaylist Streamer, version 5.20 or later.
+* Optional: Remote VT client
 * Optional: an evaluation or registered copy of SAM Encoders.
 * Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
 * NVDA 2019.3 or later. Certain features will require later versions of NVDA.
@@ -479,9 +481,9 @@ The commands in SPL mode are as follows:
 
 Note: When you switch away from Studio, you'll be placed in object touch mode.
 
-### Track Tool and StationPlaylist Creator
+### Other programs in SPL suite
 
-In addition to StationPlaylist Studio, SPL suite includes Track Tool and Creator. Track Tool is typically used to set intros, define cue positions and so on for a track. Creator is useful if you wish to create advanced playlists such as rotations and more interesting track categories.
+In addition to StationPlaylist Studio, SPL suite includes Track Tool, Creator, and Remote VT client. Track Tool is typically used to set intros, define cue positions and so on for a track. Creator is useful if you wish to create advanced playlists such as rotations and more interesting track categories. Remote VT client is used by broadcasters to manage a station's playlist remotely.
 
 #### Track Tool
 
@@ -502,7 +504,7 @@ Following are the information you can query regarding a track in Track Tool:
 * Control+NVDA+9: Album
 * Control+NVDA+0: CD code for this track.
 
-#### StationPlaylist Creator and Playlist Editor
+#### StationPlaylist Creator
 
 Similar to Track Tool, after loading a playlist or tracks with a given category, you can use table navigation commands (Control+Alt+left/right arrow/Home/End keys) to review items in a track, or use Columns Explorer to review data from a specific column.
 
@@ -519,7 +521,11 @@ Following are the information you can query regarding a track in SPL Creator:
 * Control+NVDA+9: How many times the track was played in the last 7 days.
 * Control+NVDA+0: Date restriction.
 
-Following are the information you can query regarding a track in SPL Creator's Playlist Editor:
+#### Creator Playlist Editor and Remote VT client
+
+Both Creator's playlist editor and Remote VT client lets you manage playlists for a station. The differences are where the station is hosted (local for Creator, remote for VT client), along with ability to record voice tracks for a remote playlist in Remote VT client which affects the length of a playlist.
+
+Following are the information you can query regarding a track in SPL Creator's Playlist Editor and Remote VT client once a remote playlist is loaded:
 
 * Control+NVDA+1: Artist.
 * Control+NVDA+2: Track title.
@@ -531,7 +537,7 @@ Following are the information you can query regarding a track in SPL Creator's P
 * Control+NVDA+8: Filename (unavailable in Creator 5.31 and earlier).
 * Control+NVDA+9 and Control+NVDA+0: unavailable.
 
-In addition, Playlist Editor includes the following commands:
+In addition, Playlist Editor in creator and Remote VT client includes the following commands:
 
 * Alt+NVDA+1: Date and time for the playlist.
 * Alt+NVDA+2: Duration of the playlist.
