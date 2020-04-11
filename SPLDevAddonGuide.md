@@ -280,6 +280,8 @@ Following are SPL Assistant command assignments when Window-Eyes layout is in us
 
 Other SPL Assistant commands described in this guide are same across all layouts.
 
+Note: Window-Eyes command layout is deprecated and will be removed in a future release.
+
 #### Playlist Analyzer
 
 These allow you to obtain information about a loaded playlist, including total running time, top genre, storing playlist data to a file and others. You can perform these functions on an entire playlist or a portion of it.
