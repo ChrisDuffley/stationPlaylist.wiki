@@ -1,6 +1,6 @@
 # StationPlaylist development version Add-on Guide
 
-Revision: April 2020 for StationPlaylist add-on 20.05
+Revision: April 2020 for StationPlaylist add-on 20.06
 
 Author: Joseph Lee
 
@@ -70,10 +70,6 @@ StationPlaylist add-on requires the following:
 * Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
 * NVDA 2019.3 or later. Certain features will require later versions of NVDA.
 
-### About version numbers
-
-Until 2016, add-on versions were identified by major.minor. This has changed in late 2016 so versions are now identified by year.month.revision. For long-term support versions, year.month will correspond to the LTS release date (e.g. 16.10.4-lts).
-
 ## Obtaining, installing and updating the add-on
 
 To download the add-on, click the following link:
@@ -100,8 +96,6 @@ Notes:
 10. Installing the add-on on a computer running an unsupported version of Studio is not supported.
 
 ### Updating Studio add-on
-
-Note: the following information is considered deprecated and is included for historical reasons.
 
 From time to time, the add-on receives updates that include new and changed features, bug fixes and so on. Provided that NVDA lets you update add-ons, you can easily update to new releases by installing Add-on Updater add-on. after installing it, go to NVDA menu, select Tools, and select "check for add-on updates". If there are add-on updates availible and one of them happens to be StationPlaylist, select the entry for StationPlaylist and select "update". Add-on Updater will then download and install add-on updates and ask you to restart once finished.
 
@@ -264,7 +258,7 @@ Note: When the microphone is turned on with or without fade, pressing M from SPL
 
 NVDA isn't the only screen reader with scripts for Studio. There are scripts for JAWS for Windows and Window-Eyes that provides similar functionality to NVDA add-on.
 
-The SPL Assistant layer commands described throughout this guide are the default commands when the add-on is first installed. You can change layer command compatibility by going to Advanced Settings in add-on settings dialog.
+The SPL Assistant layer commands described throughout this guide are the default commands when the add-on is first installed. You can change SPL Assistant command layout between NvDA (default) and JAWS by going to Advanced Settings in add-on settings dialog.
 
 Following are SPL Assistant command assignments when JAWS for Windows layout is active:
 
@@ -272,15 +266,7 @@ Following are SPL Assistant command assignments when JAWS for Windows layout is 
 * L: Listener count.
 * R: Playlist duration.
 
-Following are SPL Assistant command assignments when Window-Eyes layout is in use:
-
-* E: Elapsed time of the currently playing track.
-* G: Metadata streaming status.
-* R: Remaining time for the currently playing track.
-
 Other SPL Assistant commands described in this guide are same across all layouts.
-
-Note: Window-Eyes command layout is deprecated and will be removed in a future release.
 
 #### Playlist Analyzer
 
@@ -589,11 +575,11 @@ After configuring the above settings, select OK from main settings dialog to sav
 Notes:
 
 * You can use this dialog to reset add-on settings and other data to default values (applied to all profiles). To do this, ggo to Reset category, select Reset settings button, check the checkboxes for various data items (instant switch flag, time-based profiles, encoder settings and track comments), then answer yes when prompted. If no checkboxes are checked, only add-on settings will be returned to defaults. The add-on configuration dialog will close automatically once default settings are applied.
-* If you attempt to reset settings while an instant switch profile or a time-based profile is active, you'll be asked to confirm once more. If you say "no", settings won't return to defaults.
+* If you attempt to reset settings while an instant switch profile is active, you'll be asked to confirm once more. If you say "no", settings won't return to defaults.
 
 ## Broadcast profiles
 
-Note: the following section isn't applicable if broadcast profiles are disabled via command-line switches (see FAQ's), and time-based broadcast profile feature is deprecated and will be removed in a future release.
+Note: the following section isn't applicable if broadcast profiles are disabled via command-line switches (see FAQ's).
 
 In a recent version of NVDA, a feature was added to let you customize NvDA settings to be applied while using a program or during say all. This is called "configuration profiles". By default, you would use normal configuration, and you can create new profiles to be used anywhere or when using an app. Consult NVDA's user guide on configuration profiles.
 
@@ -623,13 +609,11 @@ Broadcast profiles are managed from SPL broadcast profiles dialog, accessed by p
 * Rename: Lets you rename a profile (not availible for normal profile).
 * Delete: Deletes a profile (say "yes" when prompted; you cannot delete the normal profile).
 * Triggers: Configure profile activation and other settings. See the triggers dialog section for details.
-* Countdown timer until switching profiles (15 seconds by default, deprecated): This is used to let NVDA announce seconds until a time-based profile is activated (see time-based profile switching section for more information).
 
 The possible profile flags are:
 
 * Active: The selected profile is the active profile. This is set regardless of whether this profile became active when instant profile switching was invoked (see below).
 * Instant switch: The selected profile is set as the instant switch profile (see instant switch profile for details).
-* Time-based (deprecated): At a specific date and time, NVDA will switch to the selected profile automatically. Just before this happens, NVDA will run a countdown timer to let you know that profile switching will take place.
 
 Note: Multiple flags can be set on certain profiles.
 
@@ -653,13 +637,8 @@ Note: You cannot rename or delete the normal profile.
 The triggers dialog is used to configure profile switching settings. The following controls are available:
 
 * This is an instant switch profile (checked if this is the case): If you need to use a profile during a show (especially when you don't know the duration of this show), it is best to define the show profile as instant switch profile. Once defined, you can press SPL Assistant, F12 to switch between current and show profile.
-* This is a time-based switch profile (checked if this is the case, deprecated): If you would like a profile to become active at a certain date and time, you can define a profile as a time-based profile. After checking this box, select the switch day(s) and specify when this profile should become active with an optional duration in minutes.
 
-Notes:
-
-1. If you rename the switch profile, the switch profile setting will carry over to the just renamed profile. If you delete the selected profile, instant switch and time-based switching setting will become undefined.
-2. After specifying switch date and time, NVDA will present an error dialog if another profile is occupying the time slot you've just specified (time slot refers to switch hour and minute plus duration in minutes). For example, if you tell NVDA to switch to an hour-long show profile at 12 noon every day and if another profile has taken this time slot (say, a 12:30 show on Mondays), NVDA will present an error dialog and will let you specify a different switch date and time.
-3. When you start or restart NVDA while Studio is active, NVDA may switch to a time-based profile automatically if current day is the switch day and current time falls within the switch time slot.
+Note: if you rename the switch profile, the switch profile setting will carry over to the just renamed profile. If you delete the selected profile, instant switching setting will become undefined.
 
 ## SPL Controller
 
@@ -795,10 +774,6 @@ In version 2.0 and later, some commands were removed. You can get them back by a
 * Opening a dialog to quickly toggle metadata streaming.
 * Obtaining playlist snapshots.
 
-Q. Is Studio add-on compatible with Python 3?
-
-Yes since 2018.
-
 Q. I installed NVDA 2019.3 and Studio add-on 20.01. Can I downgrade to an earlier release?
 
 No. NVDA 2019.3 and Studio add-on 20.01 are strictly Python 3 releases. There are vast differences between Python 2 (earlier) and Python 3 (later) releases of NVDA and this add-on that will cause various add-on features to not work correctly after downgrading.
@@ -818,10 +793,6 @@ Q. How can I tell NVDA to use a different sound card from the card used for stre
 To change sound cards for NVDA, Open NvDA menu, go to Preferences, then open Synthesizer settings (either a dedicated dialog in NVDA 2018.1.x or earlier, part of NVDA Settings in 2018.2 and later). Alternatively, press Control+NVDA+S to open this dialog from anywhere. Press TAB to go to output device combo box, select the desired sound card for NVDA, then press ENTER. To switch back to the original sound card, repeat these steps, then choose the original sound card from output device combo box.
 
 Alternatively, you can have different sound cards configured via a manually activated configuration profile that you can switch to while using Studio. First, open Configuration profiles dialog (Control+NVDA+P) and define a new manual profile. With the new profile active, select a sound card. Then switch back to the normal profile.
-
-Q. When a track is playing, I don't hear the artist and title of the currently playing track.
-
-Due to an issue with Studio itself, you need to install add-on 5.6 or later to let NVDA announce name of the currently playing track automatically.
 
 Q. How can I view latest cart assignments?
 
@@ -894,7 +865,7 @@ Q. Besides reloading saved settings versus resetting settings to defaults, what 
 
 Q. Are there times when I should not press Control+NVDA+R three times to reset Studio settings?
 
-You should not reset Studio add-on settings (and in some cases, NVDA settings to defaults along with add-on settings when pressing Control+NVDA+R three times quickly) while broadcasting. If you switch to an instant switch profile, a time-based profile is in use, or in situations where you are on air, NVDA will ask you if you really wish to reset settings to defaults.
+You should not reset Studio add-on settings (and in some cases, NVDA settings to defaults along with add-on settings when pressing Control+NVDA+R three times quickly) while broadcasting.
 
 Q. When announcing tracks, which columns can NVDA suppress and reorder?
 
@@ -1006,10 +977,6 @@ Note: the schedule above is subject to change.
 Q. After 2017, can I use the add-on on Windows versions prior to Windows 7 Service Pack 1?
 
 In August 2017, NV Access announced that NVDA 2017.3 is the last version to support Windows releases prior to Windows 7 Service Pack 1. To cater to needs of broadcasters who might be using earlier Windows releases such as Windows XP, add-on 15.x was maintained until April 2018.
-
-Q. Is Studio add-on compatible with Python 3 version of NVDA?
-
-Yes from 2019 onwards.
 
 Q. What are update channels?
 
