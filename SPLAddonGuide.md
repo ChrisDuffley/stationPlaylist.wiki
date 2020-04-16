@@ -68,10 +68,6 @@ StationPlaylist add-on requires the following:
 * Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
 * NVDA 2019.3 or later. Certain features will require later versions of NVDA.
 
-### About version numbers
-
-Until 2016, add-on versions were identified by major.minor. This has changed in late 2016 so versions are now identified by year.month.revision. For long-term support versions, year.month will correspond to the LTS release date (e.g. 16.10.4-lts).
-
 ## Obtaining, installing and updating the add-on
 
 To download the add-on, click the following link:
@@ -98,8 +94,6 @@ Notes:
 10. Installing the add-on on a computer running an unsupported version of Studio is not supported.
 
 ### Updating Studio add-on
-
-Note: the following information is considered deprecated and is included for historical reasons.
 
 From time to time, the add-on receives updates that include new and changed features, bug fixes and so on. Provided that NVDA lets you update add-ons, you can easily update to new releases by installing Add-on Updater add-on. after installing it, go to NVDA menu, select Tools, and select "check for add-on updates". If there are add-on updates availible and one of them happens to be StationPlaylist, select the entry for StationPlaylist and select "update". Add-on Updater will then download and install add-on updates and ask you to restart once finished.
 
@@ -621,7 +615,6 @@ Broadcast profiles are managed from SPL broadcast profiles dialog, accessed by p
 * Rename: Lets you rename a profile (not availible for normal profile).
 * Delete: Deletes a profile (say "yes" when prompted; you cannot delete the normal profile).
 * Triggers: Configure profile activation and other settings. See the triggers dialog section for details.
-* Countdown timer until switching profiles (15 seconds by default, deprecated): This is used to let NVDA announce seconds until a time-based profile is activated (see time-based profile switching section for more information).
 
 The possible profile flags are:
 
@@ -793,10 +786,6 @@ In version 2.0 and later, some commands were removed. You can get them back by a
 * Opening a dialog to quickly toggle metadata streaming.
 * Obtaining playlist snapshots.
 
-Q. Is Studio add-on compatible with Python 3?
-
-Yes since 2018.
-
 Q. I installed NVDA 2019.3 and Studio add-on 20.01. Can I downgrade to an earlier release?
 
 No. NVDA 2019.3 and Studio add-on 20.01 are strictly Python 3 releases. There are vast differences between Python 2 (earlier) and Python 3 (later) releases of NVDA and this add-on that will cause various add-on features to not work correctly after downgrading.
@@ -816,10 +805,6 @@ Q. How can I tell NVDA to use a different sound card from the card used for stre
 To change sound cards for NVDA, Open NvDA menu, go to Preferences, then open Synthesizer settings (either a dedicated dialog in NVDA 2018.1.x or earlier, part of NVDA Settings in 2018.2 and later). Alternatively, press Control+NVDA+S to open this dialog from anywhere. Press TAB to go to output device combo box, select the desired sound card for NVDA, then press ENTER. To switch back to the original sound card, repeat these steps, then choose the original sound card from output device combo box.
 
 Alternatively, you can have different sound cards configured via a manually activated configuration profile that you can switch to while using Studio. First, open Configuration profiles dialog (Control+NVDA+P) and define a new manual profile. With the new profile active, select a sound card. Then switch back to the normal profile.
-
-Q. When a track is playing, I don't hear the artist and title of the currently playing track.
-
-Due to an issue with Studio itself, you need to install add-on 5.6 or later to let NVDA announce name of the currently playing track automatically.
 
 Q. How can I view latest cart assignments?
 
@@ -1004,10 +989,6 @@ Note: the schedule above is subject to change.
 Q. After 2017, can I use the add-on on Windows versions prior to Windows 7 Service Pack 1?
 
 In August 2017, NV Access announced that NVDA 2017.3 is the last version to support Windows releases prior to Windows 7 Service Pack 1. To cater to needs of broadcasters who might be using earlier Windows releases such as Windows XP, add-on 15.x was maintained until April 2018.
-
-Q. Is Studio add-on compatible with Python 3 version of NVDA?
-
-Yes from 2019 onwards.
 
 Q. What are update channels?
 
