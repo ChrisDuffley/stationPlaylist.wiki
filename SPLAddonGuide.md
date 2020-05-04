@@ -1,6 +1,6 @@
 # StationPlaylist Add-on Guide
 
-Revision: April 2020 for StationPlaylist add-on 20.05
+Revision: May 2020 for StationPlaylist add-on 20.05
 
 Author: Joseph Lee
 
