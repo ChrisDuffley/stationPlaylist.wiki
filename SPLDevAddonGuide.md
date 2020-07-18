@@ -1,6 +1,6 @@
 # StationPlaylist development version Add-on Guide
 
-Revision: July 2020 for StationPlaylist add-on 20.07
+Revision: July 2020 for StationPlaylist add-on 20.09
 
 Author: Joseph Lee
 
@@ -91,7 +91,7 @@ Notes:
 5. Once add-on 5.0 or later is installed, you cannot go back to an earlier version of the add-on, especially to a 4.x release.
 6. Downgrading from add-on 6.0 or later to an earlier version will cause broadcast profiles to be lost.
 7. You cannot go back to an earlier version of an add-on after installing add-on 7.0 or later due to configuration format change.
-8. If using NvDA 2016.1 or later, you need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks. A reminder dialog will be shown after installing add-on 6.3 or later (you can tell NVDA to suppress this reminder dialog).
+8. If using NvDA 2016.1 or later, you need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks.
 9. After installing NVDA 2019.3 and add-on 20.01, you cannot go back to an earlier NvDA and add-on releases due to vast differences between Python 2 and 3 sufficient enough to cause the add-on to no longer work.
 10. Installing the add-on on a computer running an unsupported version of Studio is not supported.
 
@@ -115,7 +115,7 @@ You can use many of the native SPL Studio commands to control the program. In ad
 
 #### The layer commands
 
-NVDA provides two layer command sets when using Studio for various tasks and to announce status information:
+NVDA provides two layer command sets when using Studio to perform various tasks and announce status information:
 
 * SPL Assistant: this layer set, available from within SPL Studio, allows you to obtain various SPL status information such as whether a track is playing, automation status and so on.
 * SPL Controller: this command set, available everywhere, allows you to control SPL Studio from anywhere, including playing the next track and turning microphone on and off.
@@ -124,9 +124,9 @@ We'll meet these layer commands and how to use them throughout this guide.
 
 Note: Starting with add-on version 2.0, the layer commands are not assigned so you can assign your own commands. So whenever you see SPL Assistant or SPL Controller, substitute your command (e.g. if you have assigned NVDA+grave accent for SPL Controller, press NvDA+Grave to access SPL Controller layer).
 
-#### Track playlist
+#### Playlist Viewer
 
-When you start or switch to SPL Studio, you'll be placed in the track playlist. This is a list of tracks you have added to be played via Studio. On top of the track listings is an hour marker to tell you the tracks you have added for this hour.
+When you start or switch to SPL Studio, you'll be placed in Playlist Viewer. This screen shows a list of tracks you have added to be played via Studio. On top of the track listings is an hour marker to tell you the tracks you have added for this hour.
 
 For each trakc in the playlist, a check mark is available to select tracks for playback. As you select tracks in the playlist, Studio will show the total length of the playlist, useful if you wish to know if the selected track fills the current hour slot.
 
@@ -148,9 +148,9 @@ From Studio window, to see if a track is playing, press the SPL Assistant comman
 
 #### Reviewing information about a track
 
-Visually, the playlist viewer is shown as a table. Each row corresponds to track entries and various information about a track (called tags) is spread across 18 columns. On the far left is a check mark that denotes whether the track is selected for playback, and one can use the mouse to reorder other columns.
+Visually, Playlist Viewer entries are organized as a table. Each row corresponds to track entries and various information about a track (called tags) is spread across 18 columns. On the far left is a check mark that denotes whether the track is selected for playback, and one can use the mouse to reorder other columns.
 
-You can use NvDA's table navigation commands to move between columns such as artist, duration, category and so on (termed Column Navigator). That is, you can press Control+Alt+left or right arrows to move through columns, and Control+Alt+up or down arrows to move vertically (next or previous row while staying at the column of your choosing, either the column you are reviewing or a specific column). You can also press Control+Alt+Home or End to review leftmost or rightmost column. A beep will be heard when you reach the edge of the track item row or the first or last trakc on the playlist viewer (the latter if you enabled top and bottom notifications).
+You can use NvDA's table navigation commands to move between columns such as artist, duration, category and so on (termed Column Navigator). That is, you can press Control+Alt+left or right arrows to move through columns, and Control+Alt+up or down arrows to move vertically (next or previous row while staying at the column of your choosing, either the column you are reviewing or a specific column). You can also press Control+Alt+Home or End to review leftmost or rightmost column. NVDA will announce "edge of table" when you reach the edge of the track item row or the first or last trakc on the playlist viewer (the latter if you enabled top and bottom notifications).
 
 #### Columns Explorer
 
@@ -158,20 +158,20 @@ Another way to review track columns is telling NVDA which columns you'd like to 
 
 By default, the following columns or slots are defined:
 
-1. Artist.
+1. Artist
 2. Title
 3. Duration
 4. Intro
-5. Category
-6. Filename
+5. Outro
+6. Category
 7. Year
 8. Album
 9. Genre
-10. Time scheduled
+10. Mood
 
-Note: Position 10 is 0 (zero) key.
+Note: Position 10 is 0 (zero) key. Notice that these are the first ten columns from left to right unless reordered.
 
-To configure column slots, open add-on settings, then select Columns Explorer. You'll be greeted with ten combo boxes (one per column slot) where you can select columns you'd like to explore when SPL Assistant, number keys are pressed.
+To configure column slots, open add-on settings, select Columns Explorer category, then click Columns Explorer button. You'll be greeted with ten combo boxes (one per column slot) where you can select columns you'd like to explore when Control+NVDA+column slot (1 through 0) keys are pressed.
 
 #### Customizing column announcements
 
@@ -180,7 +180,7 @@ By default, NVDA will announce all available information about a track. However,
 To customize column order or exclude certain columns from being announced, open add-on settings, then navigate to Column Announcements category. After unchecking "Use screen order" checkbox, customize custom column inclusion and/or order as follows:
 
 * Column inclusion: from a list of column checkboxes, check or uncheck columns you wish NVDA to announce or suppress, respectively.
-* Column order: This list shows column announcement order. Use move up/down buttons to change column order.
+* Column order: This list shows column announcement order. Use up/down buttons to change column order position for the selected column.
 
 To let NVDA only announce column content, from Column Announcement category in add-on settings, uncheck "Include column headers when announcing track information". With this checkbox checked, NVDA may say things such as, "Artist: artist name", and if unchecked, NVDA will only say, "artist name".
 
@@ -225,7 +225,7 @@ Note: for current and next track commands, you can ask NVDA to announce internal
 
 #### Setting options and announcing option status
 
-Besides track and time information, NVDA allows you to use native Studio commands to change various options such as microphone on or off, automation and so on. As you change these options, NvDA will announce new values either as words or beeps. To change these options, use the SPL commands as follows:
+Besides track and time information, NVDA allows you to use native Studio commands to change various options such as microphone on or off, automation and so on. As you change these options, NvDA will announce new values either as words or beeps. To change these options, use the Studio commands as follows:
 
 * A: Toggle automation.
 * L: Line-in.
@@ -239,7 +239,7 @@ To announce current values for these options, enter SPL Assistant layer, then pr
 Additional commands and exceptions for SPL Assistant layer include:
 
 * U: Studio up time.
-* T: Cart edit mode status. To change cart edit mode status, press Control+T (Control+T is a native SPL command).
+* T: Cart edit mode status. To change cart edit mode status, press Control+T (Control+T is a Studio command).
 * I: Listener count (I as in "Internet listeners").
 * Control+K: Drop a place marker on the selected track.
 * K: Move to a predefined marker track. See place marker section for more details.
@@ -301,7 +301,6 @@ By default, the following playlist information will be shown:
 * Top categories.
 * Top artists by track count.
 * Music genres represented.)
-* Top albums in the playlist.
 
 You can configure snapshot information from add-on settings via playlist snapshots dialog. This dialog houses checkboxes and several number edit fields to specify what information will be gathered when taking a playlist snapshot.
 
@@ -325,10 +324,11 @@ The available transcript formats include:
 * HTML table: the playlist is shown as a table.
 * HTML list: similar to plain text option except each track is a list item.
 * Markdown table: each column data is surrounded by vertical bars (|) and is formatted for viewing or converting to other formats.
+* Comma-separated values (CSV): a popular tabular data exchange format, suitable for opening the CSV file in programs such as Excel for further processing.
 
-All formats listed above will let you view transcripts in a browse mode window or save it to a file. In addition, transcripts in plain text and Markdown table formats can be copied to the clipboard.
+All formats listed above will let you view transcripts in a browse mode window or save it to a file. In addition, transcripts in plain text, Markdown table, and CSV formats can be copied to the clipboard.
 
-In addition to viewing transcripts in a variety of formats, you can customize which columns are included and in which order. This can be done via Playlist Transcripts category found in add-on settings. From there, select columns to be included by checking various checkbox and/or rearrange the presentation order. By default, all columns are included (except status column) and is shown according to default column presentation order as seen by NVDA.
+In addition to viewing transcripts in a variety of formats, you can customize which columns are included and in which order. This can be done via Playlist Transcripts category found in add-on settings. From there, select columns to be included by checking various checkboxes and/or rearrange the presentation order. By default, all columns are included (except status column) and is shown according to default column presentation order as seen by NVDA.
 
 #### Status announcements
 
@@ -409,7 +409,7 @@ The cart commands are:
 
 Hint: because Alt+F4 is a cart command, press Control+Alt+X to quit SPL Studio.
 
-Note: The modifier assigns carts to "banks". There are four cart banks that comes with SPL Studio: main (without modifier), and one each for shift, control (CTRL) and alt. You can access each cart bank from the menu bar.
+Note: The modifier assigns carts to "banks". There are four cart banks included with SPL Studio: main (without modifier), and one each for shift, control (CTRL) and alt. You can access each cart bank from the menu bar.
 
 To help you learn what jingle will play when a given cart key is pressed, NVDA allows you to explore cart assignments. Press Alt+NVDA+3 to enter Cart Explorer. When you press the cart key once, NVDA will tell you which jingle is assigned to that cart key. When pressed twice, the jingle associated with the cart command will be played. Once you've explored the cart assignments, press Alt+NVDA+3 to leave Cart Explorer.
 
@@ -477,7 +477,7 @@ In addition to StationPlaylist Studio, SPL suite includes Track Tool, Creator, a
 
 To use Track Tool, highlight a track from within Studio's track list, then press Control+K. Alternatively, press Control+K without selecting any track, then from within Track Tool window, press Control+O to load a track into Track Tool. As you move through the tracks list, you'll hear a beep if intro has been set on a track. NVDA will also tell you the values for cue, overlap and so on if they are set.
 
-From within Track Tool, press Control+NVDA+number to hear various information about the selected track. For example, press Control+NVDA+3 to obtain track duration. Alternatively, press Control+Alt+left or right arrow keys to review various columns, and Control+Alt+Home and End keys to announce first and last columns.
+From within Track Tool, press Control+NVDA+number to hear various information about the selected track. For example, press Control+NVDA+3 to obtain track duration. Alternatively, use table navigation commands to review column information (Control+Alt+left/right to move between columns, for example).
 
 Following are the information you can query regarding a track in Track Tool:
 
@@ -494,7 +494,7 @@ Following are the information you can query regarding a track in Track Tool:
 
 #### StationPlaylist Creator
 
-Similar to Track Tool, after loading a playlist or tracks with a given category, you can use table navigation commands (Control+Alt+left/right arrow/Home/End keys) to review items in a track, or use Columns Explorer to review data from a specific column.
+Similar to Track Tool, after loading a playlist or tracks with a given category, you can use table navigation commands (Control+Alt+left arrow/right arrow/up arrow/down arrow/Home/End keys) to review items in a track, or use Columns Explorer to review data from a specific column.
 
 Following are the information you can query regarding a track in SPL Creator:
 
@@ -567,8 +567,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Status announcement: this category contains four checkboxes to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track.
 * Advanced: This category allows you to configure various advanced options. These include:
 	* Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
-	* Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set, JAWS for Windows or Window-Eyes, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
-	* Pilot features (only on development builds and turned off by default): if enabled, features in early stages of development or experimental settings may show up. These features are alpha quality and meant to gather feedback from testers.
+	* Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set and JAWS for Windows, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
 
 After configuring the above settings, select OK from main settings dialog to save your changes, Cancel to discard them, or Apply to apply changes without closing the settings dialog.
 
@@ -581,13 +580,13 @@ Notes:
 
 Note: the following section isn't applicable if broadcast profiles are disabled via command-line switches (see FAQ's).
 
-In a recent version of NVDA, a feature was added to let you customize NvDA settings to be applied while using a program or during say all. This is called "configuration profiles". By default, you would use normal configuration, and you can create new profiles to be used anywhere or when using an app. Consult NVDA's user guide on configuration profiles.
+You can customize NvDA settings to be applied while using a program or during say all. This is called "configuration profiles". By default, you would use normal configuration, and you can create new profiles to be used anywhere or when using an app. Consult NVDA's user guide on configuration profiles.
 
 StationPlaylist add-on takes this one step further. If you host multiple shows, you can ask NVDA to honor your Studio add-on preferences while broadcasting a particular show. This is achieved via broadcast profiles, a collection of settings to be applied in a given moment upon request.
 
 So far, we've dealt with only one profile: normal profile. By default, NVDA uses default broadcast profile when adjusting settings. You can then use this profile to create new profiles based on this profile, or create a new profile with default settings applied.
 
-As of add-on 20.04, the following settings can be stored in profiles:
+As of add-on 20.09, the following settings can be stored in profiles:
 
 * End of track notification toggle.
 * End of track alarm.
@@ -697,11 +696,11 @@ When you use stream encoders with NVDA, the following commands can be used from 
 
 * F9: Connect to a streaming server (for example, SHOUTcast). NVDA announces "connecting", followed by either a beep when connected or error messages (if any). If you tell NvDA to switch to Studio or play the first selected track after connecting, NvDA will switch to Studio window or play the first track when connected to the streaming server, respectively.
 * F10 (SAM encoder only): Disconnect from a streaming server (NVDA will announce, "disconnecting"). If you are using SPL or AltaCast encoders, from the encoders list, press Shift+TAB until you reach "disconnect" button and press ENTER.
-* Control+F9/Control+F10 (SAM encoder only): Connect or disconnect all encoders, respectively.
+* Control+F9: Connect all encoders at once.
+* Control+F10 (SAM encoder only): Disconnect all encoders.
 * F11: Sets whether NVDA will switch to Studio window when the selected encoder is connected.
 * Shift+F11: Sets whether Studio will play the first selected track when the selected encoder is connected.
 * Control+F11: allows you to monitor the selected encoder in the background for connection changes. To disable background monitoring of all encoders (of any type), press Control+F11 twice quickly.
-* F12: Opens a dialog to give custom labels for the selected encoder. NVDA will remember your labels and will announce them as you move between encoders.
 * Control+F12: Select the encoder position you have deleted and let NVDA realign stream labels and encoder settings.
 * Alt+NVDA+0: Opens encoder settings dialog. See encoder settings section for details.
 
@@ -735,7 +734,7 @@ For SPL and AltaCast Encoders:
 
 The encoder settings dialog is used to bring together various commands used to configure encoder preferences. The available settings are as follows:
 
-* Stream label: Enter the label for this encoder. If blank, stream label associated with the encoder will be removed.
+* Encoder label: Enter the label for this encoder. If blank, the label associated with the encoder will be removed.
 * Focus to Studio when connected (off by default): if enabled, Studio window will be focused when the selected encoder is connected.
 * Play first track when connected (off by default): if enabled, NVDA will play the first selected track from Studio when the selected encoder connects.
 * Background monitor (off by default): if enabled, NVDA will monitor connection status changes for the selected encoder from anywhere.
@@ -790,15 +789,13 @@ Yes with one exception: you can use various SPL Assistant layer commands outside
 
 Q. How can I tell NVDA to use a different sound card from the card used for streaming radio shows?
 
-To change sound cards for NVDA, Open NvDA menu, go to Preferences, then open Synthesizer settings (either a dedicated dialog in NVDA 2018.1.x or earlier, part of NVDA Settings in 2018.2 and later). Alternatively, press Control+NVDA+S to open this dialog from anywhere. Press TAB to go to output device combo box, select the desired sound card for NVDA, then press ENTER. To switch back to the original sound card, repeat these steps, then choose the original sound card from output device combo box.
+To change sound cards for NVDA, Open NvDA menu, go to Preferences, Settings, then select speech settings category, then select Change button. Alternatively, press Control+NVDA+S to open synthesizer dialog from anywhere. Press TAB to go to output device combo box, select the desired sound card for NVDA, then press ENTER. To switch back to the original sound card, repeat these steps, then choose the original sound card from output device combo box.
 
 Alternatively, you can have different sound cards configured via a manually activated configuration profile that you can switch to while using Studio. First, open Configuration profiles dialog (Control+NVDA+P) and define a new manual profile. With the new profile active, select a sound card. Then switch back to the normal profile.
 
 Q. How can I view latest cart assignments?
 
-Prior to 2017: after you edit cart assignments via cart edit mode, reenter cart explorer to view updated cart assignments.
-
-2017 and later: when you exit cart edit mode, cart explorer will reflect latest cart assignments.
+When you exit cart edit mode, cart explorer will reflect latest cart assignments so you can view cart assignments right away.
 
 Q. When I try to switch to Studio, NVDA says, "SPL minimized."
 
@@ -920,9 +917,7 @@ If you are using add-on version 3.3 and later, you can press F9 or Control+F9 fr
 
 Q. How can I monitor all encoders when connecting all of them at once by pressing Control+F9 from SAM encoder window?
 
-Prior to 2016: move through the encoders and press F9. Note that you should not set any encoder to trigger NVDA to focus to Studio when connected. Instead, please set one of the encoders to trigger Studio to play the first track when connected.
-
-2016 and later: press Control+F9. Note that one of the streams should be set so Studio can start playback once connected.
+Press Control+F9 to connect all encoders. Note that one of the streams should be set so Studio can start playback once connected.
 
 Q. I wish to designate an encoder as an archive encoder. What encoder settings should I use?
 
@@ -953,7 +948,7 @@ There is a dedicated mailing list for users of NVDA and SPL, which can be found 
 
 Q. Can I test the absolute latest version of the add-on for testing purposes?
 
-Yes (called Studio Add-on Test Drive program). Anyone can test latest version for free. First, subscribe to NvDA SPL list, then look for messages regarding Test Drive builds (sometimes called development snapshots). Note that some snapshots (particularly ones designated as "pilot features") are bleeding-edge code (equivalent to NVDA's alpha snapshots), so don't try them in a production environment.
+Yes (called Studio Add-on Test Drive program). Anyone can test latest version for free. First, subscribe to NvDA SPL list, then look for messages regarding Test Drive builds (sometimes called development snapshots). Some snapshot builds are bleeding-edge code and are unstable at times, so don't use these builds in a production environment.
 
 Q. I keep hearing about LTS releases. What are they?
 
@@ -961,7 +956,7 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a version of the StationPlaylist add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
 
-As of 2019, add-on versions 3.x (September 2014-June 2015) and 7.x/15.x (April 2016- April 2018; 15.x since October 2016) were designated as LTS releases, supporting Studio 4.33 and 5.01, respectively. The latest LTS (18.09.x), supporting Studio 5.11, was released in September 2018.
+As of 2020, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. The next LTS release is scheduled for September 2020 and will support Studio 5.20 and NVDA 2019.3 and later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
@@ -969,8 +964,8 @@ Q. Which versions of Studio are supported by which add-on releases?
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.0 to 15.14 (January 2014-April 2018).
 * Studio 5.1x: Add-on 3.2 to 18.09.13 (November 2014-December 2019).
 * Studio 5.20: Add-on 16.11 to a future LTS (November 2016-December 2020 at the earliest).
-* Studio 5.3x: Add-on 17.11 to a future LTS (November 2017 to December 2022 at the earliest).
-* Studio 5.4x: Add-on 19.11 to a future LTS (November 2019 to December 2022 at the earliest).
+* Studio 5.3x: Add-on 17.11 to a future LTS (November 2017 to December 2020 at the earliest).
+* Studio 5.40: Add-on 19.11 to a future LTS (November 2019 to December 2020 at the earliest).
 
 Note: the schedule above is subject to change.
 
@@ -980,33 +975,22 @@ In August 2017, NV Access announced that NVDA 2017.3 is the last version to supp
 
 Q. What are update channels?
 
-With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2018, there are four regular and two limited time channels:
+With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2020, there are three regular and two limited time channels:
 
 * Canary (or source code level; regular channel): This includes development branches other than the ones below and is meant for add-on developers (currently one).
 * Try builds (limited distribution): sometimes called "offline try builds", meant to troubleshoot issues with one or more broadcasters.
-* Development (formerly Test Drive Slow; regular channel): This designates "master" branch in the source code repository.
-* Pilot (formerly Test Drive Fast; regular channel): this is not a separate channel, but rather development channel with pilot features turned on, used to gather early feedback from users.
+* Development (formerly Test Drive Slow; regular channel): This designates "master" branch in the source code repository and is used to showcase changes under development, including bleeding-edge changes.
 * Stable (regular channel): Designates stable releases ("stable" branch in the source code repository).
 
 In addition, during LTS maintenance, "Longterm" channel becomes active. This is a separate release that receives updates from a separate branch.
 
 Q. Can I switch between all available update channels?
 
-Prior to September 2018: different release types will support different update channels. The possible channels for each release type are:
-
-* Canary and offline try builds: update to respective channels only (canary is source code only). For these releases, update channel combo box will not appear. The offline try builds are testing builds meant to troubleshoot an issue with one or more broadcasters, and as such, most of these builds will disable add-on update feature altogether.
-* Snapshots (Test Drive Fast or slow): to other snapshot builds or stable builds. Test Drive Fast is equivalent to NVDA next snapshots (alpha-level), whereas Slow is beta quality channel, equivalent to NVDA master snapshots.
-* Beta (prior to 2018): Only beta builds (several snapshot updates, then to the stable build in the end). Test Drive Slow replaced this channel in 2018.
-* Stable: Stable build or a snapshot branch, or to beta or long-term if there is an active beta testing cycle going on or if an LTS version is being maintained, respectively.
-* Longterm: Stable or LTS.
-
-September 2018 onwards: channel switching from the add-on itself is impossible; you need to visit NVDA Community Add-ons website (addons.nvda-project.org) and download appropriate version. For users of development builds, one can enable or disable pilot features.
+No. You need to visit NVDA Community Add-ons website (addons.nvda-project.org) and download appropriate version. For users of development builds, one can enable or disable pilot features.
 
 Q. I have Add-on Updater add-on installed. Can I use this add-on to check for SPL add-on updates?
 
-Prior to 2019: Yes, provided that Studio add-on 18.08.2 or later is installed.
-
-2019 onwards: Add-on Updater must be used to update Studio add-on.
+Yes. Add-on Updater must be used to update Studio add-on.
 
 Q. Are there command-line switches unique to this add-on?
 
@@ -1014,11 +998,10 @@ Starting with add-on 17.10, it became possible to specify behavior of the add-on
 
 The switches for this add-on are:
 
-* --spl-configvolatile: makes broadcast profiles read-only (changes will not be saved to disk).
 * --spl-normalprofileonly: only loads normal profile.
 * --spl-configinmemory: not only this will use normal profile only, but settings will not be loaded from disk nor saved to it.
 
-If using the latter two switches, broadcast profiles list and profile controls will not appear in add-on settings dialog.
+If any of these switches are used, broadcast profiles functionality will be disabled.
 
 ## Credits and contact information
 
