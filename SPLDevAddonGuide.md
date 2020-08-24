@@ -1,6 +1,6 @@
 # StationPlaylist development version Add-on Guide
 
-Revision: July 2020 for StationPlaylist add-on 20.09
+Revision: September 2020 for StationPlaylist add-on 20.09
 
 Author: Joseph Lee
 
@@ -69,6 +69,14 @@ StationPlaylist add-on requires the following:
 * Optional: an evaluation or registered copy of SAM Encoders.
 * Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
 * NVDA 2019.3 or later. Certain features will require later versions of NVDA.
+
+### Differences between stable and 20.09-LTS releases
+
+Most features are same across stable and 20.09-LTS releases. Some notable differences include:
+
+* 20.09-LTS supports Studio 5.20 and later, whereas stable versions will support 5.30 and later in a future release.
+* 20.09-LTS uses older NVDA features, whereas stable releases will require more recent NVDA releases for full functionality.
+* Some settings in add-on settings dialog are shown differently depending on version in use.
 
 ## Obtaining, installing and updating the add-on
 
@@ -963,7 +971,7 @@ Q. Which versions of Studio are supported by which add-on releases?
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.0 to 15.14 (January 2014-April 2018).
 * Studio 5.1x: Add-on 3.2 to 18.09.13 (November 2014-December 2019).
-* Studio 5.20: Add-on 16.11 to a future LTS (November 2016-December 2020 at the earliest).
+* Studio 5.20: Add-on 16.11 to a future 20.09.x release (November 2016-December 2020 at the earliest).
 * Studio 5.3x: Add-on 17.11 to a future LTS (November 2017 to December 2020 at the earliest).
 * Studio 5.40: Add-on 19.11 to a future LTS (November 2019 to December 2020 at the earliest).
 
@@ -986,7 +994,7 @@ In addition, during LTS maintenance, "Longterm" channel becomes active. This is 
 
 Q. Can I switch between all available update channels?
 
-No. You need to visit NVDA Community Add-ons website (addons.nvda-project.org) and download appropriate version. For users of development builds, one can enable or disable pilot features.
+No. You need to visit NVDA Community Add-ons website (addons.nvda-project.org) and download appropriate version.
 
 Q. I have Add-on Updater add-on installed. Can I use this add-on to check for SPL add-on updates?
 
