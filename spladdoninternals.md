@@ -2,7 +2,7 @@
 
 Author: Joseph Lee
 
-Based on StationPlaylist Add-on for NVDA 20.07
+Based on StationPlaylist Add-on for NVDA 20.09
 
 ## 2020 Preface and notes
 
@@ -69,6 +69,7 @@ Highlights of past major releases and subsequent maintenance releases include:
 * 19.07: renaming the add-on, settings reload/reset.
 * 20.02: Python 3, restructured encoders support and new encoders, Creator's Playlist Editor support.
 * 20.06: removed Window-Eyes support, time-based broadcast profiles facility removed, support for Remote VT client.
+* 20.09: fourth LTS release, pilot features removed, connecting to individual encoders in SPL encoders, background encoder monitor registry.
 
 Throughout this article, you'll get a chance to see how the add-on works, design philosophy and how the add-on is being developed, with glimpses into the past and future. My hope is that this add-on internals article would be a valuable reference for users and developers - for users to see the inner workings of this add-on, and for developers to use this add-on as an example of how an add-on is planned, implemented, tested, released and maintained.
 
@@ -226,7 +227,7 @@ In add-on 17.10, several internal flags and associated command-line switches are
 The flags are as follows:
 
 1. Do not save changes to disk (configVolatile/--spl-configvolatile, removed in 20.09): all profiles (including broadcast profiles) will be loaded from disk but changes will not be saved. With this flag turned on, profile caching will not occur, including normal profile.
-2. Load normal profile only (normalProfileOnly/--spl-normalprofileonly): broadcast profiles will not be used, including ability to create new profiles and using time-based profile switching (see time-based profiles section for details). Combining this with NVDA setting to not have configuration to disk on exit effectively makes normal profile a read-only config store.
+2. Load normal profile only (normalProfileOnly/--spl-normalprofileonly): broadcast profiles will not be used i.e. cannot create and switch amongst broadcast profiles. Combining this with NVDA setting to not have configuration to disk on exit effectively makes normal profile a read-only config store.
 3. Use in-memory config (configInMemory/--spl-configinmemory): only normal profile will be used, but instead of loading settings from disk, an in-memory version with default settings applied will be used with no caching at all.
 
 Using flags that specify the use of normal profile only will restrict ability to create new broadcast profiles.
@@ -587,7 +588,7 @@ Until 2018, the column text retrieval routine (which lives in SysListView32 and 
 4. The retriever then creates an internal SysListView32 control used as a place holder to store column text, then asks Windows to tell the process where the column text lives to reveal the column text for the specified column (first calls WriteProcessMemory, sens a message via user32.dll's SendMessage to retrieve text length, then uses ReadProcessMemory to retrieve the actual column text if there is something to read). Once the column text is revealed, the retriever stores the text inside the text buffer (ctypes.create_unicode_buffer, allocated to store the resulting text).
 5. Lastly, the retriever frees resources (VirtualFreeEx) and returns the just retrieved column text, which can be used by routines requesting this.
 
-In 2018, this was simplified by use of SysListView32 routines directly.
+In 2018, this was simplified by use of SysListView32 routines directly. In 2020, almost the entire table navigation routines are performed by the base SysListView32 item class (the only exception being row navigation in playlist viewer).
 
 ### Column retrieval and navigation routines: from hesitation to a cornerstone
 
@@ -1085,11 +1086,11 @@ In Studio app module world, a broadcast profile (usually shortened to profile) i
 
 There are two ways of creating a profile: brand new or as a copy. Both uses the same dialog (splconfui.NewProfileDialog), with the difference being the base profile in use. For a brand new profile, settings from the normal profile will be used (minus profile-specific settings, which are set to default values), and for a copy, the new profile will contain all settings from the base profile. In both cases, a memory resident profile will be created and initialized just like other profiles (splconfig.unlockConfig/splconfig.SPLConfig.createProfile, taking the name of the new profile as a parameter); this was done to reduce unnecessary disk writes. Also, new/copy profile dialog (and other dialogs invoked from the main configuration dialog) will disable the main settings dialog.
 
-In case the selected profile is deleted, the profile will be removed from the profiles list, the configuration file associated with the profile will be deleted (if it exists) and a previously active profile will take over unless if the active profile itself is gone, in which case normal profile will be set as the active profile. In case of a rename operation, it'll look for a profile with the old name and change some properties to reflect name change. There is an important step the app module will perform if an instant switch profile is renamed or deleted (if renamed, the instant profile variable will hold the new name, and if deleted, instant profile value will be None). A similar procedure is invoked when dealing with time-based profiles.
+In case the selected profile is deleted, the profile will be removed from the profiles list, the configuration file associated with the profile will be deleted (if it exists) and a previously active profile will take over unless if the active profile itself is gone, in which case normal profile will be set as the active profile. In case of a rename operation, it'll look for a profile with the old name and change some properties to reflect name change. There is an important step the app module will perform if an instant switch profile is renamed or deleted (if renamed, the instant profile variable will hold the new name, and if deleted, instant profile value will be None). A similar procedure was invoked in older releases when dealing with time-based profiles.
 
 #### Broadcast profiles dialog
 
-Inspired by NVDA screen reader's configuration profiles dialog, this dialog (splconfui.BroadcastProfilesDialog) shows various profile management controls. When you press Alt+NVDA+P to open this dialog, you'll be greeted with  a list of profiles loaded and buttons to create a brand new profile or a copy of an existing profile, rename and delete profiles. It also contains a "triggers" button to configure profile triggers such as instant switch or time-based profile switching.
+Inspired by NVDA screen reader's configuration profiles dialog, this dialog (splconfui.BroadcastProfilesDialog) shows various profile management controls. When you press Alt+NVDA+P to open this dialog, you'll be greeted with  a list of profiles loaded and buttons to create a brand new profile or a copy of an existing profile, rename and delete profiles. It also contains a "triggers" button to configure profile triggers such as instant profile switching.
 
 There is one more control: activate button. This button is disabled by default if the selected profile is the active profile, becoming active otherwise. Regardless of status of activate button, pressing Enter from profiles list will activate the selected profile.
 
@@ -1109,7 +1110,9 @@ The various changes due to introduction of Config Hub are:
 
 #### How does profile switching work
 
-There are two times where a "live" profile switching will occur: activation or deactivation of instant switch profile, and when it is time to switch to a time-based profile.
+Note: information on time-based profile is included for completeness.
+
+Besides switching to different profiles via broadcast profiles dialog, a profile can be set to be switched to instantly during a live show. In older releases, time-based profiles were supported in which NVDA will switch to a designated broadcast profile just before the show starts.
 
 An instant switch profile is a profile to be switched to if told by the user. This is used before you connect to a streaming server to load settings appropriate for a show (as of time of this writing, only one can be selected as an instant switch profile; to define this profile, select a profile to be used as a show, then go to profile switching button and select it).
 
@@ -1127,6 +1130,8 @@ To activate an instant switch profile, press SPL Assistant, F12. For time-based 
 6. When deactivating a time-based profile, NVDA will now find out when the next switch date and time will be.
 
 #### Time-based switching fields and triggers dialog
+
+Note: this section is no longer applicable since 2020 but is kept for historical reasons.
 
 For each time-based profile, a list with seven fields is employed to describe trigger (switch) date and time. These are:
 
@@ -1266,7 +1271,7 @@ As we saw in a previous chapter, threads allow developers to let programs perfor
 
 Each encoder overlay class (not the base encoder) includes dedicated connection handling routines (reportConnectionStatus). Depending on how you invoke this, it starts up as follows:
 
-* If background encoder monitoring is off and you press F9 to connect, NVDA will run this routine in a separate thread. For SAM, this is checked right after sending F9 to the application, and for SPL, this is done after clicking "connect" button (manipulates focus in the process).
+* If background encoder monitoring is off and you press F9 to connect, NVDA will run this routine in a separate thread. For SAM, this is checked right after sending F9 to the application, and for SPL, this is done after clicking "connect" from the encoder context menu (manipulates focus in the process).
 * If background encoder monitoring is on before pressing F9, the routine will run from another thread when this setting is switched on. Then when you press F9, NVDA knows that the background monitoring thread is active, thus skipping the above step.
 
 The connection handling routine performs the following:
@@ -1290,7 +1295,7 @@ For SAM encoders:
 
 For SPL encoder family (including AltaCast):
 
-* When you press F9 to connect, NVDA does the following:
+* When you press Control+F9 to connect all encoders, NVDA does the following:
 	1. Locates "connect" button, and if it says "Connect", clicks it (obj.doAction).
 	2. Moves focus back to the entry (self.SetFocus).
 * To disconnect, press TAB until you arrive at "Disconnect" button and press SPACE.
