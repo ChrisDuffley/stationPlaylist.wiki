@@ -14,7 +14,7 @@ If you are new to NVDA, consult the NVDA user guide to familiarize yourself with
 
 ## About the add-on and this guide
 
-The add-on and this guide is shaped by you, the NvDA users around the world. If you wish to suggest features, report bugs or want to say hi, please use the contact information at the end of this document to contact the author.
+The add-on and this guide is shaped by you, the NVDA users around the world. If you wish to suggest features, report bugs or want to say hi, please use the contact information at the end of this document to contact the author.
 
 Notes:
 
@@ -27,7 +27,7 @@ StationPlaylist Studio (oftened shortened to SPL or just Studio) is a radio broa
 
 ## What does the StationPlaylist add-on do
 
-StationPlaylist add-on for NvDA contains following features to support Studio and related applications:
+StationPlaylist add-on for NVDA contains following features to support Studio and related applications:
 
 * Announcing toggle states of various controls such as automation.
 * Ability to obtain playback and other status information from within SPL Studio.
@@ -87,8 +87,8 @@ To download the add-on, click the following link:
 
 You can install the add-on in a number of ways:
 
-1. If you are using NVDA 2012.2 or later on your computer or if you are using a portable version of NVDA, go to NvDA menu, select Tools, then choose Manage Add-ons. From Add-ons Manager, select install, then navigate to the folder where you downloaded the add-on file. Press ENTER on the add-on file, and NVDA will ask if you wish to install the add-on. Once installation is complete, NVDA will ask you to restart NVDA for add-on to run.
-2. If you installed NVDA 2012.3 or later on your computer, using the file manager of your choice (Windows Explorer, for example), navigate to the folder where you downloaded the add-on file. Press ENTER, and NVDA will ask if you wish to install the add-on. Once installation is complete, NVDA will ask if you wish to restart NvDA for the add-on to run.
+1. If you are using NVDA 2012.2 or later on your computer or if you are using a portable version of NVDA, go to NVDA menu, select Tools, then choose Manage Add-ons. From Add-ons Manager, select install, then navigate to the folder where you downloaded the add-on file. Press ENTER on the add-on file, and NVDA will ask if you wish to install the add-on. Once installation is complete, NVDA will ask you to restart NVDA for add-on to run.
+2. If you installed NVDA 2012.3 or later on your computer, using the file manager of your choice (Windows Explorer, for example), navigate to the folder where you downloaded the add-on file. Press ENTER, and NVDA will ask if you wish to install the add-on. Once installation is complete, NVDA will ask if you wish to restart NVDA for the add-on to run.
 
 Notes:
 
@@ -99,8 +99,8 @@ Notes:
 5. Once add-on 5.0 or later is installed, you cannot go back to an earlier version of the add-on, especially to a 4.x release.
 6. Downgrading from add-on 6.0 or later to an earlier version will cause broadcast profiles to be lost.
 7. You cannot go back to an earlier version of an add-on after installing add-on 7.0 or later due to configuration format change.
-8. If using NvDA 2016.1 or later, you need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks.
-9. After installing NVDA 2019.3 and add-on 20.01, you cannot go back to an earlier NvDA and add-on releases due to vast differences between Python 2 and 3 sufficient enough to cause the add-on to no longer work.
+8. If using NVDA 2016.1 or later, you need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks.
+9. After installing NVDA 2019.3 and add-on 20.01, you cannot go back to an earlier NVDA and add-on releases due to vast differences between Python 2 and 3 sufficient enough to cause the add-on to no longer work.
 10. Installing the add-on on a computer running an unsupported version of Studio is not supported.
 
 ### Updating Studio add-on
@@ -130,7 +130,7 @@ NVDA provides two layer command sets when using Studio to perform various tasks 
 
 We'll meet these layer commands and how to use them throughout this guide.
 
-Note: Starting with add-on version 2.0, the layer commands are not assigned so you can assign your own commands. So whenever you see SPL Assistant or SPL Controller, substitute your command (e.g. if you have assigned NVDA+grave accent for SPL Controller, press NvDA+Grave to access SPL Controller layer).
+Note: Starting with add-on version 2.0, the layer commands are not assigned so you can assign your own commands. So whenever you see SPL Assistant or SPL Controller, substitute your command (e.g. if you have assigned NVDA+grave accent for SPL Controller, press NVDA+Grave to access SPL Controller layer).
 
 #### Playlist Viewer
 
@@ -138,7 +138,7 @@ When you start or switch to SPL Studio, you'll be placed in Playlist Viewer. Thi
 
 For each trakc in the playlist, a check mark is available to select tracks for playback. As you select tracks in the playlist, Studio will show the total length of the playlist, useful if you wish to know if the selected track fills the current hour slot.
 
-If you press NvDA+Up Arrow (not the numpad up arrow) or NvDA+Tab, NVDA will tell you the track information such as duration, artist, whether the track is selected for playback and so on. You can also let NvDA play a beep to indicate the track category, and when you reach top or bottom of the playlist, NVDA will play a beep to let you know of this fact. You can configure these behaviors from add-on settings.
+If you press NVDA+Up Arrow (not the numpad up arrow) or NVDA+Tab, NVDA will tell you the track information such as duration, artist, whether the track is selected for playback and so on. You can also let NVDA play a beep to indicate the track category, and when you reach top or bottom of the playlist, NVDA will play a beep to let you know of this fact. You can configure these behaviors from add-on settings.
 
 Note: for best experience, tell Studio to use accessibility mode from options dialog.
 
@@ -152,13 +152,13 @@ You can use native SPL Studio commands to control track playback. Here is a list
 * T: Instant stop.
 * Alt+Down arrow: Skip to next track.
 
-From Studio window, to see if a track is playing, press the SPL Assistant command. NvDA will play a beep. Then press P, and NVDA will announce if the track is playing or stopped.
+From Studio window, to see if a track is playing, press the SPL Assistant command. NVDA will play a beep. Then press P, and NVDA will announce if the track is playing or stopped.
 
 #### Reviewing information about a track
 
 Visually, Playlist Viewer entries are organized as a table. Each row corresponds to track entries and various information about a track (called tags) is spread across 18 columns. On the far left is a check mark that denotes whether the track is selected for playback, and one can use the mouse to reorder other columns.
 
-You can use NvDA's table navigation commands to move between columns such as artist, duration, category and so on (termed Column Navigator). That is, you can press Control+Alt+left or right arrows to move through columns, and Control+Alt+up or down arrows to move vertically (next or previous row while staying at the column of your choosing, either the column you are reviewing or a specific column). You can also press Control+Alt+Home or End to review leftmost or rightmost column. NVDA will announce "edge of table" when you reach the edge of the track item row or the first or last trakc on the playlist viewer (the latter if you enabled top and bottom notifications).
+You can use NVDA's table navigation commands to move between columns such as artist, duration, category and so on (termed Column Navigator). That is, you can press Control+Alt+left or right arrows to move through columns, and Control+Alt+up or down arrows to move vertically (next or previous row while staying at the column of your choosing, either the column you are reviewing or a specific column). You can also press Control+Alt+Home or End to review leftmost or rightmost column. NVDA will announce "edge of table" when you reach the edge of the track item row or the first or last trakc on the playlist viewer (the latter if you enabled top and bottom notifications).
 
 #### Columns Explorer
 
@@ -196,7 +196,7 @@ Note: To return to default behavior of announcing columns in screen order and/or
 
 #### Track comments
 
-In case you receive a request from someone and need to write it down, you can use track comments feature to add, change, review or remove comments (notes) for tracks. As you move through tracks, you may hear NvDA say, "has comment" or play a beep to indicate existence of a track comment for the selected track. Press Alt+NVDA+C to let NVDA announce track comments if any, or press it twice to copy track comment to clipboard so you can review it from somewhere.
+In case you receive a request from someone and need to write it down, you can use track comments feature to add, change, review or remove comments (notes) for tracks. As you move through tracks, you may hear NVDA say, "has comment" or play a beep to indicate existence of a track comment for the selected track. Press Alt+NVDA+C to let NVDA announce track comments if any, or press it twice to copy track comment to clipboard so you can review it from somewhere.
 
 To add a track comment, press Alt+NVDA+C three times. Type your comment and press ENTER. Leaving the track comment empty will remove track comments.
 
@@ -233,7 +233,7 @@ Note: for current and next track commands, you can ask NVDA to announce internal
 
 #### Setting options and announcing option status
 
-Besides track and time information, NVDA allows you to use native Studio commands to change various options such as microphone on or off, automation and so on. As you change these options, NvDA will announce new values either as words or beeps. To change these options, use the Studio commands as follows:
+Besides track and time information, NVDA allows you to use native Studio commands to change various options such as microphone on or off, automation and so on. As you change these options, NVDA will announce new values either as words or beeps. To change these options, use the Studio commands as follows:
 
 * A: Toggle automation.
 * L: Line-in.
@@ -266,7 +266,7 @@ Note: When the microphone is turned on with or without fade, pressing M from SPL
 
 NVDA isn't the only screen reader with scripts for Studio. There are scripts for JAWS for Windows and Window-Eyes that provides similar functionality to NVDA add-on.
 
-The SPL Assistant layer commands described throughout this guide are the default commands when the add-on is first installed. You can change SPL Assistant command layout between NvDA (default) and JAWS by going to Advanced Settings in add-on settings dialog.
+The SPL Assistant layer commands described throughout this guide are the default commands when the add-on is first installed. You can change SPL Assistant command layout between NVDA (default) and JAWS by going to Advanced Settings in add-on settings dialog.
 
 Following are SPL Assistant command assignments when JAWS for Windows layout is active:
 
@@ -342,7 +342,7 @@ In addition to viewing transcripts in a variety of formats, you can customize wh
 
 Sometimes, you might find that NVDA might be too verbose when announcing status information such as toggling automation from the main playlist window. You can ask NVDA to play beeps instead of announcing status for these options while toggling them.
 
-To change this (which will become permanent), open SPL add-on settings, go to General Add-on Settings dialog, then select Beep for status announcements checkbox. When you change status announcements to beeps, NvDA will play beeps to indicate events such as toggling microphone, end of track announcements and so on. These settings will also work if you are using SPL Controller to toggle Studio options (see below).
+To change this (which will become permanent), open SPL add-on settings, go to General Add-on Settings dialog, then select Beep for status announcements checkbox. When you change status announcements to beeps, NVDA will play beeps to indicate events such as toggling microphone, end of track announcements and so on. These settings will also work if you are using SPL Controller to toggle Studio options (see below).
 
 #### Message verbosity
 
@@ -351,20 +351,20 @@ When status such as automation changes, you may not wish to hear the complete an
 There are two verbosity levels to choose from:
 
 * Beginner: Gives you more verbose information such as which status has changed. For example, when you press A from playlist viewer, you will hear "Automation On/Automation Off".
-* Advanced: Announces just enough information to let you know something has changed. For example, press A from playlist viewer to hear NvDA say "On" or "Off". In this case, you'll know that you've changed automation status.
+* Advanced: Announces just enough information to let you know something has changed. For example, press A from playlist viewer to hear NVDA say "On" or "Off". In this case, you'll know that you've changed automation status.
 
 Note: If you set status announcement to beeps, you'll hear a longer tone when verbosity is set to beginner, and a short tone will be played otherwise (exceptions include microphone alarm). Also, cart edit/insert mode toggle isn't affected.
 
 #### Track and microphone alarms
 
-You can ask NvDA to alert you when a track is ending, end of track intro is approaching, or when microphone is on. The first two are collectively known as "track alarms" and the third is microphone alarm.
+You can ask NVDA to alert you when a track is ending, end of track intro is approaching, or when microphone is on. The first two are collectively known as "track alarms" and the third is microphone alarm.
 
-You can ask NVDA to either play a beep, announce a warning or do both when end of track (outro) or intro is approaching. By default, NVDA will play a beep when five seconds are left on the outro and intro. In contrast, microphone alarm is useful when you wish to know if a microphone is active. you can ask NVDA to play a beep once when the microphone is turned on, or play a periodic reminder as long as microphone is active, with NvDA set to never do this by default.
+You can ask NVDA to either play a beep, announce a warning or do both when end of track (outro) or intro is approaching. By default, NVDA will play a beep when five seconds are left on the outro and intro. In contrast, microphone alarm is useful when you wish to know if a microphone is active. you can ask NVDA to play a beep once when the microphone is turned on, or play a periodic reminder as long as microphone is active, with NVDA set to never do this by default.
 
 To configure these three alarms, press Alt+NVDA+1 to open Alarms settings category in SPL add-on settings screen. From here you can configure:
 
 * Track outro alarm toggle and alarm value in seconds: by default NVDA will notify you five seconds prior to end of a track. You can configure this value between 1 and 59 seconds, or turn this off by unchecking "notify end of track alarm" checkbox.
-* Track intro alarm toggle and alarm value in seconds: by default, five seconds before end of track intros, NvDA will play a beep to let you know of this fact. You can configure this value between 1 and 9 seconds, or turn this off by unchecking "notify song ramp alarm" checkbox.
+* Track intro alarm toggle and alarm value in seconds: by default, five seconds before end of track intros, NVDA will play a beep to let you know of this fact. You can configure this value between 1 and 9 seconds, or turn this off by unchecking "notify song ramp alarm" checkbox.
 * Microphone alarm: this option will let NVDA play a beep when microphone is turned on. By default, NVDA will not do this (value is 0). You can configure this between 0 (off) and 60 seconds.
 * Microphone alarm interval: in addition to playing microphone alarm, NVDA can notify you periodically if microphone is active. You can configure this between 0 (off by default) and 7200 seconds (two hours). If microphone alarm is off, alarm interval will be disabled.
 * Alarm notification (beep by default): NVDA can announce end of track and song intro alarms using beeps, a message, or both.
@@ -381,9 +381,9 @@ If you need to fill an hour slot with a track, you can find one by using time ra
 
 #### Track finder
 
-If you are focused on the track list and wish to find a track (by artist name or by song title), you can use track finder to locate the desired track. To find tracks, press Control+NVDA+F (or SPL Assistant, F), then type the part of the name of the track into the editable combo box that appears. NvDA will locate the track with the given name, or if it cannot find it, will alert you that it cannot do so.
+If you are focused on the track list and wish to find a track (by artist name or by song title), you can use track finder to locate the desired track. To find tracks, press Control+NVDA+F (or SPL Assistant, F), then type the part of the name of the track into the editable combo box that appears. NVDA will locate the track with the given name, or if it cannot find it, will alert you that it cannot do so.
 
-If you have searched for a track before, press NvDA+F3 to find forward or NVDA+Shift+F3 to find backward. You can also choose to search a previously entered term from Track Finder dialog's text entry combo box.
+If you have searched for a track before, press NVDA+F3 to find forward or NVDA+Shift+F3 to find backward. You can also choose to search a previously entered term from Track Finder dialog's text entry combo box.
 
 Note: Track search terms are case-sensitive.
 
@@ -426,7 +426,7 @@ Hint: If you toggle cart edit mode or use cart insert mode, NVDA will remind you
 Note: Cart explorer will not operate properly if:
 
 1. Either you have custom names for your carts or saved your cart with a different name, or loaded other cart banks besides your own. Cart explorer will not pick up cart names for additional cart banks you insert into a cart bank (main, shift, control, alt). For example, if you have cart assignments for main cart bank and add cart entries from another user's main cart bank, cart explorer will not announce cart assignments from the added cart bank. For best results, do not load another cart bank apart from your own, or if you are the only user, do not add any other banks besides default user's cart banks.
-2. If one or more cart banks doesn't exist or your user name starts or ends with whitespace (" "). If this is the case, NvDA will report that some cart banks were not found and will not enter cart explorer.
+2. If one or more cart banks doesn't exist or your user name starts or ends with whitespace (" "). If this is the case, NVDA will report that some cart banks were not found and will not enter cart explorer.
 
 #### Music Library scan
 
@@ -445,7 +445,7 @@ The available options are:
 
 Note: words in parentheses are the options from the scan announcement combo box.
 
-Hint: If you set status announcement to beeps, NVDA will play a high and low tone when the scan starts and completes, respectivley. Also, NvDA will play a middle tone during a scan to alert you that a scan is happening.
+Hint: If you set status announcement to beeps, NVDA will play a high and low tone when the scan starts and completes, respectivley. Also, NVDA will play a middle tone during a scan to alert you that a scan is happening.
 
 Note: to monitor the progress of a library scan from insert tracks window, do not move away from Insert Tracks dialog until the scan is complete. This does not apply if you start library scan monitoring via Studio Options dialog method, as NVDA will announce scan progress from any program including from within Studio. Also, if library scan progress is set to scan count, you may hear repeats. Don't worry - this is the case when it takes a long time to perform library scans.
 
@@ -455,7 +455,7 @@ You can ask Studio to show you temperature and weather information for your loca
 
 #### Metadata streaming
 
-You can ask Studio to use up to five streams to stream track metadata. These include the DSP encoder address and up to four additional URL's, and NvDA can be told to announce if metadata streaming is enabled and connect to predefined servers if any.
+You can ask Studio to use up to five streams to stream track metadata. These include the DSP encoder address and up to four additional URL's, and NVDA can be told to announce if metadata streaming is enabled and connect to predefined servers if any.
 
 To configure when NVDA should announce metadata streaming status and connect to these servers, open add-on settings, select metadata streaming category, and select an option from metadata streaming notification and connection combo box. You can choose between off (not announced and connected), startup (connected and announced when Studio starts) and when switching to an instant switch profile (see instant switch profile section for more details).
 
@@ -588,7 +588,7 @@ Notes:
 
 Note: the following section isn't applicable if broadcast profiles are disabled via command-line switches (see FAQ's).
 
-You can customize NvDA settings to be applied while using a program or during say all. This is called "configuration profiles". By default, you would use normal configuration, and you can create new profiles to be used anywhere or when using an app. Consult NVDA's user guide on configuration profiles.
+You can customize NVDA settings to be applied while using a program or during say all. This is called "configuration profiles". By default, you would use normal configuration, and you can create new profiles to be used anywhere or when using an app. Consult NVDA's user guide on configuration profiles.
 
 StationPlaylist add-on takes this one step further. If you host multiple shows, you can ask NVDA to honor your Studio add-on preferences while broadcasting a particular show. This is achieved via broadcast profiles, a collection of settings to be applied in a given moment upon request.
 
@@ -651,7 +651,7 @@ Note: if you rename the switch profile, the switch profile setting will carry ov
 
 The SPL Controller is a set of commands used everywhere (except Studio itself) to control various aspects of Studio's functionality. For example, you can use this to start playing the next track right after a Skype call, or disable automation for the time being while conducting a live interview or tweeting.
 
-To use these commands, enter SPL Controller layer. NvDA says, "SPL Controller." Then press the keys for the desired function from the list below.
+To use these commands, enter SPL Controller layer. NVDA says, "SPL Controller." Then press the keys for the desired function from the list below.
 
 ### SPL Controller commands
 
@@ -692,7 +692,7 @@ In addition to playing carts when focused on Studio and learning about their ass
 
 ## Quickly switch to SPL Studio
 
-There are times when you might wish to switch quickly to SPL Studio from other programs (for example, if you wish to search a song from the playlist). To switch to SPL Studio from another program, press the command you assigned for this command (for 2.0 and above; for 1.2 and earlier, press NvDA+Shift+grave accent).
+There are times when you might wish to switch quickly to SPL Studio from other programs (for example, if you wish to search a song from the playlist). To switch to SPL Studio from another program, press the command you assigned for this command (for 2.0 and above; for 1.2 and earlier, press NVDA+Shift+grave accent).
 
 ## Broadcasting with stream encoders
 
@@ -702,7 +702,7 @@ StationPlaylist add-on supports various stream encoders, including SAM Encoder f
 
 When you use stream encoders with NVDA, the following commands can be used from the encoder window:
 
-* F9: Connect to a streaming server (for example, SHOUTcast). NVDA announces "connecting", followed by either a beep when connected or error messages (if any). If you tell NvDA to switch to Studio or play the first selected track after connecting, NvDA will switch to Studio window or play the first track when connected to the streaming server, respectively.
+* F9: Connect to a streaming server (for example, SHOUTcast). NVDA announces "connecting", followed by either a beep when connected or error messages (if any). If you tell NVDA to switch to Studio or play the first selected track after connecting, NVDA will switch to Studio window or play the first track when connected to the streaming server, respectively.
 * F10 (SAM encoder only): Disconnect from a streaming server (NVDA will announce, "disconnecting"). If you are using SPL or AltaCast encoders, from the encoders list, press Shift+TAB until you reach "disconnect" button and press ENTER.
 * Control+F9: Connect all encoders at once.
 * Control+F10 (SAM encoder only): Disconnect all encoders.
@@ -759,7 +759,7 @@ Q. Is Studio accessible without using the add-on?
 
 Yes. The benefits of using the add-on are for announcing status information and to make broadcasting more efficient through status messages, alarms and so forth.
 
-Q. In SPL add-on 1.2, when I press NVDA+Grave or NvDA+shift+Grave, NvDA says, "SPL Studio is not running."
+Q. In SPL add-on 1.2, when I press NVDA+Grave or NVDA+shift+Grave, NVDA says, "SPL Studio is not running."
 
 You need to run SPL Studio in order for these commands to work.
 
@@ -797,7 +797,7 @@ Yes with one exception: you can use various SPL Assistant layer commands outside
 
 Q. How can I tell NVDA to use a different sound card from the card used for streaming radio shows?
 
-To change sound cards for NVDA, Open NvDA menu, go to Preferences, Settings, then select speech settings category, then select Change button. Alternatively, press Control+NVDA+S to open synthesizer dialog from anywhere. Press TAB to go to output device combo box, select the desired sound card for NVDA, then press ENTER. To switch back to the original sound card, repeat these steps, then choose the original sound card from output device combo box.
+To change sound cards for NVDA, Open NVDA menu, go to Preferences, Settings, then select speech settings category, then select Change button. Alternatively, press Control+NVDA+S to open synthesizer dialog from anywhere. Press TAB to go to output device combo box, select the desired sound card for NVDA, then press ENTER. To switch back to the original sound card, repeat these steps, then choose the original sound card from output device combo box.
 
 Alternatively, you can have different sound cards configured via a manually activated configuration profile that you can switch to while using Studio. First, open Configuration profiles dialog (Control+NVDA+P) and define a new manual profile. With the new profile active, select a sound card. Then switch back to the normal profile.
 
@@ -807,9 +807,9 @@ When you exit cart edit mode, cart explorer will reflect latest cart assignments
 
 Q. When I try to switch to Studio, NVDA says, "SPL minimized."
 
-You can ask Studio to run from system tray. If this is the case, NvDA will announce that Studio is minimized to system tray. To open Studio, go to system tray, select Studio icon and open pop-up menu. Select "restore" from the menu that appears.
+You can ask Studio to run from system tray. If this is the case, NVDA will announce that Studio is minimized to system tray. To open Studio, go to system tray, select Studio icon and open pop-up menu. Select "restore" from the menu that appears.
 
-Q. When I arrow through tracks, NvDA only announces artist name and the status of the check box.
+Q. When I arrow through tracks, NVDA only announces artist name and the status of the check box.
 
 You need to have "report object descriptions" turned on. Go to NVDA menu, preferences, then Object presentation. Enable reporting of descriptions. Also, You can ask NVDA to announce track descriptions only in Studio via Configuration Profiles dialog under app-based triggers (to do this, open Configuration Profiles while Studio is focused; when creating a profile, select SPLStudio, then while Studio is active, change the desired settings).
 
@@ -956,7 +956,7 @@ There is a dedicated mailing list for users of NVDA and SPL, which can be found 
 
 Q. Can I test the absolute latest version of the add-on for testing purposes?
 
-Yes (called Studio Add-on Test Drive program). Anyone can test latest version for free. First, subscribe to NvDA SPL list, then look for messages regarding Test Drive builds (sometimes called development snapshots). Some snapshot builds are bleeding-edge code and are unstable at times, so don't use these builds in a production environment.
+Yes (called Studio Add-on Test Drive program). Anyone can test latest version for free. First, subscribe to NVDA SPL list, then look for messages regarding Test Drive builds (sometimes called development snapshots). Some snapshot builds are bleeding-edge code and are unstable at times, so don't use these builds in a production environment.
 
 Q. I keep hearing about LTS releases. What are they?
 
@@ -1023,7 +1023,7 @@ There is a dedicated forum for people using StationPlaylist suite, and you can s
 
 Lastly, if you'd like to take part in shaping the future of the Studio add-on and help test new features, you can join the Studio Add-on Test Drive program available to NVDA SPL list members. Whenever new features are available, you'll be a part of the first group of users to experiment with a new feature and provide feedback.
 
-Credits: I (Joseph) would like to thank the following people for giving me and others inspirations behind the StationPlaylist add-on for NvDA:
+Credits: I (Joseph) would like to thank the following people for giving me and others inspirations behind the StationPlaylist add-on for NVDA:
 
 * Geoff Shang: For coding the initial version of the add-on and making it available.
 * Jamie Teh from NV access: For providing a workaround for track listings.
