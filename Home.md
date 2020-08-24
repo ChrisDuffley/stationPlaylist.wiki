@@ -1,6 +1,6 @@
 # StationPlaylist Studio
 
-Welcome to StationPlaylist Studio wiki. Here you'll find resources such as add-on readme, add-on guide and podcasts explaining how SPL add-on works with NvDA.
+Welcome to StationPlaylist add-on wiki. Here you'll find resources such as add-on readme, add-on guide and podcasts explaining how SPL add-on works with NVDA.
 
 ## Add-on readme
 
