@@ -105,7 +105,7 @@ Notes:
 
 ### Updating Studio add-on
 
-From time to time, the add-on receives updates that include new and changed features, bug fixes and so on. Provided that NVDA lets you update add-ons, you can easily update to new releases by installing Add-on Updater add-on. after installing it, go to NVDA menu, select Tools, and select "check for add-on updates". If there are add-on updates availible and one of them happens to be StationPlaylist, select the entry for StationPlaylist and select "update". Add-on Updater will then download and install add-on updates and ask you to restart once finished.
+From time to time, the add-on receives updates that include new and changed features, bug fixes and so on. Provided that NVDA lets you update add-ons, you can easily update to new releases by installing Add-on Updater add-on. after installing it, go to NVDA menu, select Tools, and select "check for add-on updates". If there are add-on updates available and one of them happens to be StationPlaylist, select the entry for StationPlaylist and select "update". Add-on Updater will then download and install add-on updates and ask you to restart once finished.
 
 ### Welcome dialog
 
@@ -613,7 +613,7 @@ Broadcast profiles are managed from SPL broadcast profiles dialog, accessed by p
 * Activate: activates the selected profile. Alternatively, pressing Enter from broadcast profile list will activate this button. This button will show up if the selected profile is different from the active profile.
 * New: Allows you to create a brand new broadcast profile with default profile-specific settings applied. Profiles are saved into a folder in the add-on folder.
 * Copy: Allows you to create a new profile using settings from an existing profile.
-* Rename: Lets you rename a profile (not availible for normal profile).
+* Rename: Lets you rename a profile (not available for normal profile).
 * Delete: Deletes a profile (say "yes" when prompted; you cannot delete the normal profile).
 * Triggers: Configure profile activation and other settings. See the triggers dialog section for details.
 
