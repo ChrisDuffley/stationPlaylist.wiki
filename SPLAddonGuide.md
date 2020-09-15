@@ -1,6 +1,6 @@
 # StationPlaylist Add-on Guide
 
-Revision: September 2020 for StationPlaylist add-on 20.09
+Revision: September 2020 for StationPlaylist add-on 20.10/20.09.2-LTS
 
 Author: Joseph Lee
 
@@ -190,7 +190,10 @@ To customize column order or exclude certain columns from being announced, open 
 
 To let NVDA only announce column content, from Column Announcement category in add-on settings, uncheck "Include column headers when announcing track information". With this checkbox checked, NVDA may say things such as, "Artist: artist name", and if unchecked, NVDA will only say, "artist name".
 
-Note: To return to default behavior of announcing columns in screen order and/or announce all columns, from Column Announcements category in add-on settings, check "Use screen order". Artist and title are always announced.
+Notes:
+
+1. To return to default behavior of announcing columns in screen order and/or announce all columns, from Column Announcements category in add-on settings, check "Use screen order". Artist and title are always announced.
+2. For version 20.10 and later, the setting to let NVDA announce column headers is deprecated and will be removed from add-on settings. In the future NVDA's own table column header announcement setting (found in Document formatting settings panel) will toggle column header announcement. This is not applicable to 20.09.x.
 
 #### Track comments
 
@@ -567,7 +570,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Column announcement: handles column announcements such as column order. Settings in this category include:
 	* Use screen order when announcing columns (enabled by default): if checked, NVDA will use column order as shown on screen. To use custom column order and/or exclude certain columns from being announced, uncheck this checkbox.
 	* Column inclusion and/or order: check or uncheck columns to be announced and/or customize the announcement order. See column announcements section for details.
-	* Include column headers when announcing track information (enabled by default): if turned on, column header text will be announced along with column content. see column announcement section for details.
+	* Include column headers when announcing track information (enabled by default, deprecated in 20.10 and later): if turned on, column header text will be announced along with column content. see column announcement section for details.
 * Columns explorer: The three buttons in this category opens dialogs where you can configure columns explorer slots when you use Studio, Track Tool, or SPL Creator. See Columns Explorer section for details.
 * Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including which columns to include and column order. See Playlist Transcripts section for details.
 * Status announcement: this category contains four checkboxes to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track.
@@ -602,7 +605,7 @@ As of add-on 20.09, the following settings can be stored in profiles:
 * Microphone alarm interval.
 * Use screen order when announcing columns.
 * Column announcement order and included columns.
-* Include column headers when announcing track information.
+* Include column headers when announcing track information (20.09.x only).
 * Metadata streaming URL's.
 
 Broadcast profiles are managed from SPL broadcast profiles dialog, accessed by pressing Alt+NVDA+P. Profile-related controls are as follows:
