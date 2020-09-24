@@ -1,6 +1,6 @@
 # StationPlaylist development version Add-on Guide
 
-Revision: September 2020 for StationPlaylist add-on 20.10/20.09.2-LTS
+Revision: September 2020 for StationPlaylist add-on 20.11
 
 Author: Joseph Lee
 
@@ -68,7 +68,7 @@ StationPlaylist add-on requires the following:
 * Optional: Remote VT client
 * Optional: an evaluation or registered copy of SAM Encoders.
 * Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
-* NVDA 2019.3 or later. Certain features will require later versions of NVDA.
+* NVDA 2020.1 (2019.3 for 20.09-LTS) or later. Certain features will require later versions of NVDA.
 
 ### Differences between stable and 20.09-LTS releases
 
@@ -76,7 +76,8 @@ Most features are same across stable and 20.09-LTS releases. Some notable differ
 
 * 20.09-LTS supports Studio 5.20 and later, whereas stable versions will support 5.30 and later in a future release.
 * 20.09-LTS uses older NVDA features, whereas stable releases will require more recent NVDA releases for full functionality.
-* Some settings in add-on settings dialog are shown differently depending on version in use.
+* Track columns in Studio's playlist viewer and some settings in add-on settings dialog are shown differently depending on add-on version in use.
+* Custom column order and inclusion setting applies to focus and object navigation in stable releases, whereas it is limited to focused track in 20.09-LTS.
 
 ## Obtaining, installing and updating the add-on
 
@@ -713,7 +714,7 @@ When you use stream encoders with NVDA, the following commands can be used from 
 * Shift+F11: Sets whether Studio will play the first selected track when the selected encoder is connected.
 * Control+F11: allows you to monitor the selected encoder in the background for connection changes. To disable background monitoring of all encoders (of any type), press Control+F11 twice quickly.
 * Control+F12: Select the encoder position you have deleted and let NVDA realign stream labels and encoder settings.
-* Alt+NVDA+0: Opens encoder settings dialog. See encoder settings section for details.
+* Alt+NVDA+0 and F12: Opens encoder settings dialog. See encoder settings section for details.
 
 Notes:
 
