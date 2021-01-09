@@ -1,6 +1,6 @@
 # StationPlaylist development version Add-on Guide
 
-Revision: December 2020 for StationPlaylist add-on 21.01
+Revision: January 2021 for StationPlaylist add-on 21.01
 
 Author: Joseph Lee
 
@@ -975,7 +975,7 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a version of the StationPlaylist add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
 
-As of 2020, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x, the current LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
+As of 2021, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x, the current LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
@@ -995,7 +995,7 @@ In August 2017, NV Access announced that NVDA 2017.3 is the last version to supp
 
 Q. What are update channels?
 
-With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2020, there are three regular and two limited time channels:
+With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2021, there are three regular and two limited time channels:
 
 * Canary (or source code level; regular channel): This includes development branches other than the ones below and is meant for add-on developers (currently one).
 * Try builds (limited distribution): sometimes called "offline try builds", meant to troubleshoot issues with one or more broadcasters.
