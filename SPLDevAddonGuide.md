@@ -1,6 +1,6 @@
 # StationPlaylist development version Add-on Guide
 
-Revision: February 2021 for StationPlaylist add-on 21.03
+Revision: April 2021 for StationPlaylist add-on 21.06
 
 Author: Joseph Lee
 
@@ -63,22 +63,12 @@ Certain commands will work across Studio and apps listed above, while others are
 
 StationPlaylist add-on requires the following:
 
-* An evaluation or a registered copy of StationPlaylist Studio 5.30 (5.20 for 20.09-LTS) or later installed on a computer running Windows 7 Service Pack 1 or later.
-* Optional: an evaluation or registered copy of StationPlaylist Creator and/or StationPlaylist Streamer, version 5.20 or later.
+* An evaluation or a registered copy of StationPlaylist Studio 5.30 or later installed on a computer running Windows 7 Service Pack 1 or later.
+* Optional: an evaluation or registered copy of StationPlaylist Creator and/or StationPlaylist Streamer, version 5.30 or later.
 * Optional: Remote VT client
 * Optional: an evaluation or registered copy of SAM Encoders.
 * Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
-* NVDA 2020.3 (2019.3 for 20.09-LTS) or later. Certain features will require later versions of NVDA.
-
-### Differences between stable and 20.09-LTS releases
-
-Most features are same across stable and 20.09-LTS releases. Some notable differences include:
-
-* 20.09-LTS supports Studio 5.20 and later, whereas stable versions will support 5.30 and later starting with 21.01.
-* 20.09-LTS uses older NVDA features, whereas stable releases will require more recent NVDA releases for full functionality.
-* Track columns in Studio's playlist viewer and some settings in add-on settings dialog are shown differently depending on add-on version in use.
-* Custom column order and inclusion setting applies to focus and object navigation in stable releases, whereas it is limited to focused track in 20.09-LTS.
-* Column header announcement for tracks is managed through add-on settings in 20.09-LTS, whereas NVDA's table row/column header announcement will be used in stable releases.
+* NVDA 2020.4 or later. Certain features will require later versions of NVDA.
 
 ## Obtaining, installing and updating the add-on
 
@@ -192,18 +182,13 @@ To customize column order or exclude certain columns from being announced, open 
 * Column inclusion: from a list of column checkboxes, check or uncheck columns you wish NVDA to announce or suppress, respectively.
 * Column order: This list shows column announcement order. Use up/down buttons to change column order position for the selected column.
 
-To let NVDA only announce column content:
-
-* 20.09-LTS: From Column Announcement category in add-on settings, uncheck "Include column headers when announcing track information".
-* 21.01 and later: from NVDA's document formatting settings panel, uncheck "Row/column headers".
-
-With the setting turned on, NVDA may say things such as, "Artist: artist name", otherwise NVDA will say, "artist name".
+To let NVDA only announce column content, from NVDA's document formatting settings panel, uncheck "Row/column headers". With the setting turned on, NVDA may say things such as, "Artist: artist name", otherwise NVDA will say, "artist name".
 
 Notes:
 
 1. To return to default behavior of announcing columns in screen order and/or announce all columns, from Column Announcements category in add-on settings, check "Announce columns in the order shown on screen". Artist and title are always announced.
 2. You can quickly toggle screen versus custom column order announcement for track columns by pressing NVDA+V while focused on a track in Studio's playlist viewer.
-3. To make column header announcement setting applicable in Studio while using add-on 21.01 or later, create a configuration profile (either manually activated or an app-specific profile for Studio).
+3. To make column header announcement setting applicable in Studio, create a configuration profile (either manually activated or an app-specific profile for Studio).
 
 #### Track comments
 
@@ -580,7 +565,6 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Column announcement: handles column announcements such as column order. Settings in this category include:
 	* Announce columns in the order shown on screen (enabled by default): if checked, NVDA will use column order as shown on screen when announcing track columns (applicable to Studio's playlist viewer only). To use custom column order and/or exclude certain columns from being announced, uncheck this checkbox.
 	* Column inclusion and/or order: check or uncheck columns to be announced and/or customize the announcement order. See column announcements section for details.
-	* Include column headers when announcing track information (20.09-LTS only, enabled by default): if turned on, column header text will be announced along with column content. see column announcement section for details.
 * Columns explorer: The three buttons in this category opens dialogs where you can configure columns explorer slots when you use Studio, Track Tool, or SPL Creator. See Columns Explorer section for details.
 * Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including which columns to include and column order. See Playlist Transcripts section for details.
 * Status announcement: this category contains four checkboxes to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track.
@@ -605,7 +589,7 @@ StationPlaylist add-on takes this one step further. If you host multiple shows, 
 
 So far, we've dealt with only one profile: normal profile. By default, NVDA uses default broadcast profile when adjusting settings. You can then use this profile to create new profiles based on this profile, or create a new profile with default settings applied.
 
-As of add-on 20.09, the following settings can be stored in profiles:
+As of add-on 21.04, the following settings can be stored in profiles:
 
 * End of track notification toggle.
 * End of track alarm.
@@ -615,7 +599,6 @@ As of add-on 20.09, the following settings can be stored in profiles:
 * Microphone alarm interval.
 * Announce columns in the order shown on screen.
 * Column announcement order and included columns.
-* Include column headers when announcing track information (20.09-LTS only).
 * Metadata streaming URL's.
 
 Broadcast profiles are managed from SPL broadcast profiles dialog, accessed by pressing Alt+NVDA+P. Profile-related controls are as follows:
@@ -822,7 +805,7 @@ You can ask Studio to run from system tray. If this is the case, NVDA will annou
 
 Q. When I arrow through tracks, NVDA only announces artist name and the status of the check box.
 
-If you are using add-on 20.09-LTS or stable versions prior to 20.11, you need to have "report object descriptions" turned on. Go to NVDA menu, preferences, then Object presentation. Enable reporting of descriptions. Also, You can ask NVDA to announce track descriptions only in Studio via Configuration Profiles dialog under app-based triggers (to do this, open Configuration Profiles while Studio is focused; when creating a profile, select SPLStudio, then while Studio is active, change the desired settings). This isn't applicable if you are using add-on 20.11 or later due to changes made to track announcements.
+If you are using add-on versions prior to 20.11, you need to have "report object descriptions" turned on. Go to NVDA menu, preferences, then Object presentation. Enable reporting of descriptions. Also, You can ask NVDA to announce track descriptions only in Studio via Configuration Profiles dialog under app-based triggers (to do this, open Configuration Profiles while Studio is focused; when creating a profile, select SPLStudio, then while Studio is active, change the desired settings). This isn't applicable if you are using add-on 20.11 or later due to changes made to track announcements.
 
 Q. Which status announcements are affected by different verbosity levels?
 
@@ -975,17 +958,17 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a version of the StationPlaylist add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
 
-As of 2021, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x, the current LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
+As of 2021, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x, the most recent LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
 * Studio versions prior to 5.x: add-on 1.0 to 3.9 (January 2014-June 2015).
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.0 to 15.14 (January 2014-April 2018).
 * Studio 5.1x: Add-on 3.2 to 18.09.13 (November 2014-December 2019).
-* Studio 5.20: Add-on 16.11 to 20.09.x (November 2016-April 2021).
-* Studio 5.3x: Add-on 17.11 to 21.x (November 2017-July 2021).
-* Studio 5.40: Add-on 19.11 to 21.x (November 2019-July 2021).
-* Studio 5.50: Add-on 20.11 to 21.x (November 2020-July 2021).
+* Studio 5.20: Add-on 16.11 to 20.09.7 (November 2016-April 2021).
+* Studio 5.3x: Add-on 17.11 to 21.x (November 2017-August 2021).
+* Studio 5.40: Add-on 19.11 to 21.x (November 2019-August 2021).
+* Studio 5.50: Add-on 20.11 to 21.x (November 2020-August 2021).
 
 Note: the schedule above is subject to change.
 
