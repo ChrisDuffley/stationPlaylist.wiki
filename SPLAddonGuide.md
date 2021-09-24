@@ -1,6 +1,6 @@
 # StationPlaylist Add-on Guide
 
-Revision: August 2021 for StationPlaylist add-on 21.08
+Revision: October 2021 for StationPlaylist add-on 21.10
 
 Author: Joseph Lee
 
@@ -66,7 +66,7 @@ StationPlaylist add-on requires the following:
 * Optional: Remote VT client
 * Optional: an evaluation or registered copy of SAM Encoders.
 * Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
-* NVDA 2020.4 or later. Certain features will require later versions of NVDA.
+* NVDA 2021.2 or later. Certain features will require later versions of NVDA.
 
 ## Obtaining, installing and updating the add-on
 
@@ -956,7 +956,7 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a version of the StationPlaylist add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
 
-As of 2021, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x, the most recent LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
+As of 2021, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x (September 2020-April 2021), the most recent LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
@@ -964,9 +964,9 @@ Q. Which versions of Studio are supported by which add-on releases?
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.0 to 15.14 (January 2014-April 2018).
 * Studio 5.1x: Add-on 3.2 to 18.09.13 (November 2014-December 2019).
 * Studio 5.20: Add-on 16.11 to 20.09.7 (November 2016-April 2021).
-* Studio 5.3x: Add-on 17.11 to 21.x (November 2017-August 2021).
-* Studio 5.40: Add-on 19.11 to 21.x (November 2019-August 2021).
-* Studio 5.50: Add-on 20.11 to 21.x (November 2020-August 2021).
+* Studio 5.3x: Add-on 17.11 to 22.01 (November 2017-January 2022).
+* Studio 5.40: Add-on 19.11 to 22.01 (November 2019-January 2022).
+* Studio 5.50: Add-on 20.11 to 22.01 (November 2020-January 2022).
 
 Note: the schedule above is subject to change.
 
