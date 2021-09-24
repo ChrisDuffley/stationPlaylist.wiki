@@ -4,6 +4,8 @@ Revision: October 2021 for StationPlaylist add-on 21.10
 
 Author: Joseph Lee
 
+IMPORTANT: as of January 1, 2022, Joseph Lee no longer maintains StationPlaylist add-on.
+
 ## Introduction
 
 Thank you for choosing StationPlaylist add-on for NVDA. This add-on guide is designed to get you started using StationPlaylist Studio and related applications with NVDA.
