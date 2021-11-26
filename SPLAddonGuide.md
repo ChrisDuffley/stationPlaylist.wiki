@@ -969,6 +969,7 @@ Q. Which versions of Studio are supported by which add-on releases?
 * Studio 5.3x: Add-on 17.11 to 22.01 (November 2017-January 2022).
 * Studio 5.40: Add-on 19.11 to 22.01 (November 2019-January 2022).
 * Studio 5.50: Add-on 20.11 to 22.01 (November 2020-January 2022).
+* Studio 6.00: Add-on 21.11 to 22.01 (November 2021-January 2022).
 
 Note: the schedule above is subject to change.
 
