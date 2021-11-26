@@ -18,7 +18,7 @@ In 2020, the add-on has gone through another major change: removal of unnecessar
 
 Another big change in 2020 was removing unnecessary and problematic features. For years, Window-Eyes users were supported by having a dedicated command layout in SPL Assistant layer. As Window-Eyes usage has declined, the dedicated command layout was removed. Another removed feature is time-based (triggered) broadcast profiles as it became clear that defining instant switch profiles were enough, coupled with design problems in the feature itself that showed up in recent years. Just like add-on update feature, time-based profiles feature will be described to provide historical overview.
 
-2021 may turn out to be a turning point for the add-on. I (Joseph Lee) will be stepping down from maintaining this add-on. My hope is that new maintainers (whoever might be) will step up and improve this add-on greatly.
+2021 may turn out to be a turning point for the add-on. I (Joseph Lee) will be stepping down from maintaining this add-on, effective January 1, 2022. My hope is that new maintainers (whoever might be) will step up and improve this add-on greatly.
 
 ## Introduction
 
