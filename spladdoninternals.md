@@ -2,7 +2,7 @@
 
 Author: Joseph Lee
 
-Based on StationPlaylist Add-on for NVDA 21.10
+Based on StationPlaylist Add-on for NVDA 22.01
 
 ## 2021 Preface and notes
 
