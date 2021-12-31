@@ -1,6 +1,14 @@
 # StationPlaylist Add-on Changelog #
 
-This page lists changelog for old StationPlaylist add-on releases. As of October 2021, changelog for 1.0 to 21.10 are listed. For changes for newer versions, read the add-on readme file.
+This page lists changelog for old StationPlaylist add-on releases. As of January 2022, changelog for 1.0 to 22.01 are listed. For changes for newer versions, read the add-on readme file.
+
+## Version 22.01
+
+* If add-on specific command-line switches such as "--spl-configinmemory" is specified when starting NVDA, NVDA will no longer add the specified parameter each time NVDA and/or Studio runs. Restart NVDA to restore normal functionality (without command-line switches).
+
+## Version 21.11
+
+* Initial support for StationPlaylist suite 6.0.
 
 ## Version 21.10
 
