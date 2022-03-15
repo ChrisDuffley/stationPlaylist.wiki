@@ -1,133 +1,169 @@
-# StationPlaylist Studio #
+# StationPlaylist #
 
 * Authors: Geoff Shang, Joseph Lee and other contributors
 * Download [stable version][1]
-* Download [development version][2]
+* NVDA compatibility: 2021.3 and later
 
-This add-on package provides improved usage of StationPlaylist Studio, as well as providing utilities to control the Studio from anywhere.
+Note: I (Joseph Lee) am looking for people who will maintain StationPlaylist add-on from January 1, 2022 onwards.
 
-For more information about the add-on, read the [add-on guide][3].
+This add-on package provides improved usage of StationPlaylist Studio and other StationPlaylist apps, as well as providing utilities to control Studio from anywhere. Supported apps include Studio, Creator, Track Tool, VT Recorder, and Streamer, as well as SAM, SPL, and AltaCast encoders.
 
-IMPORTANT: This add-on requires NVDA 2015.3 or later and StationPlaylist Studio 5.00 or later. If you have installed NVDA 2016.1 or later on Windows 8 and later, disable audio ducking mode.
+For more information about the add-on, read the [add-on guide][2].
+
+IMPORTANT NOTES:
+
+* This add-on requires StationPlaylist suite 5.30 or later.
+* Some add-on features will be disabled or limited if NVDA is running in secure mode such as in logon screen.
+* If using Windows 8 or later, for best experience, disable audio ducking mode.
+* Starting from 2018, [changelogs for old add-on releases][3] will be found on GitHub. This add-on readme will list changes from version 22.03 (2022) onwards.
+* While Studio is running, you can save, reload saved settings, or reset add-on settings to defaults by pressing Control+NVDA+C, Control+NVDA+R once, or Control+NVDA+R three times, respectively. This is also applicable to encoder settings - you can save and reset (not reload) encoder settings if using encoders.
 
 ## Shortcut keys
 
+Most of these will work in Studio only unless otherwise specified.
+
 * Alt+Shift+T from Studio window: announce elapsed time for the currently playing trakc.
 * Control+Alt+T (two finger flick down in SPL touch mode) from Studio window: announce remaining time for the currently playing trakc.
-* NVDA+Shift+F12 (two finger flick up in SPL touch mode) from Studio window: announces broadcaster time such as 5 minutes to top of the hour.
-* Control+NVDA+1 from Studio window: toggles announcement of status messages (such as automation and end of library scan) between words and beeps.
-* Control+NVDA+2 (two finger flick right in SPL mode) from Studio window: Opens end of track setting dialog.
-* Alt+NVDA+2 (two finger flick left in SPL mode) from Studio window: Opens song intro alarm setting dialog.
-* Control+NVDA+3 from Studio window: Toggles cart explorer to learn cart assignments.
-* Control+NVDA+4 from Studio window: Opens microphone alarm dialog.
-* Control+NVDA+f from Studio window: Opens a dialog to find a track based on artist or song name. Press NvDA+F3 to find forward or NVDA+Shift+F3 to find backward.
+* NVDA+Shift+F12 (two finger flick up in SPL touch mode) from Studio window: announces broadcaster time such as 5 minutes to top of the hour. Pressing this command twice will announce minutes and seconds till top of the hour.
+* Alt+NVDA+1 (two finger flick right in SPL mode) from Studio window: Opens alarms category in Studio add-on configuration dialog.
+* Alt+NVDA+1 from Creator's Playlist Editor and Remote VT playlist editor: Announces scheduled time for the loaded playlist.
+* Alt+NVDA+2 from Creator's Playlist Editor and Remote VT playlist editor: Announces total playlist duration.
+* Alt+NVDA+3 from Studio window: Toggles cart explorer to learn cart assignments.
+* Alt+NVDA+3 from Creator's Playlist Editor and Remote VT playlist editor: Announces when the selected track is scheduled to play.
+* Alt+NVDA+4 from Creator's Playlist Editor and Remote VT playlist editor: Announces rotation and category associated with the loaded playlist.
+* Control+NVDA+f from Studio window: Opens a dialog to find a track based on artist or song name. Press NVDA+F3 to find forward or NVDA+Shift+F3 to find backward.
 * Alt+NVDA+R from Studio window: Steps through library scan announcement settings.
 * Control+Shift+X from Studio window: Steps through braille timer settings.
-* Control+NVDA+0 from Studio window: Opens the Studio add-on configuration dialog.
-* Control+NVDA+- (hyphen) from Studio window: Send feedback to add-on developer using the default email client.
+* Control+Alt+left/right arrow (while focused on a track in Studio, Creator, Remote VT, and Track Tool): Move to previous/next track column.
+* Control+Alt+Home/End (while focused on a track in Studio, Creator, Remote VT, and Track Tool): Move to first/last track column.
+* Control+Alt+up/down arrow (while focused on a track in Studio, Creator, Remote VT, and Track Tool): Move to previous/next track and announce specific columns.
+* Control+NVDA+1 through 0 (while focused on a track in Studio, Creator (including Playlist Editor), Remote VT, and Track Tool): Announce column content for a specified column (first ten columns by default). Pressing this command twice will display column information on a browse mode window.
+* Control+NVDA+- (hyphen while focused on a track in Studio, Creator, Remote VT, and Track Tool): display data for all columns in a track on a browse mode window.
+* NVDA+V while focused on a track (Studio's playlist viewer only): toggles track column announcement between screen order and custom order.
+* Alt+NVDA+C while focused on a track (Studio's playlist viewer only): announces track comments if any.
+* Alt+NVDA+0 from Studio window: Opens the Studio add-on configuration dialog.
+* Alt+NVDA+P from Studio window: Opens the Studio broadcast profiles dialog.
+* Alt+NVDA+F1: Open welcome dialog.
 
 ## Unassigned commands
 
-The following commands are not assigned by default; if you wish to assign it, use Input Gestures dialog to add custom commands.
+The following commands are not assigned by default; if you wish to assign them, use Input Gestures dialog to add custom commands. To do so, from Studio window, open NVDA menu, Preferences, then Input Gestures. Expand StationPlaylist category, then locate unassigned commands from the list below and select "Add", then type the gesture you wish to use.
 
-* Switching to SPL Studio window from any program.
-* SPL Controller layer.
+Important: some of these commands will not work if NVDA is running in secure mode such as from login screen.
+
+* Switching to SPL Studio window from any program (unavailable in secure mode).
+* SPL Controller layer (unavailable in secure mode).
+* Announcing Studio status such as track playback from other programs (unavailable in secure mode).
+* Announcing encoder connection status from any program (unavailable in secure mode).
 * SPL Assistant layer from SPL Studio.
 * Announce time including seconds from SPL Studio.
-* Toggling track dial on or off (works properly while a track is focused; to assign a command to this, move to a track in Studio, then open NVDA's input gestures dialog.).
 * Announcing temperature.
 * Announcing title of next track if scheduled.
 * Announcing title of the currently playing track.
 * Marking current track for start of track time analysis.
 * Performing track time analysis.
+* Take playlist snapshots.
 * Find text in specific columns.
 * Find tracks with duration that falls within a given range via time range finder.
 * Quickly enable or disable metadata streaming.
 
-## Additional commands when using Sam or SPL encoders
+## Additional commands when using encoders
 
-The following commands are available when using Sam or SPL encoders:
+The following commands are available when using encoders:
 
-* F9: connect to a streaming server.
-* F10 (SAM encoder only): Disconnect from the streaming server.
-* Control+F9/Control+F10 (SAM encoder only): Connect or disconnect all encoders, respectivley.
+* F9: connect the selected encoder.
+* F10 (SAM encoder only): Disconnect the selected encoder.
+* Control+F9: Connect all encoders.
+* Control+F10 (SAM encoder only): Disconnect all encoders.
 * F11: Toggles whether NVDA will switch to Studio window for the selected encoder if connected.
 * Shift+F11: Toggles whether Studio will play the first selected track when encoder is connected to a streaming server.
 * Control+F11: Toggles background monitoring of the selected encoder.
-* F12/Control+NVDA+0: Opens a dialog to enter custom label for the selected encoder or stream.
-* Control+F12: opens a dialog to select the encoder you have deleted (to realign stream labels and encoder settings).
+* Control+F12: opens a dialog to select the encoder you have deleted (to realign encoder labels and settings).
+* Alt+NVDA+0 and F12: Opens encoder settings dialog to configure options such as encoder label.
 
 In addition, column review commands are available, including:
 
 * Control+NVDA+1: Encoder position.
-* Control+NVDA+2: stream label.
+* Control+NVDA+2: encoder label.
 * Control+NVDA+3 from SAM Encoder: Encoder format.
-* Control+NVDA+3 from SPL Encoder: Encoder settings.
-* Control+NvDA+4 from SAM Encoder: Encoder connection status.
-* Control+NVDA+4 from SPL Encoder: Transfer rate or connection status.
+* Control+NVDA+3 from SPL and AltaCast Encoder: Encoder settings.
+* Control+NVDA+4 from SAM Encoder: Encoder connection status.
+* Control+NVDA+4 from SPL and AltaCast Encoder: Transfer rate or connection status.
 * Control+NVDA+5 from SAM Encoder: Connection status description.
 
 ## SPL Assistant layer
 
-This layer command set allows you to obtain various status on SPL Studio, such as whether a track is playing, total duration of all tracks for the hour and so on. From SPL Studio window, press the SPL Assistant layer command, then press one of the keys from the list below.
+This layer command set allows you to obtain various status on SPL Studio, such as whether a track is playing, total duration of all tracks for the hour and so on. From any SPL Studio window, press the SPL Assistant layer command, then press one of the keys from the list below (one or more commands are exclusive to playlist viewer). You can also configure NVDA to emulate commands from other screen readers.
 
-The available status information are:
+The available commands are:
 
 * A: Automation.
-* C: Title for the currently playing track.
-* D (R when compatibility mode is active): Remaining duration for the playlist or for the current hour (configurable from add-on settings/advanced settings). Note that for large playlists spanning multiple hours, the time reported would be off by several seconds.
+* C (Shift+C  in JAWS layout): Title for the currently playing track.
+* C (JAWS layout): Toggle cart explorer (playlist viewer only).
+* D (R in JAWS layout): Remaining duration for the playlist (if an error message is given, move to playlist viewer and then issue this command).
 * E: Metadata streaming status.
+* Shift+1 through Shift+4, Shift+0: Status for individual metadata streaming URL's (0 is for DSP encoder).
+* F: Find track (playlist viewer only).
 * H: Duration of music for the current hour slot.
-* Shift+H: Total duration of selected tracks for this hour slot (from the track list, press SPACE to select or uncheck the track to play).
-* I (L when compatibility mode is active): Listener count.
-* K: Move to the marked track.
-* Control+K: Set the current track as the place marker track.
-* L (Shift+L when compatibility mode is active): Line in.
+* Shift+H: Remaining track duration for the hour slot.
+* I (L in JAWS layout): Listener count.
+* K: Move to the marked track (playlist viewer only).
+* Control+K: Set the current track as the place marker track (playlist viewer only).
+* L (Shift+L in JAWS layout): Line in.
 * M: Microphone.
 * N: Title for the next scheduled track.
 * P: Playback status (playing or stopped).
 * Shift+P: Pitch of the current track.
-* R (Shift+E when compatibility mode is active): Record to file enabled/disabled.
+* R (Shift+E in JAWS layout): Record to file enabled/disabled.
 * Shift+R: Monitor library scan in progress.
-* S: Track starts in (scheduled).
-* T: Cart edit mode on/off.
+* S: Track starts (scheduled).
+* Shift+S: Time until selected track will play (track starts in).
+* T: Cart edit/insert mode on/off.
 * U: Studio up time.
 * W: Weather and temperature if configured.
 * Y: Playlist modified status.
-* F9: Mark current track for track time analysis.
-* F10: Perform track time analysis.
+* F8: Take playlist snapshots (number of tracks, longest track, etc.).
+* Shift+F8: Request playlist transcripts in numerous formats.
+* F9: Mark current track for start of playlist analysis (playlist viewer only).
+* F10: Perform track time analysis (playlist viewer only).
 * F12: Switch between current and a predefined profile.
 * F1: Layer help.
-* Shift+F1: Opens online user guide.
 
 ## SPL Controller
 
 The SPL Controller is a set of layered commands you can use to control SPL Studio anywhere. Press the SPL Controller layer command, and NVDA will say, "SPL Controller." Press another command to control various Studio settings such as microphone on/off or play the next track.
 
+Important: SPL Controller layer commands are disabled if NVDA is running in secure mode.
+
 The available SPL Controller commands are:
 
-* Press P to play the next selected track.
-* Press U to pause or unpause playback.
-* Press S to stop the track with fade out, or to stop the track instantly, press T.
-* Press M or Shift+M to turn on or off the microphone, respectively, or press N to enable microphone without fade.
-* Press A to enable automation or Shift+A to disable it.
-* Press L to enable line-in input or Shift+L to disable it.
-* Press R to hear remaining time for the currently playing track in seconds.
-* Press Shift+R to get a report on library scan progress.
-* Press E to get count and labels for encoders being monitored.
-* Press F1 to show a help dialog which lists available commands.
+* P: Play the next selected track.
+* U: Pause or unpause playback.
+* S: Stop the track with fade out.
+* T: Instant stop.
+* M: Turn on microphone.
+* Shift+M: Turn off microphone.
+* A: Turn on automation.
+* Shift+A: Turn off automation.
+* L: Turn on line-in input.
+* Shift+L: Turn off line-in input.
+* R: Remaining time for the currently playing track.
+* Shift+R: Library scan progress.
+* C: Title and duration of the currently playing track.
+* Shift+C: Title and duration of the upcoming track if any.
+* E: Encoder connection status.
+* I: Listener count.
+* Q: Studio status information such as whether a track is playing, microphone is on and others.
+* Cart keys (F1, Control+1, for example): Play assigned carts from anywhere.
+* H: Layer help.
 
-## Track alarms
+## Track and microphone alarms
 
-By default, NvDA will play a beep if five seconds are left in the track (outro) and/or intro. To configure this value as well as to enable or disable them, press Control+NVDA+2 or Alt+NVDA+2 to open end of track and song ramp dialogs, respectively. In addition, use Studio add-on settings dialog to configure if you'll hear a beep, a message or both when alarms are turned on.
-
-## Microphone alarm
-
-You can ask NVDA to play a sound when microphone has been active for a while. Press Control+NVDA+4 to configure alarm time in seconds (0 disables it).
+By default, NVDA will play a beep if five seconds are left in the track (outro) and/or intro, as well as to hear a beep if microphone has been active for a while. To configure track and microphone alarms, press Alt+NVDA+1 to open alarms settings in Studio add-on settings screen. You can also use this screen to configure if you'll hear a beep, a message or both when alarms are turned on.
 
 ## Track Finder
 
-If you wish to quickly find a song by an artist or by song name, from track list, press Control+NVDA+F. Type the name of the artist or the song name. NVDA will either place you at the song if found or will display an error if it cannot find the song you're looking for. To find a previously entered song or artist, press NVDA+F3 or NVDA+Shift+F3 to find forward or backward.
+If you wish to quickly find a song by an artist or by song name, from track list, press Control+NVDA+F. Type or choose the name of the artist or the song name. NVDA will either place you at the song if found or will display an error if it cannot find the song you're looking for. To find a previously entered song or artist, press NVDA+F3 or NVDA+Shift+F3 to find forward or backward.
 
 Note: Track Finder is case-sensitive.
 
@@ -135,247 +171,61 @@ Note: Track Finder is case-sensitive.
 
 Depending on edition, SPL Studio allows up to 96 carts to be assigned for playback. NVDA allows you to hear which cart, or jingle is assigned to these commands.
 
-To learn cart assignments, from SPL Studio, press Control+NVDA+3. Pressing the cart command once will tell you which jingle is assigned to the command. Pressing the cart command twice will play the jingle. Press Control+NvDA+3 to exit cart explorer. See the add-on guide for more information on cart explorer.
-
-## Track Dial
-
-You can use arrow keys to review various information about a track. To turn Track Dial on, while a track is focused in the main playlist viewer, press the command you assigned for toggling Track Dial. Then use left and right arrow keys to review information such as artist, duration and so on.
+To learn cart assignments, from SPL Studio, press Alt+NVDA+3. Pressing the cart command once will tell you which jingle is assigned to the command. Pressing the cart command twice will play the jingle. Press Alt+NVDA+3 to exit cart explorer. See the add-on guide for more information on cart explorer.
 
 ## Track time analysis
 
 To obtain length to play selected tracks, mark current track for start of track time analysis (SPL Assistant, F9), then press SPL Assistant, F10 when reaching end of selection.
 
+## Columns Explorer
+
+By pressing Control+NVDA+1 through 0, you can obtain contents of specific columns. By default, these are first ten columns for a track item (in Studio: artist, title, duration, intro, outro, category, year, album, genre, mood). For playlist editor in Creator and Remote VT client, column data depends on column order as shown on screen. In Studio, Creator's main track list, and Track Tool, column slots are preset regardless of column order on screen and can be configured from add-on settings dialog under columns explorer category.
+
+## Track column announcement
+
+You can ask NVDA to announce track columns found in Studio's playlist viewer in the order it appears on screen or using a custom order and/or exclude certain columns. Press NVDA+V to toggle this behavior while focused on a track in Studio's playlist viewer. To customize column inclusion and order, from column announcement settings panel in add-on settings, uncheck "Announce columns in the order shown on screen" and then customize included columns and/or column order.
+
+## Playlist snapshots
+
+You can press SPL Assistant, F8 while focused on a playlist in Studio to obtain various statistics about a playlist, including number of tracks in the playlist, longest track, top artists and so on. After assigning a custom command for this feature, pressing the custom command twice will cause NVDA to present playlist snapshot information as a webpage so you can use browse mode to navigate (press escape to close).
+
+## Playlist Transcripts
+
+Pressing SPL Assistant, Shift+F8 will present a dialog to let you request playlist transcripts in numerous formats, including in a plain text format, an HTML table or a list.
+
 ## Configuration dialog
 
-From studio window, you can press Control+NVDA+0 to open the add-on configuration dialog. Alternatively, go to NVDA's preferences menu and select SPL Studio Settings item. This dialog is also used to manage broadcast profiles.
+From studio window, you can press Alt+NVDA+0 to open the add-on configuration dialog. Alternatively, go to NVDA's preferences menu and select SPL Studio Settings item. Not all settings are available if NVDA is running in secure mode.
+
+## Broadcast profiles dialog
+
+You can save settings for specific shows into broadcast profiles. These profiles can be managed via SPL broadcast profiles dialog which can be accessed by pressing Alt+NVDA+P from Studio window.
 
 ## SPL touch mode
 
 If you are using Studio on a touchscreen computer running Windows 8 or later and have NVDA 2012.3 or later installed, you can perform some Studio commands from the touchscreen. First use three finger tap to switch to SPL mode, then use the touch commands listed above to perform commands.
 
-## Changes for 6.4
+## Version 22.03
 
-* Fixed a major problem when switching back from an instant switch profile and the instant switch profile becomes active again, seen after deleting a profile that was positioned right before the previously active profile. When attempting to delete a profile, a warning dialog will be shown if an instant switch profile is active.
+This is the last stable version to support Studio 5.30 as wel as Windows 7 Service Pack 1, 8, and 8.1.
 
-## Changes for 6.3
+* NVDA 2021.3 or later is required.
+* A warning message will be displayed when attempting to install the add-on on Windows 7, 8, and 8.1.
+* It is no longer possible to perform the following commands if NVDA is running in secure mode: all SPL Controller layer commands, switching to Studio from other programs, obtaining Studio status and encoder status from other programs.
+* It is no longer possible to copy track comments to the clipboard or add or change comments if NVDA is running in secure mode.
+* It is no longer possible to copy playlist transcripts to clipboard or save it to a file if NVDA is running in secure mode. Only viewing transcripts will be allowed in secure mode.
+* To improve security, online user guide command from SPL Assistant (Shift+F1) has been removed.
+* It is no longer possible to create, copy, rename, delete, or configure instant switch status for broadcast profiles if NVDA is running in secure mode.
+* It is no longer possible to configure advanced add-on settings or reset settings to defaults from add-on settings screen if NVDA is running in secure mode.
+* In Studio, NVDA will no longer do nothing or play error tones if attempting to obtain playlist snapshots (SPL Assistant, F8) if the loaded playlist consists only of hour markers.
+* In Creator 6.0, NVDA will no longer appear to do nothing when one of the columns explorer column is "Date Restriction" as the column has been renamed to "Restrictions".
 
-* Internal security enhancements.
-* When add-on 6.3 or later is first launched on a computer running Windows 8 or later with NVDA 2016.1 or later installed, an alert dialog will be shown asking you to disable audio ducking mode (NVDA+Shift+D). Select the checkbox to suppress this dialog in the future.
-* Added a command to send bug reports, feature suggestions and other feedback to add-on developer (Control+NVDA+dash (hyphen, "-")).
-* Updated translations.
+## Older releases
 
-## Changes for 6.2
+Please see changelog link for release notes for old add-on releases.
 
-* Fixed an issue with playlist remainder command (SPL Assistant, D (R if compatibility mode is on)) where the duration for the current hour was announced as opposed to the entire playlist (the behavior of this command can be configured from advanced settings found in add-on settings dialog).
-* NvDA can now announce name of the currently playing track while using another program (configurable from add-on settings).
-* The setting used to let SPL Controller command invoke SPL Assistant is now honored (previously it was enabled at all times).
-* In SAM encoders, Control+F9 and Control+F10 commands now works correctly.
-* In encoders, when an encoder is first focused and if this encoder is configured to be monitored in the background, NVDA will now start the background monitor automatically.
+[1]: https://addons.nvda-project.org/files/get.php?file=spl
 
-## Changes for 6.1
+[2]: https://github.com/josephsl/stationplaylist/wiki/SPLAddonGuide
 
-* Column announcement order and inclusion, as well as metadata streaming settings are now profile-specific settings.
-* When changing profiles, the correct metadata streams will be enabled.
-* When opening quick metadata streaming settings dialog (command unassigned), the changed settings are now applied to the active profile.
-* When starting Studio, changed how the errors are displayed if the only corrupt profile is the normal profile.
-* When changing certain settings using shortcut keys such as status announcements, fixed an issue where the changed settings are not retained when switching to and from an instant switch profile.
-* When using a SPL Assistant command with a custom gesture defined (such as next track command), it is no longer required to stay in the Studio's playlist viewer to use these commands (they can be performed from other Studio windows).
-
-## Changes for 6.0
-
-* New SPL Assistant commands, including announcing title of the currently playing track (C), announcing status of metadata streaming (E, 1 through 4 and 0) and opening the online user guide (Shift+F1).
-* Ability to package favorite settings as broadcast profiles to be used during a show and to switch to a predefined profile. See the add-on guide for details on broadcast profiles.
-* Added a new setting in add-on settings to control message verbosity (some messages will be shortened when advanced verbosity is selected).
-* Added a new setting in add-on settings to let NVDA announce hours, minutes and seconds for track or playlist duration commands (affected features include announcing elapsed and remaining time for the currently playing track, track time analysis and others).
-* You can now ask NVDA to report total length of a range of tracks via track time analysis feature. Press SPL Assistant, F9 to mark current track as start marker, move to end of track range and press SPL Assistant, F10. These commands can be reassigned so one doesn't have to invoke SPL Assistant layer to perform track time analysis.
-* Added a column search dialog (command unassigned) to find text in specific columns such as artist or part of file name.
-* Added a time range finder dialog (command unassigned) to find a track with duration that falls within a specified range, useful if wishing to find a track to fill an hour slot.
-* Added ability to reorder track column announcement and to suppress announcement of specific columns if "use screen order" is unchecked from add-on settings dialog. Use "manage column announcement" dialog to reorder columns.
-* Added a dialog (command unassigned) to quickly toggle metadata streaming.
-* Added a setting in add-on settings dialog to configure when metadata streaming status should be announced and to enable metadata streaming.
-* Added ability to mark a track as a place marker to return to it later (SPL Assistant, Control+K to set, SPL Assistant, K to move to the marked track).
-* Improved performance when searching for next or previous track text containing the searched text.
-* Added a setting in add-on settings dialog to configure alarm notification (beep, message or both).
-* It is now possible to configure microphone alarm between 0 (disabled) and two hours (7200 seconds) and to use up and down arrow keys to configure this setting.
-* Added a setting in add-on settings dialog to allow microphone active notification to be given periodically.
-* You can now use Track Dial toggle command in Studio to toggle Track Dial in Track Tool provided that you didn't assign a command to toggle Track Dial in Track Tool.
-* Added ability to use SPL Controller layer command to invoke SPL Assistant layer (configurable from advanced Settings dialog found in add-on settings dialog).
-* Added ability for NvDA to use certain SPL Assistant commands used by other screen readers. To configure this, go to add-on settings, select Advanced Settings and check screen reader compatibility mode checkbox.
-* In encoders, settings such as focusing to Studio when connected are now remembered.
-* It is now possible to view various columns from encoder window (such as encoder connection status) via Control+NVDA+number command; consult the encoder commands above.
-* Fixed a rare bug where switching to Studio or closing an NVDA dialog (including Studio add-on dialogs) prevented track commands (such as toggling Track Dial) from working as expected.
-
-## Changes for 5.6
-
-* In Studio 5.10 and later, NVDA no longer announces "not selected" when the selected track is playing.
-* Due to an issue with Studio itself, NVDA will now announce name of the currently playing track automatically. An option to toggle this behavior has been added in studio add-on settings dialog.
-
-## Changes for 5.5
-
-* Play after connecting setting will be remembered when moving away from the encoder window.
-
-## Changes for 5.4
-
-* Performing library scan from Insert Tracks dialog no longer causes NVDA to not announce scan status or play error tones if NVDA is configured to announce library scan progress or scan count.
-* Updated translations.
-
-## Changes for 5.3
-
-* The fix for SAM Encoder (not playing the next track if a track is playing and when the encoder connects) is now available for SPL Encoder users.
-* NVDA no longer plays errors or does not do anything when SPL Assistant, F1 (Assistant help dialog) is pressed.
-
-## Changes for 5.2
-
-* NVDA will no longer allow both settings and alarm dialogs to be opened. A warning will be shown asking you to close the previously opened dialog before opening another dialog.
-* When monitoring one or more encoders, pressing SPL Controller, E will now announce encoder count, encoder ID and stream label(s) if any.
-* NVDA supports connect/disconnect all commands (Control+F9/Control+F10) in SAM encoders.
-* NVDA will no longer play the next track if an encoder connects while Studio is playing a track and Studio is told to play tracks when an encoder is connected.
-* Updated translations.
-
-## Changes for 5.1
-
-* It is now possible to review individual columns in Track Tool via Track Dial (toggle key unassigned). Note that Studio must be active before using this mode.
-* Added a check box in Studio add-on settings dialog to toggle announcement of name of the currently playing cart.
-* Toggling microphone on and off via SPL Controller no longer causes error tones to be played or toggle sound to not be played.
-* If a custom command is assigned for an SPL Assistant layer command and this command is pressed right after entering SPL Assistant, NvDA will now promptly exit SPL Assistant.
-
-## Changes for 5.0
-
-* A dedicated settings dialog for SPL add-on has been added, accessible from NVDA's preferences menu or by pressing Control+NVDA+0 from SPL window.
-* Added ability to reset all settings to defaults via configuration dialog.
-* If some of the settings have errors, only the affected settings will be reset to factory defaults.
-* Added a dedicated SPL touchscreen mode and touch commands to perform various Studio commands.
-* Changes to SPL Assistant layer include addition of layer help command (F1) and removal of commands to toggle listener count (Shift+I) and scheduled time announcement (Shift+S). You can configure these settings in add-on settings dialog.
-* Renamed "toggle announcement" to "status announcement" as beeps are used for announcing other status information such as completion of library scans.
-* Status announcement setting is now retained across sessions. Previously you had to configure this setting manually when Studio starts.
-* You can now use Track Dial feature to review columns in a track entry in Studio's main playlist viewer (to toggle this feature, press the command you assigned for this feature).
-* You can now assign custom commands to hear temperature information or to announce title for the upcoming track if scheduled.
-* Added a checkbox in end of track and song intro alarm dialogs to enable or disable these alarms (check to enable). These can also be "configured" from add-on settings.
-* Fixed an issue where pressing alarm dialog or track finder commands while another alarm  or find dialog is opened would cause another instance of the same dialog to appear. NVDA will pop up a message asking you to close the previously opened dialog first.
-* Cart explorer changes and fixes, including exploring wrong cart banks when user is not focused on playlist viewer. Cart explorer will now check to make sure that you are in playlist viewer.
-* Added ability to use SPL Controller layer command to invoke SPL Assistant (experimental; consult the add-on guide on how to enable this).
-* In encoder windows, NVDA's time and date announcement command (NVDA+F12 by default) will announce time including seconds.
-* You can now monitor individual encoders for connection status and for other messages by pressing Control+F11 while the encoder you wish to monitor is focused (works better when using SAM encoders).
-* Added a command in SPL Controller layer to announce status of encoders being monitored (E).
-* A workaround is now available to fix an issue where NvDA was announcing stream labels for the wrong encoders, especially after deleting an encoder (to realign stream labels, press Control+F12, then select the position of the encoder you have removed).
-
-## Changes for 4.4/3.9
-
-* Library scan function now works in Studio 5.10 (requires latest Studio 5.10 build).
-
-## Changes for 4.3/3.8
-
-* When switching to another part of Studio such as insert tracks dialog while cart explorer is active, NVDA will no longer announce cart messages when cart keys are pressed (for example, locating a track from insert tracks dialog).
-* New SPL Assistant keys, including toggling announcement of scheduled time and listener count (Shift+S and Shift+I, respectively, not saved across sessions).
-* When exiting Studio while various alarm dialogs are opened, NVDA will detect that Studio has been exited and will not save newly modified alarm values.
-* Updated translations.
-
-## Changes for 4.2/3.7
-
-* NVDA will no longer forget to retain new and changed encoder labels when a user logs off or restarts a computer.
-* When the add-on configuration becomes corrupted when NVDA starts, NVDA will restore default configuration and will display a message to inform the user of this fact.
-* In add-on 3.7, focus issue seen when deleting tracks in Studio 4.33 has been corrected (same fix is available for Studio 5.0x users in add-on 4.1).
-
-## Changes for 4.1
-
-* In Studio 5.0x, deleting a track from the main playlist viewer will no longer cause NVDA to announce the track below the newly focused track (more noticeable if the second to last track was deleted, in which case NVDA said "unknown").
-* Fixed several library scan issues in Studio 5.10, including announcing total number of items in the library while tabbing around in the insert tracks dialog and saying "scan is in progress" when attempting to monitor library scans via SPL Assistant.
-* When using a braille display with Studio 5.10 and if a track is checked, pressing SPACE to check a track below no longer causes braille to not reflect the newly checked state.
-
-## Changes for 4.0/3.6
-
-Version 4.0 supports SPL Studio 5.00 and later, with 3.x designed to provide some new features from 4.0 for users using earlier versions of Studio.
-
-* New SPL Assistant keys, including schedule time for the track (S), remaining duration for the playlist (D) and temperature (W if configured). In addition, for Studio 5.x, added playlist modification (Y) and track pitch (Shift+P).
-* New SPL Controller commands, including progress of library scans (Shift+R) and enabling microphone without fade (N). Also, pressing F1 pops up a dialog showing available commands.
-* When enabling or disabling microphone via SPL Controller, beeps will be played to indicate on/off status.
-* Settings such as end of track time are saved to a dedicated configuration file in your user configuration directory and are preserved during add-on upgrades (version 4.0 and later).
-* Added a command (Alt+NvDA+2) to set song intro alarm time between 1 and 9 seconds.
-* In end of track and intro alarm dialogs, you can use up and down arrows to change alarm settings. If a wrong value is entered, alarm value is set to maximum value.
-* Added a command (Control+NVDA+4) to set a time when NVDA will play a sound when microphone has been active for a while.
-* Added a feature to announce time in hours, minutes and seconds (command unassigned).
-* It is now possible to track library scans from Insert Tracks dialog or from anywhere, and a dedicated command (Alt+NVDA+R) to toggle library scan announcement options.
-* Support for Track Tool, including playing a beep if a track has intro defined and commands to announce information on a track such as duration and cue position.
-* Support for StationPlaylist Encoder (Studio 5.00 and later), providing same level of support as found in SAM Encoder support.
-* In encoder windows, NvDA no longer plays error tones when NVDA is told to switch to Studio upon connecting to a streaming server while Studio window is minimized.
-* Errors are no longer heard after deleting a stream with a stream label set on it.
-* It is now possible to monitor introduction and end of track via braille using the braille timer options (Control+Shift+X).
-* Fixed an issue where attempting to switch to Studio window from any program after all windows were minimized caused something else to appear.
-* When using Studio 5.01 and earlier, NVDA will no longer announce certain status information such as scheduled time multiple times.
-
-## Changes for 3.5
-
-* When NVDA is started or restarted while Studio 5.10's main playlist window is focused, NVDA will no longer play error tones and/or not announce next and previous tracks when arrowing through tracks.
-* Fixed an issue when trying to obtain remaining time and elapsed time for a track in later builds of Studio 5.10.
-* Updated translations.
-
-## Changes for 3.4
-
-* In cart explorer, carts involving control key (such as Ctrl+F1) are now handled correctly.
-* Updated translations.
-
-## Changes for 3.3
-
-* When connecting to a streaming server using SAM encoder, it is no longer required to stay in the encoder window until connection is established.
-* Fixed an issue where encoder commands (for example, stream labeler) would no longer work when switching to SAM window from other programs.
-
-## Changes for 3.2
-
-* Added a command in SPL Controller to report remaining time for the currently playing track (R).
-* In SAM encoder window, input help mode message for Shift+F11 command has been corrected
-* In cart explorer, if Studio Standard is in use, NVDA will alert that number row commands are unavailable for cart assignments.
-* In Studio 5.10, track finder no longer plays error tones when searching through tracks.
-* New and updated translations.
-
-## Changes for 3.1
-
-* In SAM Encoder window, added a command (Shift+F11) to tell Studio to play the first track when connected.
-* Fixed numerous bugs when connecting to a server in SAM Encoder, including inability to perform NVDA commands, NVDA not announcing when connection has been established and error tones instead of connection beep being played when connected.
-
-## Changes for 3.0
-
-* Added Cart Explorer to learn cart assignments (up to 96 carts can be assigned).
-* Added new commands, including broadcaster time (NVDA+Shift+F12) and listener count (i) and next track title (n) in SPL Assistant.
-* Toggle messages such as automation are now displayed in braille regardless of toggle announcement setting.
-* When StationPlaylist window is minimized to the system tray (notification area), NVDA will announce this fact when trying to switch to SPL from other programs.
-* Error tones are no longer heard when toggle announcement is set to beeps and status messages other than on/off toggle are announced (example: playing carts).
-* Error tones are no longer heard when trying to obtain information such as remaining time while other Studio window other than track list (such as Options dialog) is focused. If the needed information is not found, NVDA will announce this fact.
-* It is now possible to search a track by artist name. Previously you could search by track title.
-* Support for SAM Encoder, including ability to label the encoder and a toggle command to switch to Studio when the selected encoder is connected.
-* Add-on help is available from the Add-ons Manager.
-
-## Changes for 2.1
-
-* Fixed an issue where user was unable to obtain status information such as automation status when SPL 5.x was first launched while NVDA was running.
-
-## Changes for 2.0
-
-* Some global and app-specific hotkeys were removed so you can assign a custom command from Input Gestures dialog (add-on version 2.0 requires NVDA 2013.3 or later).
-* Added more SPL Assistant commands such as cart edit mode status.
-* You can now switch to SPL Studio even with all windows minimized (may not work in some cases).
-* Increased the end of track alarm range to 59 seconds.
-* You can now search for a track in a playlist (Control+NVDA+F to find, NvDA+F3 or NvDA+Shift+F3 to find forward or backward, respectively).
-* Correct names of combo boxes are now announced by NVDA (e.g. Options dialog and initial SPL setup screens).
-* Fixed an issue where NVDA was announcing wrong information when trying to get remaining time for a track in SPL Studio 5.
-
-## Changes for 1.2
-
-* When Station Playlist 4.x is installed on certain Windows 8/8.1 computers, it is again possible to hear elapsed and remaining times for a track.
-* Updated translations.
-
-## Changes for 1.1
-
-* Added a command (Control+NvDA+2) to set end of track alarm time.
-* Fixed a bug in which field names for certain edit fields were not announced (particularly edit fields in Options dialog).
-* Added various translations.
-
-
-## Changes for 1.0
-
-* Initial release.
-
-[1]: http://addons.nvda-project.org/files/get.php?file=spl
-
-[2]: http://addons.nvda-project.org/files/get.php?file=spl-dev
-
-[3]: https://bitbucket.org/nvdaaddonteam/stationplaylist/wiki/SPLAddonGuide
+[3]: https://github.com/josephsl/stationplaylist/wiki/splchangelog
