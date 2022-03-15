@@ -1,6 +1,6 @@
 # StationPlaylist Add-on Guide
 
-Revision: January 2022 for StationPlaylist add-on 22.01
+Revision: March 2022 for StationPlaylist add-on 22.03
 
 Author: Joseph Lee
 
@@ -63,12 +63,12 @@ Certain commands will work across Studio and apps listed above, while others are
 
 StationPlaylist add-on requires the following:
 
-* An evaluation or a registered copy of StationPlaylist Studio 5.30 or later installed on a computer running Windows 7 Service Pack 1 or later.
-* Optional: an evaluation or registered copy of StationPlaylist Creator and/or StationPlaylist Streamer, version 5.30 or later.
+* An evaluation or a registered copy of StationPlaylist Studio 5.31 or later installed on a computer running Windows 10 or later.
+* Optional: an evaluation or registered copy of StationPlaylist Creator and/or StationPlaylist Streamer, version 5.31 or later.
 * Optional: Remote VT client
 * Optional: an evaluation or registered copy of SAM Encoders.
 * Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
-* NVDA 2021.2 or later. Certain features will require later versions of NVDA.
+* NVDA 2021.3 or later. Certain features will require later versions of NVDA.
 
 ## Obtaining, installing and updating the add-on
 
@@ -86,14 +86,15 @@ Notes:
 
 1. If you are upgrading from a prior version of this add-on, NVDA will ask if you still wish to install the add-on. Say Yes to continue.
 2. If you are upgrading from add-on versions prior to 2.0, remove the previous version first before installing 2.0 or later. This is not the case for users upgrading from 2.0 or later versions.
-3. If you are running Windows 10 and obtained NVDA via Microsoft Store, you cannot install this add-on.
-4. To use touchscreen commands, you need to install NVDA 2012.3 or later on a computer running Windows 8 or later.
+3. If you are running Windows 10 or later and obtained NVDA via Microsoft Store (specifically, NVDA Windows Store edition), you cannot install this add-on.
+4. To use touchscreen commands, you need a touch capable computer with at least five touch points and NVDA must be installed as portable version does not support touch commands.
 5. Once add-on 5.0 or later is installed, you cannot go back to an earlier version of the add-on, especially to a 4.x release.
 6. Downgrading from add-on 6.0 or later to an earlier version will cause broadcast profiles to be lost.
 7. You cannot go back to an earlier version of an add-on after installing add-on 7.0 or later due to configuration format change.
 8. If using NVDA 2016.1 or later, you need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks.
 9. After installing NVDA 2019.3 and add-on 20.01, you cannot go back to an earlier NVDA and add-on releases due to vast differences between Python 2 and 3 sufficient enough to cause the add-on to no longer work.
-10. Installing the add-on on a computer running an unsupported version of Studio is not supported.
+10. Certain commands will be limited or disabled completely if NVDA is running in secure mode such as in secure screens. For best results, do not copy this add-on to secure screens.
+11. Installing the add-on on a computer running an unsupported version of Studio is not supported.
 
 ### Updating Studio add-on
 
@@ -251,7 +252,6 @@ Additional commands and exceptions for SPL Assistant layer include:
 * Shift+R: Report library scan results (number of items scanned) or track current library scan in the background.
 * W: Weather and temperature (see below).
 * F1: Shows a dialog listing available layer commands.
-* Shift+F1: Opens the online user guide using the default web browser.
 * F9: Mark the start of track time analysis.
 * F10: Performs track time analysis. See track time analysis section for more details.
 * F12: Switches between current and an instant switch profile. See instant switch profile section for more details.
@@ -333,6 +333,8 @@ The available transcript formats include:
 All formats listed above will let you view transcripts in a browse mode window or save it to a file. In addition, transcripts in plain text, Markdown table, and CSV formats can be copied to the clipboard.
 
 In addition to viewing transcripts in a variety of formats, you can customize which columns are included and in which order. This can be done via Playlist Transcripts category found in add-on settings. From there, select columns to be included by checking various checkboxes and/or rearrange the presentation order. By default, all columns are included (except status column) and is shown according to default column presentation order as seen by NVDA.
+
+Note: if NVDA is running in secure mode, you cannot copy transcripts to the clipboard or save it to a file.
 
 #### Status announcements
 
@@ -459,7 +461,7 @@ To configure which streams should be enabled, go to manage metadata streaming, t
 
 To quickly enable or disable metadata streaming on the fly, press the command you assigned to open metadata streaming options dialog. Check the stream box to enable or uncheck to disable metadata streaming and click OK.
 
-Note: When toggling metadata streaming on the fly, you can check "Apply to selected profile" checkbox to let NVDA store toggle values to the selected profile to be used next time Studio starts.
+Note: When toggling metadata streaming on the fly, you can check "Apply to selected profile" checkbox to let NVDA store toggle values to the selected profile to be used next time Studio starts. This checkbox is disabled if NVDA is running in secure mode.
 
 #### Using touchscreen commands
 
@@ -542,7 +544,7 @@ One of the strengths of NVDA is that it contains gateways for configuring variou
 
 When add-on settings opens, a list of settings categories will be shown on the left, with settings for the selected category on the right. Select a category from list of categories, or to move between categories, press Control+Tab or Control+Shift+Tab. After configuring settings, select OK to save settings and close the dialog, or select Apply button to save settings and keep the dialog open. To discard changes, select Cancel.
 
-Most of the settings in this dialog were discussed throughout the add-on guide. Here is a complete list of available settings and their options:
+Most of the settings in this dialog were discussed throughout the add-on guide. Here is a complete list of available settings and their options (some settings are unavailable if NVDA is running in secure mode):
 
 * General add-on settings: home to a number of general options, including:
 	* Beep for status announcements (unchecked by default): See status announcement section. Status messages can be announced as beeps or words when this option is checked or unchecked, respectively.
@@ -568,7 +570,7 @@ Most of the settings in this dialog were discussed throughout the add-on guide. 
 * Columns explorer: The three buttons in this category opens dialogs where you can configure columns explorer slots when you use Studio, Track Tool, or SPL Creator. See Columns Explorer section for details.
 * Playlist Transcripts: you can configure various settings related to Playlist Transcripts feature, including which columns to include and column order. See Playlist Transcripts section for details.
 * Status announcement: this category contains four checkboxes to configure announcement of certain status information. These include announcing scheduled time for the selected track, listener count, name of the currently playing cart and position of the player used for playing the current and the next track.
-* Advanced: This category allows you to configure various advanced options. These include:
+* Advanced (unavailable in secure mode): This category allows you to configure various advanced options. These include:
 	* Use SPl Controller to invoke SPL Assistant (disabled by default): If you check this box after assigning a command to invoke SPL Controller layer (see below), you can use SPl Controller command you assigned to invoke SPl Assistant layer. This is useful for people used to other screen readers where a single layer is used to access functions normally performed by both Controller and Assistant layers in NVDA.
 	* Assistant layer layout (NVDA by default): By default, NVDA will use the Assistant layer commands described throughout this user guide. You can choose between this default command set and JAWS for Windows, with layer commands used by these screen reader scripts replacing commands in the SPL Assistant layer. For example, with JAWS for Windows layout active, pressing SPL Assistant, R will announce playlist duration (default is SPL Assistant, D). See the list below for SPL Assistant command changes between layouts.
 
@@ -576,12 +578,12 @@ After configuring the above settings, select OK from main settings dialog to sav
 
 Notes:
 
-* You can use this dialog to reset add-on settings and other data to default values (applied to all profiles). To do this, ggo to Reset category, select Reset settings button, check the checkboxes for various data items (instant switch flag, encoder settings and track comments), then answer yes when prompted. If no checkboxes are checked, only add-on settings will be returned to defaults. The add-on configuration dialog will close automatically once default settings are applied.
+* You can use this dialog to reset add-on settings and other data to default values (applied to all profiles). To do this, ggo to Reset category, select Reset settings button, check the checkboxes for various data items (instant switch flag, encoder settings and track comments), then answer yes when prompted. If no checkboxes are checked, only add-on settings will be returned to defaults. The add-on configuration dialog will close automatically once default settings are applied. Reset category is unavailable if NVDA is running in secure mode.
 * If you attempt to reset settings while an instant switch profile is active, you'll be asked to confirm once more. If you say "no", settings won't return to defaults.
 
 ## Broadcast profiles
 
-Note: the following section isn't applicable if broadcast profiles are disabled via command-line switches (see FAQ's).
+Note: the following section isn't applicable if broadcast profiles are disabled via command-line switches (see FAQ's), and you cannot create, copy, rename, delete, or configure instant switch status for profiles if NVDA is running in secure mode.
 
 You can customize NVDA settings to be applied while using a program or during say all. This is called "configuration profiles". By default, you would use normal configuration, and you can create new profiles to be used anywhere or when using an app. Consult NVDA's user guide on configuration profiles.
 
@@ -605,11 +607,11 @@ Broadcast profiles are managed from SPL broadcast profiles dialog, accessed by p
 
 * Broadcast profile: Lists currently loaded profiles. By default, normal profile is in use (top of the list), with the active profile selected by default. For each profile, a flag will be shown alongside the profile name denoting current profile status, such as whether this profile is the currently active profile. See the next list for more information.
 * Activate: activates the selected profile. Alternatively, pressing Enter from broadcast profile list will activate this button. This button will show up if the selected profile is different from the active profile.
-* New: Allows you to create a brand new broadcast profile with default profile-specific settings applied. Profiles are saved into a folder in the add-on folder.
-* Copy: Allows you to create a new profile using settings from an existing profile.
-* Rename: Lets you rename a profile (not available for normal profile).
-* Delete: Deletes a profile (say "yes" when prompted; you cannot delete the normal profile).
-* Triggers: Configure profile activation and other settings. See the triggers dialog section for details.
+* New (disabled in secure mode): Allows you to create a brand new broadcast profile with default profile-specific settings applied. Profiles are saved into a folder in the add-on folder.
+* Copy (disabled in secure mode): Allows you to create a new profile using settings from an existing profile.
+* Rename (disabled in secure mode): Lets you rename a profile (not available for normal profile).
+* Delete (disabled in secure mode): Deletes a profile (say "yes" when prompted; you cannot delete the normal profile).
+* Triggers (disabled in secure mode): Configure profile activation and other settings. See the triggers dialog section for details.
 
 The possible profile flags are:
 
@@ -620,12 +622,16 @@ Note: Multiple flags can be set on certain profiles.
 
 ### Creating a broadcast profile
 
+Note: you cannot create or copy profiles in secure mode.
+
 There are two ways of creating a broadcast profile: brand new or as a copy. Select the desired option and answer the following questions when the new/copy profile dialog appears:
 
 * Profile name: Enter the profile name, such as the name of a show you are hosting. You cannot enter a name that is already in use.
 * Base profile (when copying a profile): Select the profile that'll become basis for the new profile. Settings from the selected base profile will be copied to the new profile. For brand new profiles, settings from normal configuration minus profile-specific settings will be applied.
 
 ### Renaming and deleting broadcast profiles
+
+Note: you cannot rename or delete profiles in secure mode.
 
 To rename a profile, select "rename" button, then enter the new name for the profile. Just like new profiles, you cannot enter a name that is already used.
 
@@ -635,6 +641,8 @@ Note: You cannot rename or delete the normal profile.
 
 ### Triggers dialog
 
+Note: triggers dialog is disabled in secure mode.
+
 The triggers dialog is used to configure profile switching settings. The following controls are available:
 
 * This is an instant switch profile (checked if this is the case): If you need to use a profile during a show (especially when you don't know the duration of this show), it is best to define the show profile as instant switch profile. Once defined, you can press SPL Assistant, F12 to switch between current and show profile.
@@ -642,6 +650,8 @@ The triggers dialog is used to configure profile switching settings. The followi
 Note: if you rename the switch profile, the switch profile setting will carry over to the just renamed profile. If you delete the selected profile, instant switching setting will become undefined.
 
 ## SPL Controller
+
+Note: SPL Controller is disabled if NVDA is running in secure mode such as in secure screens.
 
 The SPL Controller is a set of commands used everywhere (except Studio itself) to control various aspects of Studio's functionality. For example, you can use this to start playing the next track right after a Skype call, or disable automation for the time being while conducting a live interview or tweeting.
 
@@ -687,6 +697,8 @@ In addition to playing carts when focused on Studio and learning about their ass
 ## Quickly switch to SPL Studio
 
 There are times when you might wish to switch quickly to SPL Studio from other programs (for example, if you wish to search a song from the playlist). To switch to SPL Studio from another program, press the command you assigned for this command (for 2.0 and above; for 1.2 and earlier, press NVDA+Shift+grave accent).
+
+Note: you cannot switch to Studio window from other programs if NVDA is running in secure mode such as in secure screens.
 
 ## Broadcasting with stream encoders
 
@@ -958,7 +970,7 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a version of the StationPlaylist add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
 
-As of 2021, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x (September 2020-April 2021), the most recent LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
+As of 2022, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x (September 2020-April 2021), the most recent LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
@@ -966,10 +978,10 @@ Q. Which versions of Studio are supported by which add-on releases?
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.0 to 15.14 (January 2014-April 2018).
 * Studio 5.1x: Add-on 3.2 to 18.09.13 (November 2014-December 2019).
 * Studio 5.20: Add-on 16.11 to 20.09.7 (November 2016-April 2021).
-* Studio 5.3x: Add-on 17.11 to 22.01 (November 2017-January 2022).
-* Studio 5.40: Add-on 19.11 to 22.01 (November 2019-January 2022).
-* Studio 5.50: Add-on 20.11 to 22.01 (November 2020-January 2022).
-* Studio 6.00: Add-on 21.11 to 22.01 (November 2021-January 2022).
+* Studio 5.3x: Add-on 17.11 to 22.03 (November 2017-March 2022).
+* Studio 5.40: Add-on 19.11 to 22.03 (November 2019-March 2022).
+* Studio 5.50: Add-on 20.11 to 22.03 (November 2020-March 2022).
+* Studio 6.00: Add-on 21.11 to 22.03 (November 2021-March 2022).
 
 Note: the schedule above is subject to change.
 
@@ -998,7 +1010,7 @@ Yes. Add-on Updater must be used to update Studio add-on.
 
 Q. Are there command-line switches unique to this add-on?
 
-Starting with add-on 17.10, it became possible to specify behavior of the add-on via command-line switches. You would pass in these switches when you start NVDA from Run dialog (Windows+R).
+Starting with add-on 17.10, it became possible to specify the behavior of the add-on via command-line switches. You would pass in these switches when you start NVDA from Run dialog (Windows+R).
 
 The switches for this add-on are:
 
@@ -1006,6 +1018,23 @@ The switches for this add-on are:
 * --spl-configinmemory: not only this will use normal profile only, but settings will not be loaded from disk nor saved to it.
 
 If any of these switches are used, broadcast profiles functionality will be disabled.
+
+Q. What is NVDA in secure mode?
+
+NVDA can be configured to run in secure screens, and if this is the case, NVDA restricts users from saving settings, installing add-ons, and viewing the log. In addition to not allowing you from interacting with StationPlaylist suite of applications, the following limitations are present in secure screens:
+
+* SPL Controller layer commands cannot be performed.
+* You cannot switch to Studio from other programs.
+* You cannot obtain Studio and/or encoder status.
+
+In addition, it is possible to run NVDA with secure screen like restrictions while not in secure screens (not recommended). If this happens, the following restrictions will be in place when interacting with SPL suite of applications:
+
+* You cannot create, copy, rename, delete, or configure triggers for broadcast profiles.
+* You cannot save add-on settings, including encoder settings for the add-on.
+* You cannot copy playlist transcripts to the clipboard or save them to a file.
+* You cannot configure advanced add-on settings or reset add-on settings to defaults as these settings categories will be unavailable in add-on settings dialog.
+
+Because of these restrictions, you should not copy StationPlaylist add-on to secure screens, nor run NVDA in secure mode while not in secure screens.
 
 ## Credits and contact information
 
