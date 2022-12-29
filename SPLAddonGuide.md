@@ -1,6 +1,6 @@
 # StationPlaylist Add-on Guide
 
-Revision: March 2022 for StationPlaylist add-on 22.03
+Revision: January 2023 for StationPlaylist add-on 23.01
 
 Author: Joseph Lee
 
@@ -63,12 +63,12 @@ Certain commands will work across Studio and apps listed above, while others are
 
 StationPlaylist add-on requires the following:
 
-* An evaluation or a registered copy of StationPlaylist Studio 5.31 or later installed on a computer running Windows 10 or later.
-* Optional: an evaluation or registered copy of StationPlaylist Creator and/or StationPlaylist Streamer, version 5.31 or later.
+* An evaluation or a registered copy of StationPlaylist Studio 5.40 or later installed on a computer running Windows 10 or later.
+* Optional: an evaluation or registered copy of StationPlaylist Creator and/or StationPlaylist Streamer, version 5.40 or later.
 * Optional: Remote VT client
 * Optional: an evaluation or registered copy of SAM Encoders.
 * Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
-* NVDA 2021.3 or later. Certain features will require later versions of NVDA.
+* NVDA 2022.4 or later. Certain features will require later versions of NVDA.
 
 ## Obtaining, installing and updating the add-on
 
@@ -465,7 +465,7 @@ Note: When toggling metadata streaming on the fly, you can check "Apply to selec
 
 #### Using touchscreen commands
 
-If you have NVDA 2012.3 or later and add-on 5.0 or later installed on a touchscreen computer, you can use touchscreen gestures to perform some add-on commands. These commands are grouped under a touch mode called "SPL mode". While Studio is focused, perform three finger single tap until you switch to SPL mode.
+If you have NVDA installed on a touchscreen computer, you can use touchscreen gestures to perform some add-on commands. These commands are grouped under a touch mode called "SPL mode". While Studio is focused, perform three finger single tap until you switch to SPL mode.
 
 The commands in SPL mode are as follows:
 
@@ -970,7 +970,7 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a version of the StationPlaylist add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
 
-As of 2022, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x (September 2020-April 2021), the most recent LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
+As of 2023, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x (September 2020-April 2021), the most recent LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
@@ -978,16 +978,20 @@ Q. Which versions of Studio are supported by which add-on releases?
 * Studio 5.0x: Add-on 1.0 to 7.5, 15.0 to 15.14 (January 2014-April 2018).
 * Studio 5.1x: Add-on 3.2 to 18.09.13 (November 2014-December 2019).
 * Studio 5.20: Add-on 16.11 to 20.09.7 (November 2016-April 2021).
-* Studio 5.3x: Add-on 17.11 to 22.03 (November 2017-March 2022).
-* Studio 5.40: Add-on 19.11 to 22.03 (November 2019-March 2022).
-* Studio 5.50: Add-on 20.11 to 22.03 (November 2020-March 2022).
-* Studio 6.00: Add-on 21.11 to 22.03 (November 2021-March 2022).
+* Studio 5.3x: Add-on 17.11 to 22.12 (November 2017-December 2022).
+* Studio 5.40: Add-on 19.11 to 23.01 (November 2019-January 2023).
+* Studio 5.50: Add-on 20.11 to 23.01 (November 2020-January 2023).
+* Studio 6.0x: Add-on 21.11 to 23.01 (November 2021-January 2023).
 
 Note: the schedule above is subject to change.
 
 Q. After 2017, can I use the add-on on Windows versions prior to Windows 7 Service Pack 1?
 
 In August 2017, NV Access announced that NVDA 2017.3 is the last version to support Windows releases prior to Windows 7 Service Pack 1. To cater to needs of broadcasters who might be using earlier Windows releases such as Windows XP, add-on 15.x was maintained until April 2018.
+
+Q. From 2023, can I use the add-on on Windows versions prior to Windows 10?
+
+Windows 7 and 8.x are out of support from Microsoft from January 2023. You can use the add-on on these Windows releases but note that support will not be provided. Add-on 23.01 and later will not install on unsupported Windows releases.
 
 Q. What are update channels?
 
