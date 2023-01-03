@@ -1,6 +1,13 @@
 # StationPlaylist Add-on Changelog #
 
-This page lists changelog for old StationPlaylist add-on releases. As of March 2022, changelog for 1.0 to 22.03 are listed. For changes for newer versions, read the add-on readme file.
+This page lists changelog for old StationPlaylist add-on releases. As of January 2023, changelog for 1.0 to 23.01 are listed. For changes for newer versions, read the add-on readme file.
+
+## Version 23.01
+
+* NVDA 2022.3 or later is required.
+* Windows 10 or later is required as Windows 7, 8, and 8.1 are no longer supported by Microsoft as of January 2023.
+* Removed first and last track column commands (Control+Alt+Home/End) as NVDA includes these commands.
+* Removed Streamer app module and buffer size edit field workaround as Streamer has become an alias module for SPL Engine.
 
 ## Version 22.03
 
