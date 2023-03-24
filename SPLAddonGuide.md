@@ -4,7 +4,7 @@ Revision: March 2023 for StationPlaylist add-on 23.04
 
 Author: Joseph Lee
 
-IMPORTANT: as of January 1, 2022, Joseph Lee no longer maintains StationPlaylist add-on.
+IMPORTANT: as of March 24, 2023, Joseph Lee is no longer maintaining this add-on, with Christopher Duffley as new maintainer.
 
 ## Introduction
 
