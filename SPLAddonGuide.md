@@ -1,10 +1,10 @@
 # StationPlaylist Add-on Guide
 
-Revision: March 2023 for StationPlaylist add-on 23.04
+Revision: May 2023 for StationPlaylist add-on 23.05
 
-Author: Joseph Lee
+Author: Christopher Duffley (formerly Joseph Lee)
 
-IMPORTANT: as of March 24, 2023, Joseph Lee is no longer maintaining this add-on, with Christopher Duffley as new maintainer.
+IMPORTANT: as of March 24, 2023, Joseph Lee no longer maintains this add-on.
 
 ## Introduction
 
@@ -1044,11 +1044,10 @@ Because of these restrictions, you should not copy StationPlaylist add-on to sec
 
 If you have suggestions, bug reports or just want to drop by and say hi, you can contact the author using the following contact information:
 
-* Email: joseph.lee22590@gmail.com
-* Twitter: joslee
-* Facebook: josephsl
+* Email: nvda@chrisduffley.com
+* Mastodon: ChrisDuffley@chrisduffley.com
 
-There is a dedicated forum for people using StationPlaylist suite, and you can subscribe by sending an email to stationPlaylist-subscribe@yahoogroups.com. In addition, there is a dedicated mailing list for people using NVDA and Studio, which can be found at https://groups.io/g/nvda-spl.
+There is a dedicated forum for people using StationPlaylist suite, and you can subscribe by sending an email to stationplaylist+subscribe@groups.io. In addition, there is a dedicated mailing list for people using NVDA and Studio, which can be found at https://groups.io/g/nvda-spl.
 
 Lastly, if you'd like to take part in shaping the future of the Studio add-on and help test new features, you can join the Studio Add-on Test Drive program available to NVDA SPL list members. Whenever new features are available, you'll be a part of the first group of users to experiment with a new feature and provide feedback.
 
