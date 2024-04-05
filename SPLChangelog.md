@@ -1,6 +1,13 @@
 # StationPlaylist Add-on Changelog #
 
-This page lists the complete changelog for StationPlaylist add-on releases. As of February 2024, changelog for 1.0 to 24.01 are listed. For more information about this add-on, read the [Add-on Readme File](https://github.com/ChrisDuffley/stationPlaylist/wiki/SPLAddonReadme).
+This page lists the complete changelog for StationPlaylist add-on releases. As of April 2024, changelog for 1.0 to 24.03 are listed. For more information about this add-on, read the [Add-on Readme File](https://github.com/ChrisDuffley/stationPlaylist/wiki/SPLAddonReadme).
+
+## Version 24.03
+
+* Compatible with NVDA 2024.1.
+* NVDA 2023.3.3 or later is required.
+* Support for StationPlaylist suite 6.10.
+* Most commands support speak on demand (NVDA 2024.1) so announcements can be spoken in this mode.
 
 ## Version 24.01
 
