@@ -238,6 +238,7 @@ Besides track and time information, NVDA allows you to use native Studio command
 * N: Microphone on/off without fade.
 * R: Enable or disable record to file.
 * Control+T: Cart edit/insert mode on or off. If status message is set to beeps and if cart insert mode is active, you will hear "insert" when you press this command and status changes to cart insert mode on.
+* Control+D: Control keys enable/disable (Studio 6.10 and later).
 
 To announce current values for these options, enter SPL Assistant layer, then press the corresponding native command from the list above (except where noted). For example, to hear if automation is enabled, enter SPL Assistant then press A.
 
