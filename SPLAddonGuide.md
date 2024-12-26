@@ -1,6 +1,6 @@
 # StationPlaylist Add-on Guide
 
-Revision: May 2023 for StationPlaylist add-on 23.05
+Revision: January 2025 for StationPlaylist add-on 25.01
 
 Author: Christopher Duffley (formerly Joseph Lee)
 
