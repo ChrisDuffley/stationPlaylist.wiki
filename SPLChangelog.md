@@ -1,6 +1,14 @@
 # StationPlaylist Add-on Changelog #
 
-This page lists the complete changelog for StationPlaylist add-on releases. As of April 2024, changelog for 1.0 to 24.03 are listed. For more information about this add-on, read the [Add-on Readme File](https://github.com/ChrisDuffley/stationPlaylist/wiki/SPLAddonReadme).
+This page lists the complete changelog for StationPlaylist add-on releases. As of January 2025, changelog for 1.0 to 25.01 are listed. For more information about this add-on, read the [Add-on Readme File](https://github.com/ChrisDuffley/stationPlaylist/wiki/SPLAddonReadme).
+
+## Version 25.01
+
+* 64-bit Windows 10 21H2 (build 19044) or later is required.
+* Download links for add-on releases are no longer included in add-on documentation. You can download the add-on from NV Access add-on store.
+* Switched linting tool from Flake8 to Ruff and reformatted add-on modules to better align with NVDA coding standards.
+* Removed support for automatic add-on updates feature from Add-on Updater add-on.
+* In Studio 6.10 and later, added a new command in SPL Assistant to announce control keys enabled/disabled status (Control+D).
 
 ## Version 24.03
 
