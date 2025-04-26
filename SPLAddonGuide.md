@@ -1,6 +1,6 @@
-# StationPlaylist Add-on Guide
+# StationPlaylist Add-on User Guide
 
-Revision: January 2025 for StationPlaylist add-on 25.01
+Revision: May 2025 for StationPlaylist add-on 25.05
 
 Author: Christopher Duffley (formerly Joseph Lee)
 
@@ -68,37 +68,19 @@ StationPlaylist add-on requires the following:
 * Optional: Remote VT client
 * Optional: an evaluation or registered copy of SAM Encoders.
 * Optional: AltaCast Winamp plugin (one must copy AltaCast Winamp plugin DLL to Studio's plugins folder for Studio to recognize AltaCast).
-* NVDA 2022.4 or later. Certain features will require later versions of NVDA.
+* NVDA 2024.1 or later. Certain features will require later versions of NVDA.
 
-## Obtaining, installing and updating the add-on
+## Installing and updating the add-on
 
-To download the add-on, click the following link:
-[Download SPL Studio add-on][1]
-
-### Installing StationPlaylist add-on
-
-You can install the add-on in a number of ways:
-
-1. If you are using NVDA 2012.2 or later on your computer or if you are using a portable version of NVDA, go to NVDA menu, select Tools, then choose Manage Add-ons. From Add-ons Manager, select install, then navigate to the folder where you downloaded the add-on file. Press ENTER on the add-on file, and NVDA will ask if you wish to install the add-on. Once installation is complete, NVDA will ask you to restart NVDA for add-on to run.
-2. If you installed NVDA 2012.3 or later on your computer, using the file manager of your choice (Windows Explorer, for example), navigate to the folder where you downloaded the add-on file. Press ENTER, and NVDA will ask if you wish to install the add-on. Once installation is complete, NVDA will ask if you wish to restart NVDA for the add-on to run.
+You can install and update StationPlaylist add-on through NV Access add-on store. By default, the latest stable version of the add-on compatible with the NVDA version you are using will be listed.
 
 Notes:
 
-1. If you are upgrading from a prior version of this add-on, NVDA will ask if you still wish to install the add-on. Say Yes to continue.
-2. If you are upgrading from add-on versions prior to 2.0, remove the previous version first before installing 2.0 or later. This is not the case for users upgrading from 2.0 or later versions.
-3. If you are running Windows 10 or later and obtained NVDA via Microsoft Store (specifically, NVDA Windows Store edition), you cannot install this add-on.
-4. To use touchscreen commands, you need a touch capable computer with at least five touch points and NVDA must be installed as portable version does not support touch commands.
-5. Once add-on 5.0 or later is installed, you cannot go back to an earlier version of the add-on, especially to a 4.x release.
-6. Downgrading from add-on 6.0 or later to an earlier version will cause broadcast profiles to be lost.
-7. You cannot go back to an earlier version of an add-on after installing add-on 7.0 or later due to configuration format change.
-8. If using NVDA 2016.1 or later, you need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks.
-9. After installing NVDA 2019.3 and add-on 20.01, you cannot go back to an earlier NVDA and add-on releases due to vast differences between Python 2 and 3 sufficient enough to cause the add-on to no longer work.
-10. Certain commands will be limited or disabled completely if NVDA is running in secure mode such as in secure screens. For best results, do not copy this add-on to secure screens.
-11. Installing the add-on on a computer running an unsupported version of Studio is not supported.
-
-### Updating Studio add-on
-
-From time to time, the add-on receives updates that include new and changed features, bug fixes and so on. Provided that NVDA lets you update add-ons, you can easily update to new releases by installing Add-on Updater add-on. after installing it, go to NVDA menu, select Tools, and select "check for add-on updates". If there are add-on updates available and one of them happens to be StationPlaylist, select the entry for StationPlaylist and select "update". Add-on Updater will then download and install add-on updates and ask you to restart once finished.
+1. Installing the add-on on a computer running an unsupported version of Studio is not supported.
+2. You need to disable audio ducking (NVDA+Shift+D), otherwise volume of audio from Studio will be lowered each time NVDA speaks.
+3. This add-on includes touchscreen commands. To use touchscreen commands, you need a touch capable computer with at least five touch points and NVDA must be installed as portable version does not support touch commands.
+4. Certain commands will be limited or disabled completely if NVDA is running in secure mode such as in secure screens. For best results, do not copy this add-on to secure screens.
+5. Some add-on commands support speech on demand mode to announce information via speech while keeping other announcements silent.
 
 ### Welcome dialog
 
@@ -106,7 +88,7 @@ When you start Studio after installing the add-on, a welcome dialog will be pres
 
 ## Using SPl suite with NVDA
 
-This section describes features available when using SPL suite of applications with the included add-on.
+This section describes features available when using SPL suite of applications with this add-on.
 
 ### StationPlaylist Studio
 
@@ -123,7 +105,7 @@ NVDA provides two layer command sets when using Studio to perform various tasks 
 
 We'll meet these layer commands and how to use them throughout this guide.
 
-Note: Starting with add-on version 2.0, the layer commands are not assigned so you can assign your own commands. So whenever you see SPL Assistant or SPL Controller, substitute your command (e.g. if you have assigned NVDA+grave accent for SPL Controller, press NVDA+Grave to access SPL Controller layer).
+Note: the layer entry commands are not assigned so you can assign your own commands. So whenever you see SPL Assistant or SPL Controller, substitute your command (e.g. if you have assigned NVDA+grave accent for SPL Controller, press NVDA+Grave to access SPL Controller layer).
 
 #### Playlist Viewer
 
@@ -766,13 +748,13 @@ Q. Is Studio accessible without using the add-on?
 
 Yes. The benefits of using the add-on are for announcing status information and to make broadcasting more efficient through status messages, alarms and so forth.
 
-Q. In SPL add-on 1.2, when I press NVDA+Grave or NVDA+shift+Grave, NVDA says, "SPL Studio is not running."
+Q. When I try to perform SPL Controller or Assistant layer commands, NVDA says, "SPL Studio is not running."
 
 You need to run SPL Studio in order for these commands to work.
 
-Q. After installing SPL add-on 2.0 or later, I cannot switch to SPL Studio, run SPL Controller, etc.
+Q. Some add-on commands do not have keyboard shortcuts.
 
-In version 2.0 and later, some commands were removed. You can get them back by assigning your own commands to the following commands from Input Gestures dialog (see NVDA User Guide for details on Input Gestures dialog):
+You can assign your own commands to the following commands from Input Gestures dialog (see NVDA User Guide for details on Input Gestures dialog):
 
 * Entering SPL Controller layer.
 * Entering SPL Assistant layer.
@@ -788,15 +770,22 @@ In version 2.0 and later, some commands were removed. You can get them back by a
 * Opening a dialog to quickly toggle metadata streaming.
 * Obtaining playlist snapshots.
 
-Q. I installed NVDA 2019.3 and Studio add-on 20.01. Can I downgrade to an earlier release?
+Q. Does the add-on support speech on demand mode?
 
-No. NVDA 2019.3 and Studio add-on 20.01 are strictly Python 3 releases. There are vast differences between Python 2 (earlier) and Python 3 (later) releases of NVDA and this add-on that will cause various add-on features to not work correctly after downgrading.
+Speech on demand mode allows NVDA to speak selected commands such as informational messages while staying silent. The following add-on commands support speech on demand mode:
 
-The affected features are:
-
-* Add-on settings and broadcast profile management.
-* Track comments.
-* Support for Track Tool and Creator.
+* Entering SPL Controller layer.
+* Entering SPL Assistant layer.
+* Obtaining Studio and/or encoder status information from any program.
+* Elapsed and remaining time for a currently playing track.
+* Announcing time in hours, minutes and seconds.
+* Announcing broadcaster time.
+* Announcing weather and temperature information.
+* Announcing title and duration of the next track if any.
+* Announcing title and length of the currently playing track.
+* Obtaining playlist snapshots and playlist duration analysis.
+* Announcing columns and comments for the selected track in Studio.
+* Announcing information on the selected encoder such as encoder label.
 
 Q. Can I use SPL Assistant commands from Studio windows other than playlist viewer?
 
@@ -804,7 +793,7 @@ Yes with one exception: you can use various SPL Assistant layer commands outside
 
 Q. How can I tell NVDA to use a different sound card from the card used for streaming radio shows?
 
-To change sound cards for NVDA, Open NVDA menu, go to Preferences, Settings, then select speech settings category, then select Change button. Alternatively, press Control+NVDA+S to open synthesizer dialog from anywhere. Press TAB to go to output device combo box, select the desired sound card for NVDA, then press ENTER. To switch back to the original sound card, repeat these steps, then choose the original sound card from output device combo box.
+To change sound cards for NVDA, Open NVDA menu, go to Preferences, Settings, then select audio settings category (you can also open this window directly by pressing Control+NVDA+U). Go to output device combo box, select the desired sound card for NVDA, then press ENTER. To switch back to the original sound card, repeat these steps, then choose the original sound card from output device combo box.
 
 Alternatively, you can have different sound cards configured via a manually activated configuration profile that you can switch to while using Studio. First, open Configuration profiles dialog (Control+NVDA+P) and define a new manual profile. With the new profile active, select a sound card. Then switch back to the normal profile.
 
@@ -816,10 +805,6 @@ Q. When I try to switch to Studio, NVDA says, "SPL minimized."
 
 You can ask Studio to run from system tray. If this is the case, NVDA will announce that Studio is minimized to system tray. To open Studio, go to system tray, select Studio icon and open pop-up menu. Select "restore" from the menu that appears.
 
-Q. When I arrow through tracks, NVDA only announces artist name and the status of the check box.
-
-If you are using add-on versions prior to 20.11, you need to have "report object descriptions" turned on. Go to NVDA menu, preferences, then Object presentation. Enable reporting of descriptions. Also, You can ask NVDA to announce track descriptions only in Studio via Configuration Profiles dialog under app-based triggers (to do this, open Configuration Profiles while Studio is focused; when creating a profile, select SPLStudio, then while Studio is active, change the desired settings). This isn't applicable if you are using add-on 20.11 or later due to changes made to track announcements.
-
 Q. Which status announcements are affected by different verbosity levels?
 
 The following toggle announcements are affected by verbosity levels, particularly advanced level where either a shortened text or a short beep will be heard:
@@ -830,8 +815,6 @@ The following toggle announcements are affected by verbosity levels, particularl
 * Record to file.
 * cart edit/insert (prior to December 2016).)
 
-Note: Starting with add-on 16.12/15.4-LTS, cart edit/insert mode toggle will be announced regardless of verbosity level and status announcement type (beep or speech) as cart edit status text also displays cart insert mode status.
-
 Q. How can I monitor a lengthy library scan?
 
 Open Insert Tracks dialog (Control+I). If you've selected progress announcement from library scan announcement options (see above), NVDA will announce the progress of a scan. Don't move away from this window until the scan is complete. Alternativley, you can monitor a lengthy scan from anywhere by using the SPL Assistant method described above.
@@ -839,10 +822,6 @@ Open Insert Tracks dialog (Control+I). If you've selected progress announcement 
 Q. During a library scan, NVDA repeats current scan count.
 
 This is expected if it takes a long time to perform library scans, particularly if scanning an entire drive. Don't worry if you hear repeats.
-
-Q. Is there a way to migrate stream labels from add-on 3.x to 4.x?
-
-No. Due to incompatible formats used when storing stream labels, NVDA will not migrate stream labels from add-on versions earlier than 4.0. If you are using add-on version 4.0 and later, your stream labels and settings will be preserved across add-on upgrades.
 
 Q. I did something and NVDA no longer remembers stream labels and end of track alarm setting.
 
@@ -903,13 +882,6 @@ You can customize announcement and/or order of announcement for the following co
 
 Notice that these are the columns shown in Studio's playlist viewer.
 
-Q. When I perform various add-on commands from Studio 4.33, I get the message, "information not available".
-
-This could be due to following issues:
-
-1. You are using Studio 4.33 with add-on 4.0 or later. Add-on 4.0 does not support Studio versions earlier than 5.00.
-2. Certain commands, especially time commands require that you're focused on the main playlist window. If you open another window such as Options dialog and try to perform some time-related commands, NVDA will announce the message above. This is the case for add-on versions prior to 7.0.
-
 Q. NVDA says "failed to locate Studio window" when trying to perform commands with a playlist loaded.
 
 This is usually caused by a Studio plugin (not the add-on) changing the window class name used to communicate between Studio and external code (including this add-on). To check this, from Studio, open Options/Plugins and see the content of window class name edit field. If it is something other than "SPLStudio", this may indicate that a plugin did change the window class name. To restore various Studio add-on functionality, you need to restore window class name to default (SPLStudio).
@@ -928,7 +900,7 @@ This is likely a result of add-on using only the normal profile via command-line
 
 Q. Can I monitor connection attempts from somewhere other than encoder window?
 
-If you are using add-on version 3.3 and later, you can press F9 or Control+F9 from an encoder window to connect to a streaming server, then move to another program. NVDA will monitor for connection attempt status (connected or an error message).
+Yes. You can press F9 or Control+F9 from an encoder window to connect to a streaming server, then move to another program. NVDA will monitor for connection attempt status (connected or an error message).
 
 Q. How can I monitor all encoders when connecting all of them at once by pressing Control+F9 from SAM encoder window?
 
@@ -951,7 +923,7 @@ You need to disable audio ducking (NVDA+Shift+D).
 
 Q. NVDA responds slowly when I press V from playlist viewer and Studio opens SPL Recorder.
 
-This is one of the limitations of Studio and/or the add-on. One owrkaround is to use a dummy encoder for recording a show.
+This is one of the limitations of Studio and/or the add-on. One workaround is to use a dummy encoder for recording a show.
 
 Q. When I press SPL Controller, then number row key to play carts, NVDA just plays beeps.
 
@@ -971,7 +943,7 @@ LTS stands for long-term support. This is a special version of a software that w
 
 Usually a version of the StationPlaylist add-on for NVDA receives support until the next version is released (typically several weeks to months). However, because there are broadcasters who would like to use a stable version of the add-on for a long time (either because they have to or they cannot upgrade to the latest version of Studio), a long-term support version of the add-on is released every few years to give people time to upgrade to a future stable version of Studio. In addition to longer support period (at least a year), a LTS version of the add-on is the last version to support the oldest stable Studio version, or in some cases, provides compatibility with old NVDA and/or Windows releases.
 
-As of 2023, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x (September 2020-April 2021), the most recent LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
+As of 2025, add-on versions 3.x (September 2014-June 2015), 7.x/15.x (April 2016-April 2018; 15.x since October 2016), and 18.09.x (September 2018-December 2019) were designated as LTS releases, supporting Studio 4.33, 5.01, and 5.1x, respectively. Version 20.09.x (September 2020-April 2021), the most recent LTS release, supports Studio 5.20 and NVDA 2019.3 and later.
 
 Q. Which versions of Studio are supported by which add-on releases?
 
@@ -980,10 +952,10 @@ Q. Which versions of Studio are supported by which add-on releases?
 * Studio 5.1x: Add-on 3.2 to 18.09.13 (November 2014-December 2019).
 * Studio 5.20: Add-on 16.11 to 20.09.7 (November 2016-April 2021).
 * Studio 5.3x: Add-on 17.11 to 22.12 (November 2017-December 2022).
-* Studio 5.40: Add-on 19.11 to 25.01 (November 2019-January 2025).
-* Studio 5.50: Add-on 20.11 to 25.01 (November 2020-January 2025).
-* Studio 6.0x: Add-on 21.11 to 25.01 (November 2021-January 2025).
-* Studio 6.1x: Add-on 24.03 to 25.01 (April 2024-January 2025).
+* Studio 5.40: Add-on 19.11 to 25.05 (November 2019-May 2025).
+* Studio 5.50: Add-on 20.11 to 25.05 (November 2020-May 2025).
+* Studio 6.0x: Add-on 21.11 to 25.05 (November 2021-May 2025).
+* Studio 6.1x: Add-on 24.03 to 25.05 (April 2024-May 2025).
 
 Note: the schedule above is subject to change.
 
@@ -993,26 +965,22 @@ In August 2017, NV Access announced that NVDA 2017.3 is the last version to supp
 
 Q. From 2023, can I use the add-on on Windows versions prior to Windows 10?
 
-Windows 7 and 8.x are out of support from Microsoft from January 2023. You can use the add-on on these Windows releases but note that support will not be provided. Add-on 23.01 and later will not install on unsupported Windows releases.
+Windows 7 and 8.x are out of support from Microsoft from January 2023. You can use the add-on on these Windows releases but note that support will not be provided. Add-on 23.01 and later will not install on unsupported Windows releases, and version 25.05 no longer supports Windows 7 and 8.
 
 Q. What are update channels?
 
-With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2021, there are three regular and two limited time channels:
+With the introduction of Test Drive Program (see above), it became possible for you to choose the frequency of updates and where to get updates from. As of 2025, there are three regular and two limited time channels:
 
-* Canary (or source code level; regular channel): This includes development branches other than the ones below and is meant for add-on developers (currently one).
+* Canary (or source code level; regular channel): This includes development branches other than the ones below and is meant for add-on developers (currently two).
 * Try builds (limited distribution): sometimes called "offline try builds", meant to troubleshoot issues with one or more broadcasters.
-* Development (formerly Test Drive Slow; regular channel): This designates "master" branch in the source code repository and is used to showcase changes under development, including bleeding-edge changes.
+* Development (formerly Test Drive Slow; regular channel): This designates "main" branch in the source code repository and is used to showcase changes under development, including bleeding-edge changes.
 * Stable (regular channel): Designates stable releases ("stable" branch in the source code repository).
 
 In addition, during LTS maintenance, "Longterm" channel becomes active. This is a separate release that receives updates from a separate branch.
 
 Q. Can I switch between all available update channels?
 
-No. You need to visit NVDA Community Add-ons website (addons.nvda-project.org) and download appropriate version.
-
-Q. I have Add-on Updater add-on installed. Can I use this add-on to check for SPL add-on updates?
-
-Yes. Add-on Updater must be used to update Studio add-on.
+No. You need to visit NV Access add-on store and download appropriate version.
 
 Q. Are there command-line switches unique to this add-on?
 
@@ -1069,5 +1037,3 @@ Credits: I (Joseph) would like to thank the following people for giving me and o
 * And many other supporters and testers.
 
 End of StationPlaylist Add-on Guide
-
-[1]: http://addons.nvda-project.org/files/get.php?file=spl-dev
